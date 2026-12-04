@@ -19,6 +19,14 @@ export const ENGLISH_DOCS = [
   'brain/decisions/0005-seo-en-build-y-modo-borrador.md',
   'brain/decisions/0006-conservacion-y-privacidad.md',
   'README.md',
+  'docs/ARCHITECTURE.md',
+  'docs/COMPETENCIA.md',
+  'docs/CONTEXT.md',
+  'docs/DESIGN.md',
+  'docs/PRD.md',
+  'docs/astryx-componentes.md',
+  'docs/research.md',
+  'docs/vision.md',
 ] as const;
 
 /**

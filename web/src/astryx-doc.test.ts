@@ -2,34 +2,34 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// vitest corre desde web/: el documento D0 está en la raíz del repo.
+// vitest runs from web/: the D0 document is at the repo root.
 const DOC = join(process.cwd(), '..', 'docs', 'astryx-componentes.md');
 
-/** Piezas del PRD (D0) más migas de pan y segmented control (brain/design.md). */
-const PIEZAS = [
-  'botón',
-  'enlace',
-  'tarjeta',
-  'titular/texto',
+/** Pieces from the PRD (D0) plus breadcrumbs and segmented control (brain/design.md). */
+const PIECES = [
+  'button',
+  'link',
+  'card',
+  'headline/text',
   'layout/stack',
-  'acordeón',
-  'deslizador antes/después',
-  'campo de texto',
+  'accordion',
+  'before/after slider',
+  'text field',
   'select',
-  'casilla',
-  'adjuntar archivo',
+  'checkbox',
+  'file attach',
   'textarea',
-  'error de campo',
+  'field error',
   'banner',
-  'imagen',
-  'migas de pan',
+  'image',
+  'breadcrumbs',
   'segmented control',
 ];
 
-const PREFIJOS = ['componente Astryx:', 'composición con primitivas:'];
+const PREFIXES = ['Astryx component:', 'composition with primitives:'];
 
-/** Filas de la tabla de piezas: celdas de cada línea `| pieza | resolución | … |`. */
-function filas(md: string): string[][] {
+/** Rows of the pieces table: cells of each `| piece | resolution | … |` line. */
+function rows(md: string): string[][] {
   return md
     .split('\n')
     .filter((l) => l.trim().startsWith('|'))
@@ -37,51 +37,51 @@ function filas(md: string): string[][] {
 }
 
 describe('docs/astryx-componentes.md (D0)', () => {
-  it('existe y fija la versión 0.7.16 de los tres paquetes', () => {
+  it('exists and pins version 0.7.16 of the three packages', () => {
     expect(existsSync(DOC)).toBe(true);
     const md = readFileSync(DOC, 'utf8');
     expect(md).toContain('0.7.16');
     for (const p of ['@astryxdesign/core', '@astryxdesign/theme-neutral', '@astryxdesign/cli']) expect(md).toContain(p);
   });
 
-  it('tiene una fila por pieza y cada una está resuelta con componente o composición', () => {
+  it('has one row per piece and each is resolved with a component or a composition', () => {
     const md = readFileSync(DOC, 'utf8');
-    const tabla = filas(md);
-    for (const pieza of PIEZAS) {
-      const fila = tabla.find((f) => f[0]?.toLowerCase() === pieza);
-      expect(fila, `falta la fila de «${pieza}»`).toBeDefined();
-      const resolucion = fila![1] ?? '';
+    const table = rows(md);
+    for (const piece of PIECES) {
+      const row = table.find((f) => f[0]?.toLowerCase() === piece);
+      expect(row, `missing row for «${piece}»`).toBeDefined();
+      const resolution = row![1] ?? '';
       expect(
-        PREFIJOS.some((p) => resolucion.startsWith(p)),
-        `«${pieza}» no empieza por ${PREFIJOS.join(' o ')}: ${resolucion}`,
+        PREFIXES.some((p) => resolution.startsWith(p)),
+        `«${piece}» does not start with ${PREFIXES.join(' or ')}: ${resolution}`,
       ).toBe(true);
     }
   });
 
-  it('no deja piezas sin resolver y registra las composiciones', () => {
+  it('leaves no piece unresolved and registers the compositions', () => {
     const md = readFileSync(DOC, 'utf8');
-    expect(md).not.toMatch(/sin resolver:/i);
-    expect(md).toContain('## Composiciones registradas');
+    expect(md).not.toMatch(/unresolved:/i);
+    expect(md).toContain('## Registered compositions');
     for (const c of ['CintaEtiqueta', 'BotonWhatsApp', 'FranjaConfianza']) expect(md).toContain(c);
   });
 
-  it('registra con su fila las composiciones de las páginas de servicio, Hoteles y galería', () => {
-    const tabla = filas(readFileSync(DOC, 'utf8'));
+  it('registers a row for the compositions of the service pages, Hotels and gallery', () => {
+    const table = rows(readFileSync(DOC, 'utf8'));
     for (const c of ['PlantillaServicio', 'PasosServicio', 'GaleriaFiltrable']) {
-      const fila = tabla.find((f) => f[0] === c);
-      expect(fila, `falta la fila de ${c}`).toBeDefined();
-      expect(fila![1], `${c}: falta el fichero`).toMatch(/web\/src\/ui\/\w+\.tsx/);
-      expect(fila![2]?.length ?? 0, `${c}: faltan los componentes Astryx`).toBeGreaterThan(0);
+      const row = table.find((f) => f[0] === c);
+      expect(row, `missing row for ${c}`).toBeDefined();
+      expect(row![1], `${c}: missing file`).toMatch(/web\/src\/ui\/\w+\.tsx/);
+      expect(row![2]?.length ?? 0, `${c}: missing Astryx components`).toBeGreaterThan(0);
     }
-    const pasos = tabla.find((f) => f[0] === 'PasosServicio')!.join(' ');
-    expect(pasos).toContain('/hoteles-y-comunidades/');
+    const steps = table.find((f) => f[0] === 'PasosServicio')!.join(' ');
+    expect(steps).toContain('/hoteles-y-comunidades/');
   });
 
-  it('la nota de GaleriaFiltrable describe el filtro que salta de línea, no uno que recorta etiquetas', () => {
-    const galeria = filas(readFileSync(DOC, 'utf8'))
+  it('the GaleriaFiltrable note describes the filter that wraps lines, not one that trims labels', () => {
+    const gallery = rows(readFileSync(DOC, 'utf8'))
       .find((f) => f[0] === 'GaleriaFiltrable')!
       .join(' ');
-    expect(galeria).not.toMatch(/recorta/i);
-    expect(galeria).toContain('filtro-galeria');
+    expect(gallery).not.toMatch(/trims/i);
+    expect(gallery).toContain('filtro-galeria');
   });
 });
