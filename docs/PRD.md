@@ -386,3 +386,7 @@ Ninguna: la persona aceptó todas las propuestas.
 13. Si D0 revela que Astryx no permite resolver una pieza (por ejemplo el deslizador o el campo de
     archivo) ni componiendo con sus primitivas, ¿se acepta un componente local mínimo estilizado con sus
     tokens o se quita esa pieza del MVP?
+
+## Cambios
+
+- 2026-12-04 · 19265f1eec · Translate brain and README to English (tranche 1: docs and brain) (PR #34)
