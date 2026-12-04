@@ -1,66 +1,66 @@
-# CONTEXT — Duchas 2 (borrador del brain del producto)
+# CONTEXT — Duchas 2 (draft of the product brain)
 
-## Qué es
+## What it is
 
-Web comercial de `{{MARCA}}`, empresa de Madrid que **repara y esmalta platos de ducha** (servicio
-principal), bañeras, azulejos y sanitarios **en casa, sin obras ni polvo**. Su trabajo: que quien cree
-que tiene que cambiar el plato (obra, 865-1.200 €) entienda en dos minutos que se repara con garantía
-por escrito, y mande una foto por **WhatsApp**, llame o rellene el formulario.
+Commercial website of `{{MARCA}}`, a Madrid company that **repairs and enamels shower trays** (main
+service), bathtubs, tiles and sanitary ware **at home, with no building work or dust**. Its job: to make someone who believes
+they must replace the tray (building work, 865-1,200 €) understand in two minutes that it can be repaired with a written
+warranty, and send a photo through **WhatsApp**, call or fill in the form.
 
-## Para quién
+## Who it is for
 
-- **Marta** (avatar principal): particular de Madrid, desde el móvil, con el plato dañado delante.
-  Quiere saber si se arregla, cuánto cuesta más o menos y mandar una foto sin llamar en horario laboral.
-- **Javier** (secundario): mantenimiento de hotel/comunidad; quiere renovar muchas bañeras sin cerrar
-  habitaciones, referencias y garantía por escrito.
-- **El dueño**: edita contenido en `web/content/*.json` sin tocar componentes; recibe peticiones por email.
+- **Marta** (main avatar): private individual in Madrid, on a phone, with the damaged tray in front of her.
+  She wants to know whether it can be fixed, roughly how much it costs and to send a photo without calling during working hours.
+- **Javier** (secondary): hotel/community maintenance; wants to renovate many bathtubs without closing
+  rooms, references and a written warranty.
+- **The owner**: edits content in `web/content/*.json` without touching components; receives requests by email.
 
-## Glosario
+## Glossary
 
-| Término | Significado |
+| Term | Meaning |
 |---|---|
-| Plato de ducha | servicio principal; siempre primero en el catálogo; página propia `/platos-de-ducha/` |
-| Esmaltado | recubrir la pieza con esmalte nuevo; total (bañera completa) o parcial |
-| Daños | grieta, golpe, desconchón, perforación, manchas/óxido, pérdida de brillo |
-| Antideslizante / cambio de color | tratamientos del plato que tienen apartado propio |
-| Precio «desde» | importe mínimo orientativo; solo se publica si está confirmado |
-| Dato confirmado | `{ valor, confirmado: true }` en los JSON; lo único que se puede publicar como cifra o plazo |
-| Texto alternativo | texto fijo que no promete nada, usado cuando un dato no está confirmado (tabla del PRD) |
-| `{{PENDIENTE}}` | marcador visible solo en local/dev para que el cliente vea qué falta |
-| `{{MARCA}}` | nombre comercial pendiente |
-| Modo borrador | mientras falten datos legales, teléfono o garantía: `noindex` en todo y aviso en el build |
-| ¿Reparar o cambiar? | bloque comparativo coste/tiempo/obra: reparación frente a sustitución |
-| Cómo trabajamos | 4 pasos: foto por WhatsApp → presupuesto → reparación → garantía |
-| Petición | envío del formulario (nombre, teléfono, pieza, daño, foto, zona, mensaje) |
-| Honeypot | campo oculto trampa; si viene relleno se responde éxito sin guardar ni enviar |
-| Retención | días que se guardan peticiones y fotos (90 por defecto); el mismo valor sale en Privacidad |
-| Hoteles y comunidades | página para clientes profesionales con referencias |
-| Zonas | Madrid capital y municipios del área metropolitana (solo lista, sin páginas por barrio) |
-| D0 | validación previa de Astryx: qué componente cubre cada pieza (`docs/astryx-componentes.md`) |
+| Shower tray | main service; always first in the catalogue; own page `/platos-de-ducha/` |
+| Enamelling | coating the piece with new enamel; full (whole bathtub) or partial |
+| Damage | crack, knock, chip, perforation, stains/rust, loss of gloss |
+| Anti-slip / colour change | tray treatments that have a section of their own |
+| «Desde» price | indicative minimum amount; only published if confirmed |
+| Confirmed data | `{ valor, confirmado: true }` in the JSON files; the only thing that can be published as a figure or deadline |
+| Fallback text | fixed text that promises nothing, used when a datum is not confirmed (PRD table) |
+| `{{PENDIENTE}}` | marker visible only locally/in dev so the client sees what is missing |
+| `{{MARCA}}` | pending trade name |
+| Draft mode | while legal data, phone or warranty are missing: `noindex` everywhere and a build warning |
+| ¿Reparar o cambiar? | comparison block cost/time/building work: repair versus replacement |
+| Cómo trabajamos | 4 steps: photo via WhatsApp → quote → repair → warranty |
+| Request | form submission (name, phone, piece, damage, photo, area, message) |
+| Honeypot | hidden trap field; if it arrives filled in, success is returned without storing or sending |
+| Retention | days that requests and photos are kept (90 by default); the same value appears in Privacy |
+| Hoteles y comunidades | page for professional clients with references |
+| Zones | Madrid city and municipalities of the metropolitan area (list only, no per-neighbourhood pages) |
+| D0 | prior Astryx validation: which component covers each piece (`docs/astryx-componentes.md`) |
 
 ## Stack
 
-`node-hono-next` (propuesto, ver `docs/decisions/0001-stack.md`): Next.js 16 con export estático +
-React 19 + Astryx 0.7.16 (CSS precompilado, tema neutral, Figtree autoalojada) en `web/`; servidor
-Hono en `src/` que sirve `web/out`, `/health` y `POST /api/contacto`; SQLite (`node:sqlite`) y fotos en
-`DATA_DIR`; email con nodemailer (Mailpit en local). Tests: vitest (`app.request()`, lógica y
-`renderToStaticMarkup`), vitest sobre `web/out` y Playwright. Detalles en `docs/ARCHITECTURE.md`.
+`node-hono-next` (proposed, see `docs/decisions/0001-stack.md`): Next.js 16 with static export +
+React 19 + Astryx 0.7.16 (precompiled CSS, neutral theme, self-hosted Figtree) in `web/`; Hono
+server in `src/` that serves `web/out`, `/health` and `POST /api/contacto`; SQLite (`node:sqlite`) and photos in
+`DATA_DIR`; email with nodemailer (Mailpit locally). Tests: vitest (`app.request()`, logic and
+`renderToStaticMarkup`), vitest over `web/out` and Playwright. Details in `docs/ARCHITECTURE.md`.
 
-## Tono
+## Tone
 
-«Tú», frases cortas, honesto. Nada de «usted», ni textos largos que no dicen nada.
+The informal «tú», short sentences, honest. No «usted», no long texts that say nothing.
 
-## Cosas que NO hacer
+## Things NOT to do
 
-- No publicar precios, plazos, años, garantías, materiales reparables ni reseñas sin `confirmado: true`.
-- No inventar reseñas ni referencias; sin datos, el bloque no aparece (y no hay AggregateRating).
-- No escribir cifras, plazos, teléfonos o textos legales dentro de componentes: todo sale de `web/content`.
-- No poner más de un teléfono ni más de un WhatsApp; construir enlaces solo con `telLink`/`waLink`.
-- No usar `<div>`/`<span>` sueltos, hex, px, rem ni `style=`; solo componentes y tokens de Astryx.
-  No añadir otro design system ni librerías de UI.
-- No usar SSR, server actions, API routes ni middleware de Next (export estático).
-- No servir las fotos de clientes por HTTP ni guardar IPs en claro.
-- No añadir servicios de pago (Google Places, Maps, Formspree, Resend…) ni analítica sin banner.
-- No construir lo pospuesto: páginas por barrio, panel de admin, blog, calculadora, mapa, despliegue.
-- No copiar textos, nombres ni fotos de Repaban u otros competidores, ni usar sus nombres en metadatos.
-- No ocultar los botones «Llamar»/«WhatsApp» bajo el pliegue en móvil 360 px.
+- Do not publish prices, deadlines, years, warranties, repairable materials or reviews without `confirmado: true`.
+- Do not invent reviews or references; without data, the block does not appear (and there is no AggregateRating).
+- Do not write figures, deadlines, phone numbers or legal texts inside components: everything comes from `web/content`.
+- Do not put more than one phone or more than one WhatsApp; build links only with `telLink`/`waLink`.
+- Do not use loose `<div>`/`<span>`, hex, px, rem or `style=`; only Astryx components and tokens.
+  Do not add another design system or UI libraries.
+- Do not use SSR, server actions, API routes or middleware of Next (static export).
+- Do not serve customer photos over HTTP or store IPs in clear.
+- Do not add paid services (Google Places, Maps, Formspree, Resend…) or analytics without a banner.
+- Do not build what is postponed: per-neighbourhood pages, admin panel, blog, calculator, map, deployment.
+- Do not copy texts, names or photos from Repaban or other competitors, or use their names in metadata.
+- Do not hide the «Llamar»/«WhatsApp» buttons below the fold on a 360 px phone.

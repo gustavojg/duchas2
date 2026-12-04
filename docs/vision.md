@@ -1,143 +1,143 @@
-Duchas 2: prompts para la fábrica
-Documento de trabajo. Lo que va en cada campo de la pantalla Nueva idea → Escribirlo yo mismo (id, idea en una frase y visión inicial). Fecha: 2026-11-14.
+Duchas 2: prompts for the factory
+Working document. What goes in each field of the New idea → Write it myself screen (id, one-sentence idea and initial vision). Date: 2026-11-14.
 
-Referencia de contenido analizada: https://www.repaban.es (home, /servicios/, /preguntas-frecuentes/, /quienes-somos/). Lo que se toma de ahí es la estructura de servicios, las preguntas frecuentes y los argumentos de venta; el texto, el nombre y las fotos son nuestros. No se copia ningún texto literal.
+Content reference analysed: https://www.repaban.es (home, /servicios/, /preguntas-frecuentes/, /quienes-somos/). What is taken from there is the structure of services, the frequently asked questions and the selling points; the text, the name and the photos are ours. No literal text is copied.
 
-Diferencia con el producto duchas ya existente (node-hono-sqlite, Astro/Eleventy): duchas gira en torno a «reparar vs. cambiar» con páginas por barrio. Duchas 2 es un sitio de empresa de esmaltado y reparación con catálogo de servicios al estilo Repaban, hecho en React con el design system Astryx.
+Difference from the already existing duchas product (node-hono-sqlite, Astro/Eleventy): duchas revolves around «reparar vs. cambiar» with per-neighbourhood pages. Duchas 2 is a website for an enamelling and repair company with a service catalogue in the Repaban style, built in React with the Astryx design system.
 
-1. Prompt principal (pantalla «Escribirlo yo mismo»)
-Campo «id del proyecto nuevo»
+1. Main prompt (screen «Escribirlo yo mismo»)
+Field «id del proyecto nuevo»
 duchas2
-Campo «La idea en una o dos frases»
-Web comercial en React para una empresa de Madrid que repara y esmalta platos de ducha, bañeras y
+Field «La idea en una o dos frases»
+«Web comercial en React para una empresa de Madrid que repara y esmalta platos de ducha, bañeras y
 sanitarios sin obras ni polvo, con catálogo de servicios, preguntas frecuentes, galería antes/después y
 contacto por teléfono y WhatsApp; toma como referencia de contenido y estructura la web de Repaban
-(repaban.es) y la supera en claridad, SEO y conversión.
-Campo «Visión inicial»
-Copiar entero.
+(repaban.es) y la supera en claridad, SEO y conversión.»
+Field «Visión inicial»
+Copy it whole.
 
-PARA QUIÉN ES
-- Cliente del producto: empresa de restauración de platos de ducha, bañeras y sanitarios en Madrid
-  (nombre comercial pendiente; usar {{MARCA}} en todo el sitio hasta que lo dé).
-- Visitantes de la web, por prioridad:
-  1. Particulares con un plato de ducha o bañera dañado (grieta, desconchón, golpe, óxido, perforación,
-     pérdida de brillo, color anticuado) que buscan arreglarlo sin obra. Llegan desde el móvil con la
-     avería delante.
-  2. Hoteles, comunidades y administradores de fincas que necesitan renovar muchos baños sin cerrar
-     habitaciones ni levantar azulejos.
+WHO IT IS FOR
+- Product client: a company that restores shower trays, bathtubs and sanitary ware in Madrid
+  (trade name pending; use {{MARCA}} throughout the site until it is given).
+- Website visitors, by priority:
+  1. Private individuals with a damaged shower tray or bathtub (crack, chip, knock, rust, perforation,
+     loss of gloss, outdated colour) who look for a fix without building work. They arrive from a phone with the
+     damage in front of them.
+  2. Hotels, communities and property administrators who need to renovate many bathrooms without closing
+     rooms or lifting tiles.
 
-QUÉ PROBLEMA RESUELVE
-Quien tiene el plato roto cree que hay que cambiarlo (obra, polvo, 900-1.500 €). La web tiene que
+WHAT PROBLEM IT SOLVES
+«Quien tiene el plato roto cree que hay que cambiarlo (obra, polvo, 900-1.500 €). La web tiene que
 explicar en dos minutos que se repara y esmalta en el sitio, en pocas horas, con garantía por escrito,
-y convertir esa visita en una llamada o un WhatsApp con foto del daño.
+y convertir esa visita en una llamada o un WhatsApp con foto del daño.»
 
-REFERENCIA DE CONTENIDO: REPABAN (https://www.repaban.es)
-El investigador debe leerla completa (home, Servicios, Esmaltar bañera, Antes y Después, Preguntas
-Frecuentes, Quiénes somos, Contacto) y sacar la estructura de servicios, los argumentos repetidos y las
-preguntas que responde. Lo que ya he visto allí y quiero reproducir mejorado:
-- Catálogo de 8 servicios en tarjetas con foto: esmaltado de bañeras, esmaltado parcial (desconchones),
-  reparación de bañeras perforadas y óxido, esmaltado de azulejos, restauración de bañeras de patas,
-  renovación de juntas, instalación de mamparas, pulido de mármol. Los platos de ducha aparecen solo de
-  pasada: en nuestro sitio son el SERVICIO PRINCIPAL y el primero del catálogo.
-- Argumentos: «sin obras ni polvo», «en pocas horas», «económico», «certificado de garantía en todos los
-  trabajos», productos y técnicas nuevos, base anticorrosión antes de esmaltar, trabajo para hoteles,
-  más de 20 años de experiencia (en el nuestro, los años que confirme el cliente).
-- FAQ con 7 preguntas: si recupera el brillo, qué hacer con un golpe o desconchón (y la urgencia de
-  arreglarlo antes de que el óxido perfore), si se puede cambiar el color, óxido en el desagüe,
-  perforaciones (riesgo de filtración al vecino), moho en juntas, bañeras de patas antiguas. Las
-  reutilizamos adaptadas al plato de ducha y añadimos las nuestras (cuánto dura, cuándo se puede usar la
-  ducha, qué materiales se reparan: resina, acrílico, cerámica, piedra; antideslizante).
-- Lo que Repaban hace MAL y nosotros corregimos: teléfonos distintos en cabecera y pie, sin formulario,
-  sin presupuesto gratuito visible, sin precios orientativos, sin reseñas, sin zonas de servicio, textos
-  largos en «usted» con erratas, galería antes/después en otra página en vez de en la portada, copyright
-  de 2019. Nuestro sitio tiene un solo teléfono y un solo WhatsApp en todo el sitio, formulario con foto
-  del daño, bloque «presupuesto gratuito en 24 h», precios «desde», reseñas, zonas y antes/después en la
-  portada.
+CONTENT REFERENCE: REPABAN (https://www.repaban.es)
+The researcher must read it in full (home, Servicios, Esmaltar bañera, Antes y Después, Preguntas
+Frecuentes, Quiénes somos, Contacto) and extract the structure of services, the repeated arguments and the
+questions it answers. What I have already seen there and want to reproduce, improved:
+- Catalogue of 8 services in cards with a photo: bathtub enamelling, partial enamelling (chips),
+  repair of perforated bathtubs and rust, tile enamelling, restoration of clawfoot bathtubs,
+  joint renewal, shower screen installation, marble polishing. Shower trays only appear in
+  passing: on our site they are the MAIN SERVICE and the first in the catalogue.
+- Arguments: «sin obras ni polvo», «en pocas horas», «económico», «certificado de garantía en todos los
+  trabajos», new products and techniques, anticorrosion base before enamelling, work for hotels,
+  more than 20 years of experience (on ours, the years the client confirms).
+- FAQ with 7 questions: whether the gloss is recovered, what to do about a knock or chip (and the urgency of
+  fixing it before rust perforates), whether the colour can be changed, rust at the drain,
+  perforations (risk of leaking to the neighbour), mould in joints, old clawfoot bathtubs. We
+  reuse them adapted to the shower tray and add our own (how long it lasts, when the shower can be used,
+  which materials are repaired: resin, acrylic, ceramic, stone; anti-slip).
+- What Repaban does BADLY and we fix: different phone numbers in header and footer, no form,
+  no visible free quote, no indicative prices, no reviews, no service areas, long texts
+  in «usted» with typos, before/after gallery on another page instead of on the home page, 2019
+  copyright. Our site has a single phone and a single WhatsApp across the whole site, a form with a photo
+  of the damage, a «presupuesto gratuito en 24 h» block, «desde» prices, reviews, areas and before/after on the
+  home page.
 
-SERVICIOS (cada uno con página propia; el primero es el principal)
-1. Reparación y esmaltado de platos de ducha (grietas, golpes, desconchones, perforaciones, manchas,
-   pérdida de brillo, cambio de color, tratamiento antideslizante). Página larga, muy trabajada en SEO.
-2. Esmaltado completo de bañeras.
-3. Reparación de desconchones y golpes (esmaltado parcial).
-4. Bañeras perforadas y tratamiento del óxido.
-5. Esmaltado de azulejos y cambio de color del baño sin obra.
-6. Restauración de bañeras de patas antiguas.
-7. Renovación de juntas y sellado (moho, silicona, filtraciones).
-8. Instalación de mamparas.
-9. Pulido de mármol y piedra.
-Más una página «Hoteles y comunidades» con el argumento de renovar baños sin cerrar habitaciones.
+SERVICES (each with its own page; the first is the main one)
+1. Repair and enamelling of shower trays (cracks, knocks, chips, perforations, stains,
+   loss of gloss, colour change, anti-slip treatment). Long page, heavily worked for SEO.
+2. Full enamelling of bathtubs.
+3. Repair of chips and knocks (partial enamelling).
+4. Perforated bathtubs and rust treatment.
+5. Tile enamelling and bathroom colour change without building work.
+6. Restoration of old clawfoot bathtubs.
+7. Joint renewal and sealing (mould, silicone, leaks).
+8. Shower screen installation.
+9. Marble and stone polishing.
+Plus a «Hoteles y comunidades» page with the argument of renovating bathrooms without closing rooms.
 
-ESTRUCTURA DE LA WEB
-- Portada: hero con titular de beneficio (reparar sin obras, en el día, con garantía) y botones
-  «Llamar» y «WhatsApp» visibles sin scroll en móvil; franja de confianza (años, garantía por escrito,
-  sin obras, hoteles); catálogo de servicios en tarjetas; bloque «cómo trabajamos» en 4 pasos (foto por
-  WhatsApp → presupuesto en 24 h → reparación en unas horas → garantía); galería antes/después con
-  deslizador; precios orientativos «desde»; reseñas; FAQ resumida; zonas de servicio; formulario.
-- Páginas: una por servicio, Hoteles y comunidades, Antes y después (galería completa filtrable por
-  servicio), Preguntas frecuentes (con schema FAQPage), Tarifas orientativas, Quiénes somos, Contacto,
-  aviso legal, privacidad y cookies.
-- Zonas: Madrid capital y área metropolitana. En el MVP una sola página «Zonas donde trabajamos» con la
-  lista; las páginas por barrio o municipio quedan para después (ya existen en el producto `duchas`).
-- SEO: palabras clave a cubrir (el investigador las amplía): reparar plato de ducha Madrid, reparación
+STRUCTURE OF THE WEBSITE
+- Home page: hero with a benefit headline (repair without building work, in a day, with a warranty) and
+  «Llamar» and «WhatsApp» buttons visible without scrolling on a phone; trust strip (years, written warranty,
+  no building work, hotels); service catalogue in cards; «cómo trabajamos» block in 4 steps (photo via
+  WhatsApp → quote in 24 h → repair in a few hours → warranty); before/after gallery with
+  slider; indicative «desde» prices; reviews; short FAQ; service areas; form.
+- Pages: one per service, Hoteles y comunidades, Antes y después (full gallery filterable by
+  service), Preguntas frecuentes (with FAQPage schema), indicative Tarifas, Quiénes somos, Contacto,
+  legal notice, privacy and cookies.
+- Areas: Madrid city and metropolitan area. In the MVP a single page «Zonas donde trabajamos» with the
+  list; per-neighbourhood or municipality pages are left for later (they already exist in the `duchas` product).
+- SEO: keywords to cover (the researcher extends them): reparar plato de ducha Madrid, reparación
   platos de ducha, plato de ducha roto, grieta plato de ducha, esmaltar plato de ducha, esmaltado de
   bañeras Madrid, reparación de bañeras Madrid, esmaltar bañera precio, desconchón bañera, bañera
   oxidada, esmaltar azulejos sin obra, antideslizante plato de ducha, cambiar color bañera, restaurar
-  bañera de patas. Title y description únicos por página, canonical, sitemap, robots, Open Graph,
-  schema.org LocalBusiness, Service, FAQPage y BreadcrumbList, imágenes WebP con alt.
+  bañera de patas. Unique title and description per page, canonical, sitemap, robots, Open Graph,
+  schema.org LocalBusiness, Service, FAQPage and BreadcrumbList, WebP images with alt.
 
-TÉCNICO (decidido)
-- React. Debe generar HTML estático por página para el SEO (Next.js con exportación estática, o
-  Astro con islas React si el arquitecto lo justifica). El catálogo de stacks de la fábrica hoy no tiene
-  un stack de sitio web público en React: el arquitecto propone uno y lo apruebo; no vale
-  python-fastapi-next (es para paneles privados) ni node-hono-sqlite (no es React).
-- Design system: Astryx (@astryxdesign/core, React 19 + StyleX). Componer con sus componentes y tokens
-  (--color-*, --font-*, --spacing-*); nada de HTML suelto ni DS propio. El director de diseño fija la
-  paleta sobre los tokens de Astryx siguiendo el método: objetivos → competencia (Repaban, Redesban,
-  esmaltadores de Madrid que posicionen) → estructura → plantillas → paleta. Estilo limpio, luminoso,
-  de baño reformado; sin plantilla de franquicia.
-- Móvil primero; sin scroll horizontal entre 320 y 1440 px; botones táctiles de 44 px; Lighthouse móvil
-  >= 90 en las cuatro métricas en portada, página de platos de ducha y FAQ.
-- Contenido en ficheros de datos (servicios, FAQ, precios, reseñas, zonas, galería, contacto) editables
-  sin tocar componentes. Un README que explique cómo cambiarlos.
-- Imágenes: huecos reservados con tamaño definitivo y etiqueta de qué foto va, más
-  docs/imagenes-pendientes.md generado. Fotos reales las aportará el cliente después.
-- Formulario: nombre, teléfono, tipo de pieza (plato de ducha, bañera, azulejos, otro), daño, foto
-  opcional, zona, mensaje. En el MVP envía por email con SMTP normal y guarda la petición en local;
-  honeypot y límite por IP; sin captcha.
-- WhatsApp con mensaje precargado según la página («Hola, os escribo desde la página de reparación de
-  platos de ducha. Os adjunto una foto del daño…»). Teléfono con tel: y horario.
-- Reseñas en fichero de datos con AggregateRating; API de Google después del MVP.
-- Todo se ejecuta y se prueba en local. Sin servicios de pago. Analítica GA4 opcional lista para pegar
-  el ID; banner de cookies solo si hay analítica.
+TECHNICAL (decided)
+- React. It must generate static HTML per page for SEO (Next.js with static export, or
+  Astro with React islands if the architect justifies it). The factory's stack catalogue today has no
+  public-website stack in React: the architect proposes one and I approve it; python-fastapi-next
+  (it is for private panels) and node-hono-sqlite (it is not React) are not valid.
+- Design system: Astryx (@astryxdesign/core, React 19 + StyleX). Compose with its components and tokens
+  (--color-*, --font-*, --spacing-*); no loose HTML or design system of our own. The design director sets the
+  palette over the Astryx tokens following the method: goals → competition (Repaban, Redesban,
+  Madrid enamellers that rank) → structure → templates → palette. Clean, bright style,
+  of a renovated bathroom; no franchise template.
+- Mobile first; no horizontal scroll between 320 and 1440 px; 44 px touch buttons; mobile Lighthouse
+  >= 90 on all four metrics on the home page, the shower tray page and the FAQ.
+- Content in data files (services, FAQ, prices, reviews, areas, gallery, contact) editable
+  without touching components. A README that explains how to change them.
+- Images: reserved placeholders with final size and a label of which photo goes there, plus a generated
+  docs/imagenes-pendientes.md. Real photos will be provided by the client later.
+- Form: name, phone, type of piece (shower tray, bathtub, tiles, other), damage, optional
+  photo, area, message. In the MVP it sends by email with normal SMTP and stores the request locally;
+  honeypot and per-IP limit; no captcha.
+- WhatsApp with a message preloaded according to the page («Hola, os escribo desde la página de reparación de
+  platos de ducha. Os adjunto una foto del daño…»). Phone with tel: and opening hours.
+- Reviews in a data file with AggregateRating; Google API after the MVP.
+- Everything is run and tested locally. No paid services. Optional GA4 analytics ready to paste
+  the ID; cookie banner only if there is analytics.
 
-TONO
-Castellano, «tú», frases cortas, de oficio y cercano, sin «usted» ni párrafos largos como Repaban.
+TONE
+«Castellano, “tú”, frases cortas, de oficio y cercano, sin “usted” ni párrafos largos como Repaban.
 Honesto: no prometer plazos ni precios que el cliente no confirme; donde falte el dato, texto
-provisional marcado como {{PENDIENTE}}.
+provisional marcado como {{PENDIENTE}}.»
 
-ALCANCE DEL MVP SUGERIDO (5 funcionalidades)
-1. Portada completa con hero, confianza, catálogo, cómo trabajamos, antes/después, precios, reseñas,
-   FAQ resumida y formulario.
-2. Página principal de reparación de platos de ducha con contenido SEO largo y datos estructurados.
-3. Páginas del resto de servicios y «Hoteles y comunidades» generadas desde datos con la misma plantilla.
-4. FAQ, Tarifas, Antes y después (galería filtrable), Quiénes somos, Zonas, Contacto y legales.
-5. Contacto y conversión: WhatsApp precargado, teléfono, formulario con foto y envío por email.
-Después del MVP: páginas por barrio y municipio, panel de administración, reseñas por API, blog con
-artículos («¿se puede reparar un plato de ducha de resina?», «esmaltar o cambiar la bañera»),
-calculadora orientativa de presupuesto.
+SUGGESTED MVP SCOPE (5 features)
+1. Complete home page with hero, trust, catalogue, how we work, before/after, prices, reviews,
+   short FAQ and form.
+2. Main shower tray repair page with long SEO content and structured data.
+3. Pages for the remaining services and «Hoteles y comunidades» generated from data with the same template.
+4. FAQ, Tarifas, Antes y después (filterable gallery), Quiénes somos, Zonas, Contacto and legal pages.
+5. Contact and conversion: preloaded WhatsApp, phone, form with a photo and sending by email.
+After the MVP: per-neighbourhood and municipality pages, admin panel, reviews by API, blog with
+articles («¿se puede reparar un plato de ducha de resina?», «esmaltar o cambiar la bañera»),
+indicative quote calculator.
 
-2. Lo que el cliente tiene que dar antes de arrancar (o durante el discovery)
-Nombre comercial y logo; razón social, NIF y dirección para el aviso legal.
-Un único teléfono fijo, un único WhatsApp y un email.
-Años de experiencia reales y duración de la garantía (Repaban no la especifica; nosotros sí).
-Lista definitiva de servicios y materiales que repara (resina, acrílico, cerámica, piedra, hierro).
-Precios «desde» que acepte publicar; si no, «presupuesto gratuito en 24 h».
-Zonas reales de trabajo y tiempo de respuesta.
-10-20 fotos antes/después en horizontal, por servicio.
-Reseñas que ya tenga (Google, Habitissimo) y enlace directo a «escribir reseña».
-3-5 referencias de hoteles o comunidades si las hay.
+2. What the client has to provide before starting (or during discovery)
+Trade name and logo; company name, tax ID and address for the legal notice.
+A single landline phone, a single WhatsApp and an email.
+Real years of experience and warranty duration (Repaban does not specify it; we do).
+Final list of services and materials it repairs (resin, acrylic, ceramic, stone, iron).
+«Desde» prices it agrees to publish; if not, «presupuesto gratuito en 24 h».
+Real working areas and response time.
+10-20 horizontal before/after photos, per service.
+Reviews it already has (Google, Habitissimo) and a direct link to «escribir reseña».
+3-5 references from hotels or communities if there are any.
 
-3. Encargos posteriores al MVP
+3. Orders after the MVP
 «Genera páginas por distrito y municipio de Madrid con bloques únicos, reutilizando los datos de zonas del producto duchas.»
 «Añade un panel de administración con contraseña para ver las peticiones del formulario y editar servicios, precios, reseñas y galería.»
 «Trae las reseñas de Google automáticamente (Places API) con caché diaria y recurre al fichero si la API falla.»
