@@ -1,34 +1,34 @@
-# 0004 — Astryx 0.7.16 por CSS precompilado y validación D0 como primera tarea
+# 0004 — Astryx 0.7.16 through precompiled CSS and D0 validation as the first task
 
 Estado: aceptada · 2026-11-14
 
-## Contexto
+## Context
 
-Astryx es beta; la investigación no pudo fijar versión ni confirmar acordeón, deslizador ni campos de
-formulario. El PRD (D0) exige fijar versión, listar componentes con la CLI y documentar en
-`docs/astryx-componentes.md` qué componente o composición cubre cada pieza, antes de F1, F2, F4 y F5.
-La plantilla `python-fastapi-next` de la fábrica ya usa Astryx **0.7.16** (174 componentes) con
-Next 16.4.4 por la ruta «Plain CSS», sin compilador StyleX.
+Astryx is in beta; the research could not pin a version or confirm an accordion, a slider or form fields.
+The PRD (D0) requires pinning the version, listing components with the CLI and documenting in
+`docs/astryx-componentes.md` which component or composition covers each piece, before F1, F2, F4 and F5.
+The factory template `python-fastapi-next` already uses Astryx **0.7.16** (174 components) with
+Next 16.4.4 through the «Plain CSS» route, without the StyleX compiler.
 
-## Decisión
+## Decision
 
-- Fijar `@astryxdesign/core`, `@astryxdesign/theme-neutral` y `@astryxdesign/cli` a **0.7.16** exactos.
-- Importar en `globals.css` `reset.css`, `astryx.css` y el tema neutral; fuente Figtree autoalojada
-  (`@fontsource-variable/figtree`). Sin `babel.config` (rompería SWC/`next/font`) y sin StyleX propio.
-- D0 es la **primera tarea** del plan: con la CLI (`npx astryx search`, `component`) se rellena
-  `docs/astryx-componentes.md`. Para lo que falte, componente propio en `web/src/ui/` compuesto con
-  primitivas y tokens de Astryx, envolviendo el control nativo mínimo. Si ni así, parar y preguntar.
-- Un test de vitest impide hex, px, rem, `style=` y `<div>/<span>` sueltos en `web/src`.
+- Pin `@astryxdesign/core`, `@astryxdesign/theme-neutral` and `@astryxdesign/cli` to exactly **0.7.16**.
+- Import `reset.css`, `astryx.css` and the neutral theme in `globals.css`; self-hosted Figtree font
+  (`@fontsource-variable/figtree`). No `babel.config` (it would break SWC/`next/font`) and no own StyleX.
+- D0 is the **first task** of the plan: with the CLI (`npx astryx search`, `component`) it fills in
+  `docs/astryx-componentes.md`. For whatever is missing, an own component in `web/src/ui/` composed with
+  Astryx primitives and tokens, wrapping the minimal native control. If even that fails, stop and ask.
+- A vitest test forbids hex, px, rem, `style=` and loose `<div>/<span>` in `web/src`.
 
-## Alternativas descartadas
+## Discarded alternatives
 
-- **Compilador StyleX** (`@stylexswc/nextjs-plugin`): solo necesario si se escribe `stylex.create()`;
-  añade riesgo de build sin beneficio para el MVP.
-- **Otra librería para el deslizador o el acordeón**: sería un segundo DS; la visión lo prohíbe.
-- **Última versión de Astryx sin probar**: la 0.7.16 ya funciona en la fábrica con la misma versión de
-  Next.
+- **StyleX compiler** (`@stylexswc/nextjs-plugin`): only needed when writing `stylex.create()`;
+  adds build risk with no benefit for the MVP.
+- **Another library for the slider or the accordion**: it would be a second DS; the vision forbids it.
+- **Latest untested Astryx version**: 0.7.16 already works in the factory with the same Next
+  version.
 
-## Consecuencias
+## Consequences
 
-- El riesgo de Astryx se resuelve en la primera tarea y no a mitad de F1.
-- Subir de versión exige `npx astryx upgrade --from 0.7.16 --apply` y repetir la tabla de D0.
+- The Astryx risk is resolved in the first task and not halfway through F1.
+- Upgrading requires `npx astryx upgrade --from 0.7.16 --apply` and redoing the D0 table.

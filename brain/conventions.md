@@ -1,43 +1,43 @@
-# Convenciones — Duchas 2 (stack `node-hono-next`)
+# Conventions — Duchas 2 (stack `node-hono-next`)
 
-## Código
-- TypeScript estricto en todo. Node ≥ 22 (24 en CI), pnpm 11 con workspace (`.` y `web`), un solo `pnpm-lock.yaml`.
-- Servidor: Hono + zod, ejecutado con `tsx`. Imports relativos con `.js`.
-- Rutas de la API: un módulo por recurso en `src/routes/<recurso>.ts` que exporta `(deps: Deps) => Hono`, montado en
-  `createApp` de `src/app.ts` con `app.route('/api/<recurso>', ...)` ANTES de `mountWeb()`. Entradas con
-  `z.object(...).safeParse(...)`; respuestas `c.json(...)` con los códigos del contrato (`brain/architecture.md`).
-- Dominio en `src/domain/<x>.ts`: funciones puras sobre `db` y `now`, sin Hono.
-- Todo lo externo por `Deps` (`db`, `mailer`, `now`, `clientIp`, `config`). `process.env` solo en `src/config.ts`.
-- **Migraciones solo en `MIGRATIONS` de `src/db.ts`**: aditivas (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT
-  EXISTS`, `ALTER TABLE ... ADD COLUMN`), al final de la lista, nunca se editan ni reordenan. Sin ORM.
-- Código compartido web ↔ servidor en `web/src/lib/*.ts`, puro (sin React/Next/Astryx/`node:*`/`window`).
-- Contenido editable en `web/content/*.json`, validado con zod en `web/src/lib/content.ts`. Ningún componente
-  contiene cifras, plazos, teléfonos ni textos legales literales.
-- Errores: la API devuelve `{ error: '<codigo>', ... }` con su estado HTTP; el cliente traduce a textos de `brain/design.md`.
-- Dependencias nuevas solo si la spec las pide: servidor `pnpm add`, web `pnpm --filter web add --save-exact`.
+## Code
+- Strict TypeScript everywhere. Node ≥ 22 (24 in CI), pnpm 11 with a workspace (`.` and `web`), a single `pnpm-lock.yaml`.
+- Server: Hono + zod, run with `tsx`. Relative imports with `.js`.
+- API routes: one module per resource in `src/routes/<recurso>.ts` exporting `(deps: Deps) => Hono`, mounted in
+  `createApp` of `src/app.ts` with `app.route('/api/<recurso>', ...)` BEFORE `mountWeb()`. Inputs with
+  `z.object(...).safeParse(...)`; responses `c.json(...)` with the contract status codes (`brain/architecture.md`).
+- Domain in `src/domain/<x>.ts`: pure functions over `db` and `now`, without Hono.
+- Everything external through `Deps` (`db`, `mailer`, `now`, `clientIp`, `config`). `process.env` only in `src/config.ts`.
+- **Migrations only in `MIGRATIONS` of `src/db.ts`**: additive (`CREATE TABLE IF NOT EXISTS`, `CREATE INDEX IF NOT
+  EXISTS`, `ALTER TABLE ... ADD COLUMN`), at the end of the list, never edited or reordered. No ORM.
+- Code shared web ↔ server in `web/src/lib/*.ts`, pure (no React/Next/Astryx/`node:*`/`window`).
+- Editable content in `web/content/*.json`, validated with zod in `web/src/lib/content.ts`. No component
+  contains literal figures, lead times, phone numbers or legal texts.
+- Errors: the API returns `{ error: '<codigo>', ... }` with its HTTP status; the client translates them to the texts in `brain/design.md`.
+- New dependencies only if the spec asks for them: server `pnpm add`, web `pnpm --filter web add --save-exact`.
 
-## Tests (TDD: primero rojo, luego verde)
-- Servidor: `src/**/*.test.ts`, vitest de la raíz sobre **`app.request()`** con `testApp()` de `src/testing.ts`
-  (BD `:memory:`, mailer que acumula en `sent`, reloj fijo, IP fija, `WEB_DIR` temporal).
-- Dominio: `src/domain/<x>.test.ts`. Lógica pura de la web: `web/src/lib/**/*.test.ts` (vitest de la raíz).
-- Componentes/páginas: `web/src/**/*.test.tsx`, vitest de `web/` con `renderToStaticMarkup`; el componente puro
-  separado del que hace `fetch`; estados de carga, vacío y error.
-- Build: `tests/build/*.test.ts` sobre `web/out` (`pnpm test:build`). E2E: `tests/e2e/*.spec.ts` (Playwright).
-- Comandos: `pnpm typecheck && pnpm test` (rápido); `pnpm build && pnpm test:build`; `pnpm e2e`.
-- Una tarea está terminada con `pnpm typecheck && pnpm test && pnpm build && pnpm test:build` en verde.
+## Tests (TDD: red first, then green)
+- Server: `src/**/*.test.ts`, root vitest over **`app.request()`** with `testApp()` from `src/testing.ts`
+  (`:memory:` DB, mailer that accumulates in `sent`, fixed clock, fixed IP, temporary `WEB_DIR`).
+- Domain: `src/domain/<x>.test.ts`. Pure web logic: `web/src/lib/**/*.test.ts` (root vitest).
+- Components/pages: `web/src/**/*.test.tsx`, vitest of `web/` with `renderToStaticMarkup`; the pure component
+  separated from the one that does `fetch`; loading, empty and error states.
+- Build: `tests/build/*.test.ts` over `web/out` (`pnpm test:build`). E2E: `tests/e2e/*.spec.ts` (Playwright).
+- Commands: `pnpm typecheck && pnpm test` (fast); `pnpm build && pnpm test:build`; `pnpm e2e`.
+- A task is done with `pnpm typecheck && pnpm test && pnpm build && pnpm test:build` green.
 
 ## Git
-- Ramas: `sf/<job-id>` para la fábrica; `feature/<x>` para humanos.
-- Commits convencionales (`feat:`, `fix:`, `chore:`, `test:`, `docs:`). Un commit por tarea.
-- PR: título, descripción con «Qué / Por qué / Cómo probar».
+- Branches: `sf/<job-id>` for the factory; `feature/<x>` for humans.
+- Conventional commits (`feat:`, `fix:`, `chore:`, `test:`, `docs:`). One commit per task.
+- PR: title, description with «Qué / Por qué / Cómo probar».
 
 ## UI
-- Design system **Astryx** (`@astryxdesign/core`, un componente por import). Marco en `web/src/ui/Frame.tsx`,
-  aplicado una vez en `web/src/app/layout.tsx`; las páginas solo aportan el cuerpo con un único `Heading level={1}`.
-- Tokens: overrides del tema en `web/src/app/globals.css` (selector `[data-astryx-theme="neutral"], … [data-astryx-media]`),
-  copia del bloque de `docs/DESIGN.md`. Es el único sitio con hex. Dirección visual y reglas en `brain/design.md`.
-- Composiciones propias (cinta, deslizador, pasos…) en `web/src/ui/`, solo con primitivas Astryx y `var(--…)`;
-  se registran en `docs/astryx-componentes.md` (D0). Ilustraciones SVG en `web/src/ui/art.tsx`.
-- Ninguna vista escribe `<div>`, `<span>`, `<style>`, `style={{}}`, colores, tamaños ni fuentes sueltos.
-- Navegación en `NAV` (`web/src/config.ts`); páginas públicas en `PAGES` (`web/src/lib/site.ts`).
-- Texto en español, «tú», frases cortas, sin jerga técnica.
+- **Astryx** design system (`@astryxdesign/core`, one component per import). Frame in `web/src/ui/Frame.tsx`,
+  applied once in `web/src/app/layout.tsx`; pages only provide the body with a single `Heading level={1}`.
+- Tokens: theme overrides in `web/src/app/globals.css` (selector `[data-astryx-theme="neutral"], … [data-astryx-media]`),
+  a copy of the block in `docs/DESIGN.md`. It is the only place with hex. Visual direction and rules in `brain/design.md`.
+- Own compositions (tape, slider, steps…) in `web/src/ui/`, only with Astryx primitives and `var(--…)`;
+  they are registered in `docs/astryx-componentes.md` (D0). SVG illustrations in `web/src/ui/art.tsx`.
+- No view writes loose `<div>`, `<span>`, `<style>`, `style={{}}`, colours, sizes or fonts.
+- Navigation in `NAV` (`web/src/config.ts`); public pages in `PAGES` (`web/src/lib/site.ts`).
+- UI text in Spanish, informal «tú», short sentences, no technical jargon.
