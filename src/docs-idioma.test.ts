@@ -75,4 +75,8 @@ describe('docs in English', () => {
   it('brain/design-brief.md keeps the "Estado: aprobado" marker the factory reads', () => {
     expect(read('brain/design-brief.md')).toMatch(/^Estado: aprobado$/m);
   });
+
+  it('docs/PRD.md keeps the `## Cambios` heading that sf prd-check reads', () => {
+    expect(read('docs/PRD.md')).toMatch(/^## Cambios$/m);
+  });
 });

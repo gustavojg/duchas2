@@ -1,10 +1,10 @@
-# PRD: Duchas 2 — web de reparación y esmaltado de platos de ducha en Madrid
+# PRD: Duchas 2 — shower tray repair and enamelling website in Madrid
 
-Fecha: 2026-11-14 · Revisión 1 · Fuentes: `docs/vision.md` (fuente principal) y `docs/research.md`.
+Date: 2026-11-14 · Revision 1 · Sources: `docs/vision.md` (main source) and `docs/research.md`.
 
-## Introducción: la visión de la persona
+## Introduction: the person's vision
 
-Este PRD respeta la visión inicial tal como se dio. Las ideas clave, en palabras de la visión:
+This PRD respects the initial vision as it was given. The key ideas, in the words of the vision:
 
 > «Web comercial en React para una empresa de Madrid que repara y esmalta platos de ducha, bañeras y
 > sanitarios sin obras ni polvo, con catálogo de servicios, preguntas frecuentes, galería antes/después y
@@ -18,374 +18,374 @@ Este PRD respeta la visión inicial tal como se dio. Las ideas clave, en palabra
 > «Honesto: no prometer plazos ni precios que el cliente no confirme; donde falte el dato, texto
 > provisional marcado como {{PENDIENTE}}.»
 
-Decisiones de la visión que este PRD no cambia:
-- Los platos de ducha son el **servicio principal** y el primero del catálogo.
-- React, HTML estático por página, design system **Astryx** (sin DS propio ni HTML suelto).
-- Un solo teléfono y un solo WhatsApp en todo el sitio; `{{MARCA}}` y `{{PENDIENTE}}` donde falten datos.
-- Tono en «tú», frases cortas, honesto: no se publican precios, plazos, años ni reseñas sin confirmar.
-- Contenido en ficheros de datos editables sin tocar componentes.
-- Todo funciona y se prueba en local, sin servicios de pago.
-- El alcance del MVP son las 5 funcionalidades sugeridas en la visión.
+Decisions of the vision that this PRD does not change:
+- Shower trays are the **main service** and the first in the catalogue.
+- React, static HTML per page, **Astryx** design system (no design system of our own, no loose HTML).
+- A single phone number and a single WhatsApp across the whole site; `{{MARCA}}` and `{{PENDIENTE}}` where data is missing.
+- Tone in the informal «tú», short sentences, honest: no prices, deadlines, years or reviews are published unconfirmed.
+- Content in data files that can be edited without touching components.
+- Everything works and is tested locally, with no paid services.
+- The MVP scope is the 5 features suggested in the vision.
 
-Las mejoras que surgieron del discovery fueron propuestas y la persona las aceptó todas (decisión:
-«todas»). Están incorporadas como decisiones en la sección **Propuestas de cambio aceptadas** y en los
-criterios de F1, F2 y F4 que las recogen.
+The improvements that came out of discovery were proposals and the person accepted all of them (decision:
+«todas»). They are incorporated as decisions in the section **Accepted change proposals** and in the
+criteria of F1, F2 and F4 that cover them.
 
-### Regla común: datos confirmados y textos alternativos
+### Common rule: confirmed data and fallback texts
 
-Todo plazo, precio, cifra o promesa comercial sale del fichero de contacto/negocio y solo se muestra si
-está marcado como confirmado por el cliente. Si no lo está, se muestra un texto alternativo fijo que no
-promete nada. Esta tabla es vinculante para F1-F5:
+Every deadline, price, figure or commercial promise comes from the contact/business file and is only shown if
+it is marked as confirmed by the client. If it is not, a fixed fallback text that promises nothing is shown.
+This table is binding for F1-F5:
 
-| Dato | Texto si está confirmado (ejemplo) | Texto alternativo si NO está confirmado |
+| Data | Text if confirmed (example) | Fallback text if NOT confirmed |
 |---|---|---|
-| Plazo de presupuesto | «Presupuesto gratuito en 24 h» | «Presupuesto gratuito y sin compromiso» |
-| Duración de la reparación | «Reparado en unas horas» / «en el día» | «Sin obras ni polvo» |
-| Plazo de respuesta al formulario | «Te respondemos en menos de 24 h» | «Te respondemos lo antes posible» |
-| Años de experiencia | «{N} años reparando baños» | Se oculta el dato (no se muestra cifra) |
-| Garantía | «Garantía por escrito de {N} años» | «Garantía por escrito» + `{{PENDIENTE}}` del plazo |
-| Precio «desde» | «Desde {X} €» | «Pide presupuesto gratuito» |
+| Quote deadline | «Presupuesto gratuito en 24 h» | «Presupuesto gratuito y sin compromiso» |
+| Repair duration | «Reparado en unas horas» / «en el día» | «Sin obras ni polvo» |
+| Form response deadline | «Te respondemos en menos de 24 h» | «Te respondemos lo antes posible» |
+| Years of experience | «{N} años reparando baños» | The figure is hidden (no number is shown) |
+| Warranty | «Garantía por escrito de {N} años» | «Garantía por escrito» + `{{PENDIENTE}}` for the term |
+| "From" price | «Desde {X} €» | «Pide presupuesto gratuito» |
 
-En el entorno local de desarrollo los huecos pueden verse como `{{PENDIENTE}}` para que el cliente
-los detecte; el texto alternativo es lo que ve el visitante en el build de producción. Un criterio
-de aceptación que mencione un plazo se cumple con cualquiera de las dos columnas según el estado del dato.
+In the local development environment the gaps may show as `{{PENDIENTE}}` so that the client
+spots them; the fallback text is what the visitor sees in the production build. An acceptance criterion
+that mentions a deadline is met with either column depending on the state of the data.
 
-## 1. Objetivo y propuesta de valor
+## 1. Goal and value proposition
 
-**Objetivo del MVP:** que un particular de Madrid que llega desde el móvil con el plato de ducha dañado
-entienda en menos de dos minutos que se puede reparar sin obra y con garantía, y escriba por WhatsApp con
-foto, llame o rellene el formulario.
+**MVP goal:** that a private individual in Madrid who arrives from a phone with a damaged shower tray
+understands in under two minutes that it can be repaired without building work and with a warranty, and
+writes on WhatsApp with a photo, calls or fills in the form.
 
-**Propuesta de valor:** reparar y esmaltar el plato de ducha (y la bañera o los azulejos) en casa, sin
-obras ni polvo, por bastante menos que cambiarlo, con presupuesto gratuito a partir de una foto y garantía
-por escrito.
+**Value proposition:** repair and enamel the shower tray (and the bathtub or the tiles) at home, with no
+building work or dust, for far less than replacing it, with a free quote from a photo and a written
+warranty.
 
-**Por qué ahora y por qué gana** (evidencia de `docs/research.md`):
-- Ningún competidor de Madrid (Repaban, Redesban, Vilasmalt, Caldisban) tiene el plato de ducha como
-  servicio principal; todos lo citan de pasada.
-- Ninguno publica precios ni reseñas propias, y casi ninguno da plazo de garantía. Repaban tiene dos
-  teléfonos distintos y copyright 2019.
-- El sustituto (cambiar bañera por plato) cuesta 865-1.200 € en Madrid; esmaltar una bañera cuesta
-  150-400 € según portales. Esa diferencia es el argumento de venta.
+**Why now and why it wins** (evidence from `docs/research.md`):
+- No competitor in Madrid (Repaban, Redesban, Vilasmalt, Caldisban) has the shower tray as its main
+  service; they all mention it in passing.
+- None publishes prices or reviews of their own, and almost none gives a warranty term. Repaban has two
+  different phone numbers and a 2019 copyright.
+- The substitute (replacing a bathtub with a shower tray) costs 865-1,200 € in Madrid; enamelling a bathtub costs
+  150-400 € according to portals. That difference is the selling point.
 
-**Métricas de éxito del MVP** (comprobables en local):
-- Desde la portada en móvil (360 px), los botones «Llamar» y «WhatsApp» se ven sin hacer scroll.
-- Lighthouse móvil ≥ 90 en las cuatro métricas en portada, página de platos de ducha y FAQ.
-- Un formulario enviado llega por email (Mailpit en local) y queda guardado en local.
+**MVP success metrics** (checkable locally):
+- From the home page on a phone (360 px), the «Llamar» and «WhatsApp» buttons are visible without scrolling.
+- Mobile Lighthouse ≥ 90 on all four metrics on the home page, the shower tray page and the FAQ.
+- A submitted form arrives by email (Mailpit locally) and is stored locally.
 
 ## 2. Avatar
 
-**Marta Gil, 47 años, Carabanchel (Madrid).** Administrativa; vive con su pareja y dos hijos
-adolescentes en un piso de los 80 con un plato de ducha de porcelana al que se le cayó un bote de cristal:
-tiene un desconchón con una mancha de óxido que crece. Busca desde el móvil, en el baño, con la avería
-delante: «plato de ducha desconchado arreglar».
+**Marta Gil, 47, Carabanchel (Madrid).** Office worker; lives with her partner and two teenage
+children in a 1980s flat with a porcelain shower tray on which a glass jar was dropped:
+it has a chip with a growing rust stain. She searches from her phone, in the bathroom, with the damage
+in front of her: «plato de ducha desconchado arreglar».
 
-- **Qué quiere:** saber si se puede arreglar sin cambiar el plato, cuánto le costará más o menos, y
-  mandar una foto para que le digan algo rápido, sin tener que explicarlo por teléfono en horario de
-  trabajo.
-- **Qué le frustra:** pensar que tiene que levantar azulejos y pagar más de 1.000 €; webs con textos
-  largos y en «usted» que no dicen precio; no saber si el número al que llama es el bueno; pedir
-  presupuesto en un portal y recibir cinco llamadas de desconocidos; no saber cuánto tiempo estará sin
-  ducha.
+- **What she wants:** to know whether it can be fixed without replacing the tray, roughly how much it will cost, and to
+  send a photo so someone tells her something quickly, without having to explain it by phone during
+  working hours.
+- **What frustrates her:** thinking she has to lift tiles and pay more than 1,000 €; websites with long texts
+  in the formal «usted» that give no price; not knowing whether the number she calls is the right one; asking for a
+  quote on a portal and receiving five calls from strangers; not knowing how long she will be without a
+  shower.
 
-**Visitante secundario:** Javier, responsable de mantenimiento de un hotel de 60 habitaciones en
-Madrid centro, que necesita renovar 15 bañeras sin cerrar habitaciones más de un día. Le interesa la
-página «Hoteles y comunidades», las referencias y la garantía por escrito.
+**Secondary visitor:** Javier, maintenance manager of a 60-room hotel in central
+Madrid, who needs to renovate 15 bathtubs without closing rooms for more than a day. He is interested in the
+«Hoteles y comunidades» page, the references and the written warranty.
 
-## 3. Alcance del MVP
+## 3. MVP scope
 
-Cinco funcionalidades, las de la visión. Todo el contenido sale de ficheros de datos; donde falte el
-dato del cliente se aplica la regla común de datos confirmados (arriba).
+Five features, the ones from the vision. All content comes from data files; where client data is
+missing, the common rule on confirmed data (above) applies.
 
-### D0. Dependencia obligatoria previa: validación de Astryx (bloquea F1, F2, F4 y F5)
+### D0. Mandatory prior dependency: Astryx validation (blocks F1, F2, F4 and F5)
 
-No es una funcionalidad para el usuario, es una puerta. Antes de construir componentes de F1, F2, F4 y F5:
+It is not a user feature, it is a gate. Before building components for F1, F2, F4 and F5:
 
-- El arquitecto fija la versión exacta de `@astryxdesign/core` en `package.json` y lista sus componentes
-  con su CLI (`npx @astryxdesign/cli component --list` o equivalente documentado).
-- Deja en `docs/astryx-componentes.md` una tabla con estas piezas y, para cada una, qué componente de
-  Astryx se usa: botón, enlace, tarjeta, titular/texto, layout/stack, **acordeón/desplegable** (FAQ),
-  **deslizador antes/después**, **campo de texto, desplegable de selección, casilla, adjuntar archivo,
-  área de texto, mensaje de error de campo** (formulario), banner (cookies) e imagen.
-- **Alternativa aprobada** si falta una pieza: componerla con componentes primitivos de Astryx
-  (Stack, Box/Layout, Button, Text…) y solo sus tokens (`--color-*`, `--font-*`, `--spacing-*`), en un
-  componente propio del proyecto documentado en esa tabla. Esto cumple la visión (se compone con Astryx,
-  no es un DS propio). Para el deslizador y los campos, el elemento nativo mínimo imprescindible
-  (`input type="range"`, `input`, `select`, `input type="file"`) se envuelve en esa composición y se
-  estiliza solo con tokens de Astryx.
-- Si una pieza no puede resolverse ni así, el trabajo se para y se pregunta a la persona (pregunta
-  abierta 13) antes de seguir con la funcionalidad afectada.
+- The architect pins the exact version of `@astryxdesign/core` in `package.json` and lists its components
+  with its CLI (`npx @astryxdesign/cli component --list` or a documented equivalent).
+- Leaves in `docs/astryx-componentes.md` a table with these pieces and, for each one, which Astryx
+  component is used: button, link, card, headline/text, layout/stack, **accordion/collapsible** (FAQ),
+  **before/after slider**, **text field, selection dropdown, checkbox, file attachment,
+  text area, field error message** (form), banner (cookies) and image.
+- **Approved alternative** if a piece is missing: compose it from Astryx primitive components
+  (Stack, Box/Layout, Button, Text…) and only their tokens (`--color-*`, `--font-*`, `--spacing-*`), in a
+  component of the project's own documented in that table. This meets the vision (it is composed with Astryx,
+  it is not a design system of our own). For the slider and the fields, the minimum essential native element
+  (`input type="range"`, `input`, `select`, `input type="file"`) is wrapped in that composition and
+  styled only with Astryx tokens.
+- If a piece cannot be resolved even that way, the work stops and the person is asked (open
+  question 13) before continuing with the affected feature.
 
-Criterios de aceptación:
-- Existe `docs/astryx-componentes.md` con la versión fijada y una fila por cada pieza listada, con
-  «componente Astryx» o «composición con primitivas» y su nombre.
-- Una búsqueda en el código de colores, tamaños de fuente o espaciados escritos a mano (fuera de tokens
-  de Astryx) no devuelve resultados.
+Acceptance criteria:
+- `docs/astryx-componentes.md` exists with the pinned version and one row for each listed piece, with
+  «Astryx component» or «composition with primitives» and its name.
+- A code search for hand-written colors, font sizes or spacings (outside Astryx
+  tokens) returns no results.
 
-### F1. Portada completa
+### F1. Complete home page
 
-Hero con titular de beneficio y botones «Llamar» y «WhatsApp»; franja de confianza; catálogo de servicios
-en tarjetas (plato de ducha primero); «cómo trabajamos» en 4 pasos; antes/después con deslizador; precios
-«desde»; reseñas; FAQ resumida; zonas; formulario.
+Hero with a benefit headline and «Llamar» and «WhatsApp» buttons; trust strip; service catalogue
+in cards (shower tray first); «how we work» in 4 steps; before/after with a slider; "from" prices;
+reviews; short FAQ; areas; form.
 
-Criterios de aceptación:
-- En un móvil de 360 px, sin hacer scroll, el usuario ve el titular, «Llamar» y «WhatsApp».
-- El titular habla de reparar sin obras y con garantía; solo dice «en el día» o «en unas horas» si la
-  duración está confirmada en datos; si no, usa el texto alternativo de la tabla.
-- Los botones «Llamar» y «WhatsApp» miden al menos 44 × 44 px y abren `tel:` y `wa.me` con el número del
-  fichero de contacto.
-- La franja de confianza muestra garantía por escrito, «sin obras» y «hoteles»; los años solo aparecen
-  si están confirmados y el plazo de garantía sigue la tabla de textos alternativos.
-- La primera tarjeta del catálogo es «Reparación y esmaltado de platos de ducha»; hay una tarjeta por
-  servicio del fichero de datos y cada una lleva a su página.
-- El bloque «cómo trabajamos» muestra 4 pasos en este orden: foto por WhatsApp → presupuesto → reparación
-  → garantía. El paso 2 dice «en 24 h» y el paso 3 «en unas horas» solo si esos plazos están
-  confirmados; si no, se ven «Presupuesto gratuito y sin compromiso» y «Reparación sin obras ni polvo».
-- Al cambiar en el fichero de datos un plazo de «no confirmado» a «confirmado» y regenerar el sitio, el
-  texto de la portada cambia sin tocar componentes.
-- El usuario puede arrastrar el deslizador antes/después con el dedo y moverlo con las flechas del
-  teclado; hay un enlace a la galería completa.
-- El bloque de precios muestra los importes «desde» confirmados; si no hay ninguno, muestra el texto
-  alternativo de presupuesto y un botón de WhatsApp.
-- Se ven las reseñas del fichero con nota media y número de opiniones; la nota mostrada coincide con la
-  de los datos estructurados. Si el fichero no tiene reseñas, el bloque no aparece y no se emite
-  AggregateRating.
-- La FAQ resumida muestra entre 4 y 6 preguntas que se abren y cierran al tocarlas (y con teclado) y
-  enlaza a la FAQ completa.
-- Hay un bloque «¿Reparar o cambiar?» con una tabla corta de coste, tiempo y obra (reparación frente a
-  sustitución); las cifras salen del fichero de datos y siguen la regla de datos confirmados; sin
-  cifras confirmadas, la tabla compara solo tiempo y obra («sin obras ni polvo» frente a obra).
-- No hay scroll horizontal entre 320 y 1440 px.
+Acceptance criteria:
+- On a 360 px phone, without scrolling, the user sees the headline, «Llamar» and «WhatsApp».
+- The headline talks about repairing without building work and with a warranty; it only says «en el día» or «en unas horas» if the
+  duration is confirmed in the data; otherwise it uses the fallback text from the table.
+- The «Llamar» and «WhatsApp» buttons measure at least 44 × 44 px and open `tel:` and `wa.me` with the number from the
+  contact file.
+- The trust strip shows written warranty, «sin obras» and «hoteles»; the years only appear
+  if confirmed and the warranty term follows the fallback texts table.
+- The first catalogue card is «Reparación y esmaltado de platos de ducha»; there is one card per
+  service in the data file and each one leads to its page.
+- The «how we work» block shows 4 steps in this order: photo via WhatsApp → quote → repair
+  → warranty. Step 2 says «en 24 h» and step 3 «en unas horas» only if those deadlines are
+  confirmed; otherwise «Presupuesto gratuito y sin compromiso» and «Reparación sin obras ni polvo» are shown.
+- When a deadline is changed in the data file from "not confirmed" to "confirmed" and the site is regenerated, the
+  home page text changes without touching components.
+- The user can drag the before/after slider with a finger and move it with the keyboard arrow keys;
+  there is a link to the full gallery.
+- The prices block shows the confirmed "from" amounts; if there are none, it shows the fallback
+  quote text and a WhatsApp button.
+- The reviews from the file are shown with the average rating and the number of reviews; the rating shown matches the one in
+  the structured data. If the file has no reviews, the block does not appear and no
+  AggregateRating is emitted.
+- The short FAQ shows between 4 and 6 questions that open and close when tapped (and with the keyboard) and
+  links to the full FAQ.
+- There is a «¿Reparar o cambiar?» block with a short table of cost, time and building work (repair versus
+  replacement); the figures come from the data file and follow the confirmed data rule; without
+  confirmed figures, the table compares only time and building work («sin obras ni polvo» versus building work).
+- There is no horizontal scroll between 320 and 1440 px.
 
-### F2. Página de reparación y esmaltado de platos de ducha
+### F2. Shower tray repair and enamelling page
 
-Página larga y trabajada para SEO: daños (grieta, golpe, desconchón, perforación, manchas, pérdida de
-brillo), cambio de color, antideslizante, materiales que se reparan, proceso, precio orientativo,
-antes/después del servicio, FAQ propia y llamada a la acción.
+A long page worked for SEO: damage (crack, knock, chip, perforation, stains, loss of
+gloss), colour change, anti-slip, materials that are repaired, process, indicative price,
+before/after of the service, its own FAQ and a call to action.
 
-Criterios de aceptación:
-- La página tiene un único H1 que incluye «plato de ducha» y «Madrid», y un title y description únicos.
-- El usuario encuentra un apartado por cada daño de la lista y uno de antideslizante y cambio de color.
-- Se ve el mismo bloque «¿Reparar o cambiar?» de la portada, resumido y sin páginas por barrio.
-- Se ve la lista de materiales que se reparan; un material no confirmado por el cliente no aparece como
-  reparable (en local se ve `{{PENDIENTE}}`).
-- Hay al menos 5 preguntas frecuentes del plato de ducha (cuánto dura, cuándo se puede usar la ducha,
-  qué materiales, antideslizante, golpe/desconchón y óxido) desplegables; las respuestas con plazos
-  siguen la tabla de textos alternativos.
-- El botón de WhatsApp de esta página abre un mensaje precargado que menciona la página de platos de
-  ducha y pide la foto del daño.
-- Hay una galería antes/después con solo fotos del servicio «platos de ducha» (o huecos marcados con el
-  tamaño definitivo y qué foto va).
-- Al ver el código de la página se encuentran datos estructurados Service, FAQPage y BreadcrumbList
-  válidos (pasan el validador de schema.org), y las migas de pan se ven en pantalla.
-- Lighthouse móvil ≥ 90 en las cuatro métricas.
+Acceptance criteria:
+- The page has a single H1 that includes «plato de ducha» and «Madrid», and a unique title and description.
+- The user finds one section for each damage in the list and one for anti-slip and colour change.
+- The same «¿Reparar o cambiar?» block from the home page is shown, summarised and without per-district pages.
+- The list of materials that are repaired is shown; a material not confirmed by the client does not appear as
+  repairable (locally `{{PENDIENTE}}` is shown).
+- There are at least 5 collapsible shower tray frequently asked questions (how long it lasts, when the shower can be used,
+  which materials, anti-slip, knock/chip and rust); answers with deadlines
+  follow the fallback texts table.
+- The WhatsApp button on this page opens a preloaded message that mentions the shower tray
+  page and asks for a photo of the damage.
+- There is a before/after gallery with only photos of the «platos de ducha» service (or placeholders marked with the
+  final size and which photo goes there).
+- Viewing the page source reveals valid Service, FAQPage and BreadcrumbList structured data
+  (they pass the schema.org validator), and the breadcrumbs are visible on screen.
+- Mobile Lighthouse ≥ 90 on all four metrics.
 
-### F3. Páginas del resto de servicios y «Hoteles y comunidades»
+### F3. Pages for the remaining services and «Hoteles y comunidades»
 
-Ocho páginas de servicio (bañeras completas, esmaltado parcial, perforadas y óxido, azulejos, bañeras de
-patas, juntas y sellado, mamparas, mármol y piedra) más «Hoteles y comunidades», todas con la misma
-plantilla y generadas desde el fichero de servicios.
+Eight service pages (full bathtubs, partial enamelling, perforated and rust, tiles, clawfoot
+bathtubs, joints and sealing, shower screens, marble and stone) plus «Hoteles y comunidades», all with the same
+template and generated from the services file.
 
-Criterios de aceptación:
-- Existe una página por cada servicio del fichero; al añadir un servicio nuevo al fichero y regenerar el
-  sitio, aparece su página y su tarjeta sin tocar componentes.
-- Cada página muestra: qué problema resuelve, cómo se hace, precio «desde» confirmado o el texto
-  alternativo, antes/después del servicio, 2-4 preguntas propias y botones de llamada y WhatsApp.
-- El WhatsApp de cada página lleva un mensaje precargado que nombra ese servicio.
-- Cada página tiene title, description y canonical únicos, y datos Service y BreadcrumbList.
-- «Hoteles y comunidades» explica cómo se renuevan baños sin cerrar habitaciones, muestra las
-  referencias del fichero (si no hay, el bloque no aparece) y un WhatsApp con mensaje para empresas.
-- Al final de cada página se ven enlaces a 2-3 servicios relacionados.
+Acceptance criteria:
+- There is one page for each service in the file; when a new service is added to the file and the
+  site is regenerated, its page and its card appear without touching components.
+- Each page shows: which problem it solves, how it is done, confirmed "from" price or the fallback
+  text, before/after of the service, 2-4 questions of its own and call and WhatsApp buttons.
+- The WhatsApp of each page carries a preloaded message that names that service.
+- Each page has a unique title, description and canonical, and Service and BreadcrumbList data.
+- «Hoteles y comunidades» explains how bathrooms are renovated without closing rooms, shows the
+  references from the file (if there are none, the block does not appear) and a WhatsApp with a message for businesses.
+- At the end of each page there are links to 2-3 related services.
 
-### F4. Páginas de soporte: FAQ, Tarifas, Antes y después, Quiénes somos, Zonas, Contacto y legales
+### F4. Support pages: FAQ, Rates, Before and after, About us, Areas, Contact and legal
 
-Criterios de aceptación:
-- **FAQ:** muestra todas las preguntas del fichero agrupadas por tema, desplegables, con datos
-  FAQPage; incluye las 7 de la referencia adaptadas al plato de ducha y las propias de la visión.
-- **Tarifas:** tabla de precios «desde» por trabajo con la nota «precio orientativo; el presupuesto final
-  depende del daño»; los trabajos sin precio confirmado muestran el texto alternativo de presupuesto.
-- **Antes y después:** el usuario filtra la galería por servicio y solo ve las fotos de ese servicio;
-  cada foto tiene alt descriptivo; los huecos sin foto muestran qué foto va.
-- **Quiénes somos:** forma de trabajar, años (solo si confirmados) y garantía con plazo y condiciones
-  según la tabla de textos alternativos.
-- **Zonas donde trabajamos:** lista de Madrid capital y municipios del área metropolitana del fichero.
-- **Contacto:** un único teléfono, un único WhatsApp, email, horario y formulario.
-- **Aviso legal, privacidad y cookies:** existen, enlazados desde el pie; muestran razón social, NIF y
-  domicilio del fichero (o `{{PENDIENTE}}`).
-- **Privacidad y conservación:** la página de privacidad indica responsable, finalidad, base legal y el
-  plazo de conservación de peticiones y fotos, que se lee del mismo valor de configuración que usa el
-  borrado automático de F5 (por defecto 90 días). Al cambiar ese valor y regenerar, el texto cambia.
-- En todo el sitio el teléfono que se ve es el mismo: se busca el número en cualquier página y solo
-  aparece el del fichero de contacto.
-- El sitio genera en el build `sitemap.xml` con todas las páginas, `robots.txt`, Open Graph por página y
-  LocalBusiness en la portada.
-- **Modo borrador:** mientras queden `{{PENDIENTE}}` en aviso legal, teléfono o garantía, el build
-  añade `noindex` a todas las páginas y muestra por consola un aviso que lista los datos que faltan; con
-  todo completo, el build no añade `noindex` ni avisa.
-- Sin analítica configurada no aparece banner de cookies; al pegar un ID de GA4 en la configuración
-  aparece un banner con «Aceptar» y «Rechazar» igual de visibles y GA4 no se carga hasta aceptar.
+Acceptance criteria:
+- **FAQ:** shows all the questions in the file grouped by topic, collapsible, with FAQPage
+  data; it includes the 7 from the reference adapted to the shower tray and the ones of its own from the vision.
+- **Rates:** table of "from" prices per job with the note «precio orientativo; el presupuesto final
+  depende del daño»; jobs without a confirmed price show the fallback quote text.
+- **Before and after:** the user filters the gallery by service and only sees the photos of that service;
+  each photo has a descriptive alt; the placeholders without a photo show which photo goes there.
+- **About us:** way of working, years (only if confirmed) and warranty with term and conditions
+  according to the fallback texts table.
+- **Areas where we work:** list of Madrid city and municipalities of the metropolitan area from the file.
+- **Contact:** a single phone, a single WhatsApp, email, opening hours and form.
+- **Legal notice, privacy and cookies:** they exist, linked from the footer; they show company name, tax ID and
+  address from the file (or `{{PENDIENTE}}`).
+- **Privacy and retention:** the privacy page states the controller, purpose, legal basis and the
+  retention period of requests and photos, which is read from the same configuration value used by the
+  automatic deletion of F5 (90 days by default). When that value is changed and the site regenerated, the text changes.
+- Across the whole site the phone number shown is the same: searching for the number on any page only
+  finds the one from the contact file.
+- The build generates `sitemap.xml` with all the pages, `robots.txt`, Open Graph per page and
+  LocalBusiness on the home page.
+- **Draft mode:** while `{{PENDIENTE}}` remains in the legal notice, phone or warranty, the build
+  adds `noindex` to every page and prints a console warning listing the missing data; with
+  everything complete, the build adds no `noindex` and does not warn.
+- Without analytics configured there is no cookie banner; when a GA4 ID is pasted into the configuration
+  a banner appears with «Aceptar» and «Rechazar» equally visible, and GA4 does not load until accepted.
 
-### F5. Contacto y conversión
+### F5. Contact and conversion
 
-WhatsApp precargado por página, teléfono con `tel:` y horario, y formulario con foto que envía email y
-guarda la petición en local.
+Preloaded WhatsApp per page, phone with `tel:` and opening hours, and a form with a photo that sends an email and
+stores the request locally.
 
-Entorno: el sitio es Next.js con exportación estática (decisión aceptada) y en el MVP el envío lo
-atiende un pequeño servicio Node propio que corre **solo en local**, y el
-email sale a **Mailpit** en local (SMTP normal configurable por variables de entorno para cuando se
-despliegue). No se contrata ni se configura ningún servicio externo.
+Environment: the site is Next.js with static export (accepted decision) and in the MVP submission is
+handled by a small Node service of our own that runs **only locally**, and the
+email goes out to **Mailpit** locally (normal SMTP configurable through environment variables for when it is
+deployed). No external service is contracted or configured.
 
-Valores fijados (configurables por variable de entorno, estos son los valores por defecto):
-- Foto: **una** foto opcional, formatos JPEG, PNG, WebP o HEIC, **máximo 10 MB**.
-- Límite: **5 envíos por IP en una ventana de 60 minutos**.
-- Conservación: **90 días** (pendiente de confirmar por el cliente, pregunta abierta 8).
+Fixed values (configurable through environment variables; these are the defaults):
+- Photo: **one** optional photo, JPEG, PNG, WebP or HEIC formats, **maximum 10 MB**.
+- Limit: **5 submissions per IP in a 60-minute window**.
+- Retention: **90 days** (pending confirmation by the client, open question 8).
 
-Criterios de aceptación:
-- El formulario pide nombre, teléfono, tipo de pieza (plato de ducha, bañera, azulejos, otro), daño,
-  foto opcional, zona y mensaje, más una casilla obligatoria de aceptación de la privacidad con enlace.
-- Si el usuario deja vacío nombre o teléfono, no marca la casilla, o el teléfono no tiene formato válido
-  (9 dígitos españoles, con o sin +34), ve un mensaje junto al campo y el formulario no se envía. Si la
-  validación llega al servidor y falla, responde **HTTP 400** con el campo erróneo y el usuario ve el
-  mensaje junto a ese campo.
-- El usuario puede adjuntar una foto desde la cámara o la galería del móvil. Si la foto supera 10 MB ve
-  «La foto pesa más de 10 MB; prueba con otra o envíala por WhatsApp» antes de enviar; si el servidor
-  recibe un archivo mayor responde **HTTP 413** y se ve el mismo aviso. Si no es JPEG, PNG, WebP o HEIC
-  ve «Solo se admiten fotos (JPG, PNG, WebP o HEIC)» y el servidor responde **HTTP 415**.
-- Al enviar con éxito (**HTTP 201**), el usuario ve una confirmación con el plazo de respuesta según la
-  tabla de textos alternativos y un botón de WhatsApp por si quiere adelantar la foto.
-- La empresa recibe un email con todos los campos y la foto adjunta (comprobable en Mailpit en local), y
-  la petición queda guardada en local con su foto.
-- Un envío con el campo trampa (honeypot) relleno recibe la misma respuesta de éxito (HTTP 201) para no
-  dar pistas, pero no genera email ni se guarda.
-- El sexto envío desde la misma IP dentro de 60 minutos responde **HTTP 429** sin enviar email ni guardar,
-  y el usuario ve «Has enviado varias peticiones; llámanos o escríbenos por WhatsApp» con ambos botones.
-  Pasada la ventana, vuelve a poder enviar.
-- Si el envío falla (servidor caído o **HTTP 5xx**), el usuario ve un mensaje de error con el teléfono y
-  el WhatsApp, y no pierde lo que escribió.
-- **Borrado automático:** las peticiones y sus fotos con más días que el plazo configurado se borran
-  solas (al arrancar el servicio y una vez al día). Prueba: con el plazo a 0 días o con una petición de
-  fecha antigua, tras ejecutar la limpieza ni la petición ni su foto existen en el almacenamiento local;
-  una petición reciente sigue ahí.
-- El botón flotante de WhatsApp en móvil está en todas las páginas y su mensaje cambia según la página.
+Acceptance criteria:
+- The form asks for name, phone, type of piece (shower tray, bathtub, tiles, other), damage,
+  optional photo, area and message, plus a mandatory privacy acceptance checkbox with a link.
+- If the user leaves name or phone empty, does not tick the checkbox, or the phone has no valid format
+  (9 Spanish digits, with or without +34), they see a message next to the field and the form is not sent. If the
+  validation reaches the server and fails, it responds **HTTP 400** with the wrong field and the user sees the
+  message next to that field.
+- The user can attach a photo from the phone camera or gallery. If the photo exceeds 10 MB they see
+  «La foto pesa más de 10 MB; prueba con otra o envíala por WhatsApp» before sending; if the server
+  receives a larger file it responds **HTTP 413** and the same notice is shown. If it is not JPEG, PNG, WebP or HEIC
+  they see «Solo se admiten fotos (JPG, PNG, WebP o HEIC)» and the server responds **HTTP 415**.
+- On successful submission (**HTTP 201**), the user sees a confirmation with the response deadline according to the
+  fallback texts table and a WhatsApp button in case they want to send the photo ahead.
+- The company receives an email with all the fields and the photo attached (checkable in Mailpit locally), and
+  the request is stored locally with its photo.
+- A submission with the honeypot field filled in gets the same success response (HTTP 201) so as not to
+  give clues, but it generates no email and is not stored.
+- The sixth submission from the same IP within 60 minutes responds **HTTP 429** without sending email or storing,
+  and the user sees «Has enviado varias peticiones; llámanos o escríbenos por WhatsApp» with both buttons.
+  After the window, they can submit again.
+- If submission fails (server down or **HTTP 5xx**), the user sees an error message with the phone and
+  the WhatsApp, and does not lose what they typed.
+- **Automatic deletion:** requests and their photos older than the configured period are deleted
+  automatically (at service start and once a day). Test: with the period at 0 days or with a request with an
+  old date, after running the cleanup neither the request nor its photo exists in local storage;
+  a recent request is still there.
+- The floating WhatsApp button on mobile is on every page and its message changes according to the page.
 
-## 4. Después del MVP
+## 4. After the MVP
 
-- Páginas por distrito y municipio de Madrid (reutilizando los datos de zonas del producto `duchas`).
-- Panel de administración con contraseña para ver peticiones y editar servicios, precios, reseñas y
-  galería.
-- Reseñas de Google automáticas (Places API, tiene coste por uso) con caché y fichero de respaldo.
-- Blog con plantilla SEO y 10 artículos.
-- Calculadora orientativa de presupuesto que termine en WhatsApp precargado.
-- Mapa de zonas (OpenStreetMap/Leaflet).
-- Despliegue en producción: dominio (de pago, ~10-15 €/año), hosting del front estático y alojamiento
-  del servicio del formulario con SMTP real.
-- Analítica autoalojada (Plausible/Umami) si no se usa GA4.
+- Pages per district and municipality of Madrid (reusing the area data of the `duchas` product).
+- Password-protected admin panel to view requests and edit services, prices, reviews and
+  gallery.
+- Automatic Google reviews (Places API, has a per-use cost) with cache and fallback file.
+- Blog with an SEO template and 10 articles.
+- Indicative quote calculator that ends in a preloaded WhatsApp.
+- Areas map (OpenStreetMap/Leaflet).
+- Production deployment: domain (paid, ~10-15 €/year), static front hosting and hosting
+  of the form service with real SMTP.
+- Self-hosted analytics (Plausible/Umami) if GA4 is not used.
 
-## 5. Historias de usuario
+## 5. User stories
 
-1. Como Marta, con el plato desconchado delante, quiero ver en la primera pantalla del móvil que se
-   repara sin obra y un botón de WhatsApp, para mandar la foto en un minuto.
-2. Como Marta, quiero saber un precio «desde» antes de escribir, para comprobar que reparar me sale mucho
-   más barato que cambiar el plato.
-3. Como Marta, quiero ver fotos de antes y después de platos como el mío, para creer que queda bien.
-4. Como Marta, quiero saber cuánto tiempo estaré sin ducha y qué garantía me dan por escrito, para
-   decidirme.
-5. Como Marta, quiero rellenar un formulario con foto fuera de horario, para que me llamen al día
-   siguiente sin tener que explicarlo todo.
-6. Como Marta, quiero saber si trabajan en Carabanchel, para no perder el tiempo.
-7. Como Marta, quiero saber cuánto tiempo guardan la foto de mi baño, para fiarme de mandarla.
-8. Como Javier (hotel), quiero una página que explique cómo renuevan baños sin cerrar habitaciones y con
-   referencias, para pedir presupuesto para 15 bañeras.
-9. Como visitante que busca «esmaltar bañera precio», quiero llegar a una página de tarifas clara, para
-   no tener que pedir presupuesto en un portal.
-10. Como dueño de {{MARCA}}, quiero cambiar precios, plazos, reseñas, servicios y fotos editando ficheros
-    de datos según el README, sin tocar componentes.
-11. Como dueño de {{MARCA}}, quiero recibir cada petición por email con la foto, para presupuestar sin
-    desplazarme.
+1. As Marta, with the chipped tray in front of me, I want to see on the first phone screen that it
+   is repaired without building work and a WhatsApp button, so I can send the photo in a minute.
+2. As Marta, I want to know a "from" price before writing, to check that repairing is much
+   cheaper than replacing the tray.
+3. As Marta, I want to see before and after photos of trays like mine, to believe it turns out well.
+4. As Marta, I want to know how long I will be without a shower and what written warranty they give me, to
+   make up my mind.
+5. As Marta, I want to fill in a form with a photo outside office hours, so they call me the next
+   day without me having to explain everything.
+6. As Marta, I want to know whether they work in Carabanchel, so I do not waste time.
+7. As Marta, I want to know how long they keep the photo of my bathroom, so I can trust sending it.
+8. As Javier (hotel), I want a page that explains how they renovate bathrooms without closing rooms and with
+   references, to ask for a quote for 15 bathtubs.
+9. As a visitor searching for «esmaltar bañera precio», I want to reach a clear rates page, so I
+   do not have to ask for a quote on a portal.
+10. As the owner of {{MARCA}}, I want to change prices, deadlines, reviews, services and photos by editing data
+    files following the README, without touching components.
+11. As the owner of {{MARCA}}, I want to receive each request by email with the photo, to quote without
+    travelling.
 
-## 6. Riesgos y dependencias
+## 6. Risks and dependencies
 
-**Dependencia técnica bloqueante:**
-- D0 (validación de Astryx) debe estar cerrada antes de construir F1, F2, F4 y F5. Astryx es beta, su
-  versión actual no está clara y solo documenta Next.js y Vite; la investigación no confirma acordeón,
-  deslizador ni campos de formulario.
+**Blocking technical dependency:**
+- D0 (Astryx validation) must be closed before building F1, F2, F4 and F5. Astryx is beta, its
+  current version is unclear and it only documents Next.js and Vite; the research does not confirm accordion,
+  slider or form fields.
 
-**Dependencias del cliente (bloquean publicar, no construir):**
-- Nombre comercial, logo, razón social, NIF y domicilio (aviso legal, LSSI art. 10).
-- Un teléfono, un WhatsApp, un email y horario.
-- Años de experiencia y duración y condiciones de la garantía.
-- Plazos reales: presupuesto, respuesta, duración de la reparación y tiempo antes de usar la ducha.
-- Materiales que repara de verdad (la reparación de grietas en resina es discutible y no se promete sin
-  confirmar).
-- Precios «desde» que acepta publicar.
-- Zonas reales.
-- 10-20 fotos antes/después horizontales por servicio; reseñas reales y enlace a «escribir reseña».
-- Referencias de hoteles o comunidades.
+**Client dependencies (they block publishing, not building):**
+- Trade name, logo, company name, tax ID and address (legal notice, LSSI art. 10).
+- A phone, a WhatsApp, an email and opening hours.
+- Years of experience and duration and conditions of the warranty.
+- Real deadlines: quote, response, repair duration and time before using the shower.
+- Materials it really repairs (repairing cracks in resin is debatable and is not promised without
+  confirmation).
+- "From" prices it agrees to publish.
+- Real areas.
+- 10-20 horizontal before/after photos per service; real reviews and a «write a review» link.
+- References from hotels or communities.
 
-**Legales:**
-- RGPD del formulario con fotos de viviendas: texto de privacidad, base legal y plazo de conservación con
-  borrado automático (en el MVP, 90 días configurables hasta que el cliente confirme).
-- Cookies: sin analítica no hay banner; con GA4, consentimiento previo.
-- Reseñas, años y precios deben ser reales; los datos estructurados deben coincidir con lo visible.
-- No copiar textos, nombres ni fotos de Repaban u otros competidores.
+**Legal:**
+- GDPR for the form with photos of homes: privacy text, legal basis and retention period with
+  automatic deletion (in the MVP, 90 days configurable until the client confirms).
+- Cookies: without analytics there is no banner; with GA4, prior consent.
+- Reviews, years and prices must be real; structured data must match what is visible.
+- Do not copy texts, names or photos from Repaban or other competitors.
 
-**Técnicos:**
-- Next.js con exportación estática (decisión aceptada): el formulario (SMTP, foto, límite por IP) necesita un servicio Node
-  aparte, que en el MVP corre solo en local con Mailpit.
-- Sitemap y robots: generarlos en un script de build en vez de con la ruta dinámica de Next.
-- Lighthouse ≥ 90 depende de que las fotos del cliente se compriman a WebP con tamaño fijo.
-- Las fotos HEIC del iPhone se aceptan como adjunto del email; no se muestran en la web.
+**Technical:**
+- Next.js with static export (accepted decision): the form (SMTP, photo, per-IP limit) needs a separate Node
+  service, which in the MVP runs only locally with Mailpit.
+- Sitemap and robots: generate them in a build script instead of with the dynamic Next route.
+- Lighthouse ≥ 90 depends on the client's photos being compressed to WebP with a fixed size.
+- iPhone HEIC photos are accepted as an email attachment; they are not shown on the web.
 
-**Adopción:**
-- Habitissimo y Cronoshare dominan las búsquedas de precio; una web nueva tardará meses en posicionar.
-- Sin fotos ni reseñas reales, la portada pierde su argumento principal.
-- Si el cliente no confirma plazos ni precios, los textos alternativos dejan la web igual de prudente que
-  la competencia en esos puntos; el diferencial queda en el plato de ducha, la conversión móvil y el
-  único teléfono.
+**Adoption:**
+- Habitissimo and Cronoshare dominate price searches; a new website will take months to rank.
+- Without real photos and reviews, the home page loses its main argument.
+- If the client does not confirm deadlines or prices, the fallback texts leave the website as cautious as
+  the competition on those points; the differentiator remains the shower tray, mobile conversion and the
+  single phone number.
 
-## 7. Propuestas de cambio aceptadas
+## 7. Accepted change proposals
 
-La persona decidió «todas»: las tres propuestas del discovery son ahora decisiones del PRD.
+The person decided «todas»: the three discovery proposals are now PRD decisions.
 
-1. **Bloque «¿Reparar o cambiar?» en la página de platos de ducha y en la portada (aceptada).** Tabla
-   corta de coste, tiempo y obra: reparación frente a sustitución (865-1.200 € en Madrid según
-   Cronoshare). Argumento: la investigación lo marca como diferenciador complementario y desmonta la
-   creencia de Marta. Impacto: una sección más en datos y plantilla, coste bajo; se evita pisar el
-   producto `duchas` con un bloque resumido sin páginas por barrio. Recogido en F1 y F2.
-2. **Next.js con exportación estática más un pequeño servicio Node para el formulario (aceptada).**
-   Argumento: es la única combinación con guía oficial de Astryx; con Astro no está documentado. El
-   servicio hace SMTP, foto y límite por IP, y el sitemap se genera en el build. Impacto: dos procesos en
-   local en vez de uno; menos riesgo que Astro con StyleX sin probar. Recogido en F5 y en Riesgos.
-3. **Modo borrador hasta tener los datos legales (aceptada).** Mientras queden `{{PENDIENTE}}` en aviso
-   legal, teléfono o garantía, el sitio sale con `noindex` y el build avisa de lo que falta. Argumento: sin
-   razón social y NIF no se puede publicar (LSSI art. 10) y las cifras sin confirmar son un riesgo legal.
-   Impacto: coste bajo; evita indexar una web con huecos o datos inventados. Recogido en F4.
+1. **«¿Reparar o cambiar?» block on the shower tray page and on the home page (accepted).** A short table
+   of cost, time and building work: repair versus replacement (865-1,200 € in Madrid according to
+   Cronoshare). Rationale: the research marks it as a complementary differentiator and it dismantles Marta's
+   belief. Impact: one more section in data and template, low cost; stepping on the
+   `duchas` product is avoided with a summarised block without per-district pages. Covered in F1 and F2.
+2. **Next.js with static export plus a small Node service for the form (accepted).**
+   Rationale: it is the only combination with an official Astryx guide; with Astro it is not documented. The
+   service handles SMTP, photo and per-IP limit, and the sitemap is generated in the build. Impact: two processes locally
+   instead of one; less risk than Astro with untested StyleX. Covered in F5 and in Risks.
+3. **Draft mode until the legal data is available (accepted).** While `{{PENDIENTE}}` remains in the legal
+   notice, phone or warranty, the site goes out with `noindex` and the build warns about what is missing. Rationale: without
+   company name and tax ID it cannot be published (LSSI art. 10) and unconfirmed figures are a legal risk.
+   Impact: low cost; avoids indexing a website with gaps or invented data. Covered in F4.
 
-## 8. Propuestas descartadas por la persona
+## 8. Proposals rejected by the person
 
-Ninguna: la persona aceptó todas las propuestas.
+None: the person accepted all the proposals.
 
-## 9. Preguntas abiertas
+## 9. Open questions
 
-1. ¿Nombre comercial, logo, razón social, NIF y domicilio para el aviso legal?
-2. ¿Cuál es el teléfono, el WhatsApp, el email y el horario únicos?
-3. ¿Cuántos años de experiencia y cuánto dura la garantía? ¿Qué cubre?
-4. ¿Qué materiales de plato repara de verdad (resina, carga mineral, acrílico, cerámica, piedra, hierro)?
-   ¿Repara grietas en resina?
-5. ¿Qué precios «desde» acepta publicar? Si no acepta ninguno, ¿se mantiene la página de Tarifas con el
-   texto alternativo o se quita del menú?
-6. ¿Cuánto tiempo hay que esperar para usar la ducha tras la reparación?
-7. ¿El presupuesto por foto es orientativo o vinculante?
-8. ¿Acepta conservar peticiones y fotos 90 días (valor por defecto del MVP) o prefiere otro plazo?
-9. ¿Qué zonas cubre de verdad? ¿Puede comprometerse a «presupuesto en 24 h», «respuesta en 24 h» y
+1. Trade name, logo, company name, tax ID and address for the legal notice?
+2. What are the single phone, WhatsApp, email and opening hours?
+3. How many years of experience and how long is the warranty? What does it cover?
+4. Which tray materials does it really repair (resin, mineral-filled, acrylic, ceramic, stone, iron)?
+   Does it repair cracks in resin?
+5. Which "from" prices does it agree to publish? If none, is the Rates page kept with the
+   fallback text or removed from the menu?
+6. How long must one wait to use the shower after the repair?
+7. Is the quote by photo indicative or binding?
+8. Does it accept keeping requests and photos for 90 days (MVP default) or prefer another period?
+9. Which areas does it really cover? Can it commit to «presupuesto en 24 h», «respuesta en 24 h» and
    «reparación en unas horas / en el día»?
-10. ¿Le valen los límites del formulario fijados para el MVP (foto de 10 MB, 5 envíos por IP y hora) o
-    quiere otros?
-11. ¿Se activa GA4 en el MVP (con banner) o se lanza sin analítica?
-12. ¿Hay fotos antes/después, reseñas reales y referencias de hoteles disponibles ya?
-13. Si D0 revela que Astryx no permite resolver una pieza (por ejemplo el deslizador o el campo de
-    archivo) ni componiendo con sus primitivas, ¿se acepta un componente local mínimo estilizado con sus
-    tokens o se quita esa pieza del MVP?
+10. Are the form limits fixed for the MVP (10 MB photo, 5 submissions per IP per hour) fine or
+    does it want others?
+11. Is GA4 enabled in the MVP (with a banner) or is it launched without analytics?
+12. Are there before/after photos, real reviews and hotel references already available?
+13. If D0 reveals that Astryx does not allow resolving a piece (for example the slider or the file
+    field) even by composing with its primitives, is a minimal local component styled with its
+    tokens accepted or is that piece removed from the MVP?
 
 ## Cambios
 
