@@ -1,97 +1,98 @@
 # CONTEXT — Duchas 2
 
-> Memoria persistente del producto. Todo agente lo lee ANTES de actuar. Corto y verdadero: si algo cambia,
-> se cambia aquí primero. Fuentes: `docs/CONTEXT.md`, `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/decisions/`.
+> Persistent memory of the product. Every agent reads it BEFORE acting. Short and true: if something changes,
+> it changes here first. Sources: `docs/CONTEXT.md`, `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/decisions/`.
 
-## Qué es
-Web comercial de `{{MARCA}}`, empresa de Madrid que **repara y esmalta platos de ducha** (servicio
-principal), bañeras, azulejos y sanitarios **en casa, sin obras ni polvo**. Su trabajo: que quien cree que
-tiene que cambiar el plato (obra, 865-1.200 €) entienda en dos minutos que se repara con garantía por
-escrito, y mande una foto por **WhatsApp**, llame o rellene el formulario.
+## What it is
+Commercial website of `{{MARCA}}`, a Madrid company that **repairs and re-enamels shower trays** (main
+service), bathtubs, tiles and sanitary ware **at home, with no building work and no dust**. Its job: make whoever
+thinks the tray has to be replaced (building work, 865-1,200 €) understand in two minutes that it can be repaired
+with a written guarantee, and send a photo by **WhatsApp**, call or fill in the form.
 
-Objetivo medible del MVP: contactos (WhatsApp con foto, llamadas y formularios enviados).
+Measurable MVP goal: contacts (WhatsApp with photo, calls and submitted forms).
 
-## Para quién
-- **Marta** (avatar principal, `brain/avatar.md`): particular de Madrid, desde el móvil, con el plato dañado
-  delante. Quiere saber si se arregla, cuánto cuesta más o menos y mandar una foto sin llamar en horario laboral.
-- **Javier** (secundario): mantenimiento de hotel/comunidad; quiere renovar muchas bañeras sin cerrar
-  habitaciones, referencias y garantía por escrito.
-- **El dueño**: edita contenido en `web/content/*.json` sin tocar componentes; recibe peticiones por email.
+## Who it is for
+- **Marta** (main avatar, `brain/avatar.md`): private customer in Madrid, on her phone, with the damaged tray
+  in front of her. She wants to know whether it can be fixed, roughly how much it costs, and to send a photo
+  without calling during working hours.
+- **Javier** (secondary): maintenance at a hotel/residents' association; wants to renovate many bathtubs without
+  closing rooms, references and a written guarantee.
+- **The owner**: edits content in `web/content/*.json` without touching components; receives requests by email.
 
-## Estado actual
-- Fase: MVP (bootstrap hecho: brain, tema, modelo de datos y portada provisional). Nada de F1-F5 construido.
-- Primera tarea obligatoria: **D0** (validar Astryx y escribir `docs/astryx-componentes.md`); bloquea F1, F2, F4 y F5.
-- URL producción / staging: ninguna (despliegue fuera del MVP). Local: http://127.0.0.1:3000.
+## Current status
+- Phase: MVP (bootstrap done: brain, theme, data model and provisional home page). None of F1-F5 built.
+- First mandatory task: **D0** (validate Astryx and write `docs/astryx-componentes.md`); it blocks F1, F2, F4 and F5.
+- Production / staging URL: none (deployment is outside the MVP). Local: http://127.0.0.1:3000.
 
-## Alcance del MVP (PRD §3)
-- D0 · validación de Astryx (puerta).
-- F1 · portada completa · F2 · página de platos de ducha · F3 · 8 servicios + Hoteles y comunidades
-- F4 · soporte (FAQ, Tarifas, Antes y después, Quiénes somos, Zonas, Contacto, legales, sitemap, modo borrador, cookies)
-- F5 · contacto y conversión (WhatsApp por página, `tel:`, formulario con foto → SQLite + email, límite por IP, borrado automático)
+## MVP scope (PRD §3)
+- D0 · Astryx validation (gate).
+- F1 · full home page · F2 · shower trays page · F3 · 8 services + Hotels and residents' associations
+- F4 · support (FAQ, Prices, Before and after, About us, Areas, Contact, legal pages, sitemap, draft mode, cookies)
+- F5 · contact and conversion (WhatsApp per page, `tel:`, form with photo → SQLite + email, per-IP limit, automatic deletion)
 
-## Stack (resumen; detalle en `brain/architecture.md`)
-- Web: Next.js 16 export estático + React 19 + **Astryx 0.7.16** (CSS precompilado, tema neutral con overrides,
-  Figtree autoalojada) en `web/`.
-- Servidor: Hono en `src/` (un proceso, un puerto): `/health`, `/api/*` (`POST /api/contacto`) y `web/out`.
-- Datos: contenido en JSON (`web/content/`, validado con zod); peticiones en SQLite `node:sqlite`
-  (`DATA_DIR/app.db`), fotos en `DATA_DIR/fotos/`.
-- Correo: nodemailer (`file` por defecto, `smtp` → Mailpit en local).
-- Tests: vitest (`app.request()`, lógica pura, `renderToStaticMarkup`), vitest sobre `web/out`, Playwright.
+## Stack (summary; detail in `brain/architecture.md`)
+- Web: Next.js 16 static export + React 19 + **Astryx 0.7.16** (precompiled CSS, neutral theme with overrides,
+  self-hosted Figtree) in `web/`.
+- Server: Hono in `src/` (one process, one port): `/health`, `/api/*` (`POST /api/contacto`) and `web/out`.
+- Data: content in JSON (`web/content/`, validated with zod); requests in SQLite `node:sqlite`
+  (`DATA_DIR/app.db`), photos in `DATA_DIR/fotos/`.
+- Mail: nodemailer (`file` by default, `smtp` → Mailpit locally).
+- Tests: vitest (`app.request()`, pure logic, `renderToStaticMarkup`), vitest over `web/out`, Playwright.
 
-## Regla común: datos confirmados (vinculante)
-Todo plazo, precio, cifra o promesa sale de `web/content` como `{ valor, confirmado }` y solo se publica si
-`confirmado: true`; si no, el texto alternativo fijo de la tabla del PRD (en local/dev, `{{PENDIENTE}}`).
+## Common rule: confirmed data (binding)
+Every lead time, price, figure or promise comes from `web/content` as `{ valor, confirmado }` and is only published
+if `confirmado: true`; otherwise, the fixed alternative text from the PRD table (in local/dev, `{{PENDIENTE}}`).
 
-| Dato | Confirmado | Alternativo |
+| Data | Confirmed | Alternative |
 |---|---|---|
-| Plazo de presupuesto | «Presupuesto gratuito en 24 h» | «Presupuesto gratuito y sin compromiso» |
-| Duración de la reparación | «Reparado en unas horas» / «en el día» | «Sin obras ni polvo» |
-| Respuesta al formulario | «Te respondemos en menos de 24 h» | «Te respondemos lo antes posible» |
-| Años de experiencia | «{N} años reparando baños» | no se muestra |
-| Garantía | «Garantía por escrito de {N} años» | «Garantía por escrito» (+ `{{PENDIENTE}}` en dev) |
-| Precio «desde» | «Desde {X} €» | «Pide presupuesto gratuito» |
+| Quote lead time | «Presupuesto gratuito en 24 h» | «Presupuesto gratuito y sin compromiso» |
+| Repair duration | «Reparado en unas horas» / «en el día» | «Sin obras ni polvo» |
+| Reply to the form | «Te respondemos en menos de 24 h» | «Te respondemos lo antes posible» |
+| Years of experience | «{N} años reparando baños» | not shown |
+| Guarantee | «Garantía por escrito de {N} años» | «Garantía por escrito» (+ `{{PENDIENTE}}` in dev) |
+| «Desde» price | «Desde {X} €» | «Pide presupuesto gratuito» |
 
-## Glosario
-| Término | Significado |
+## Glossary
+| Term | Meaning |
 |---|---|
-| Plato de ducha | servicio principal; siempre primero en el catálogo; página propia `/platos-de-ducha/` |
-| Esmaltado | recubrir la pieza con esmalte nuevo; total (bañera completa) o parcial |
-| Daños | grieta, golpe, desconchón, perforación, manchas/óxido, pérdida de brillo |
-| Antideslizante / cambio de color | tratamientos del plato que tienen apartado propio |
-| Precio «desde» | importe mínimo orientativo; solo se publica si está confirmado |
-| Dato confirmado | `{ valor, confirmado: true }` en los JSON; lo único que se puede publicar como cifra o plazo |
-| Texto alternativo | texto fijo que no promete nada, usado cuando un dato no está confirmado (tabla de arriba) |
-| `{{PENDIENTE}}` | marcador visible solo en local/dev para que el cliente vea qué falta |
-| `{{MARCA}}` | nombre comercial pendiente; mientras tanto el nombre de trabajo es «Duchas 2» |
-| Modo borrador | mientras falten datos legales, teléfono o garantía: `noindex` en todo y aviso en el build |
-| ¿Reparar o cambiar? | bloque comparativo coste/tiempo/obra: reparación frente a sustitución |
-| Cómo trabajamos | 4 pasos: foto por WhatsApp → presupuesto → reparación → garantía |
-| Petición | envío del formulario (nombre, teléfono, pieza, daño, foto, zona, mensaje); tabla `peticiones` |
-| Pieza | `plato_ducha`, `banera`, `azulejos`, `otro` |
-| Honeypot | campo oculto trampa; si viene relleno se responde 201 sin guardar ni enviar |
-| Retención | días que se guardan peticiones y fotos (90 por defecto, `retencion_dias`); el mismo valor sale en Privacidad |
-| Envío por IP | intento de formulario registrado con la IP en HMAC (`envios_ip`); 5 por IP cada 60 min |
-| Hoteles y comunidades | página para clientes profesionales con referencias |
-| Zonas | Madrid capital y municipios del área metropolitana (solo lista, sin páginas por barrio) |
-| La cinta | firma visual: cinta de enmascarar crema con texto mono que separa antes/después (`brain/design.md`) |
-| D0 | validación previa de Astryx: qué componente cubre cada pieza (`docs/astryx-componentes.md`) |
+| «Plato de ducha» | shower tray; main service; always first in the catalogue; own page `/platos-de-ducha/` |
+| «Esmaltado» | re-enamelling: coating the piece with new enamel; full (whole bathtub) or partial |
+| «Daños» | damage types: crack, knock, chip, hole, stains/rust, loss of gloss |
+| «Antideslizante» / «cambio de color» | anti-slip and colour change: tray treatments with their own section |
+| Precio «desde» | minimum indicative price; only published if confirmed |
+| «Dato confirmado» | confirmed data: `{ valor, confirmado: true }` in the JSON files; the only thing that may be published as a figure or lead time |
+| «Texto alternativo» | alternative text: fixed text that promises nothing, used when a data item is not confirmed (table above) |
+| `{{PENDIENTE}}` | marker visible only in local/dev so the client sees what is missing |
+| `{{MARCA}}` | trade name still pending; meanwhile the working name is «Duchas 2» |
+| «Modo borrador» | draft mode: while legal data, phone or guarantee are missing, `noindex` everywhere and a warning in the build |
+| «¿Reparar o cambiar?» | comparison block of cost/time/building work: repair versus replacement |
+| «Cómo trabajamos» | how we work: 4 steps, photo by WhatsApp → quote → repair → guarantee |
+| «Petición» | request: a form submission (name, phone, piece, damage, photo, area, message); table `peticiones` |
+| «Pieza» | piece: `plato_ducha`, `banera`, `azulejos`, `otro` |
+| Honeypot | hidden trap field; if it arrives filled in, the reply is 201 without storing or sending anything |
+| «Retención» | retention: days that requests and photos are kept (90 by default, `retencion_dias`); the same value appears on the Privacy page |
+| «Envío por IP» | per-IP submission: a form attempt recorded with the IP as an HMAC (`envios_ip`); 5 per IP every 60 min |
+| «Hoteles y comunidades» | page for professional customers (hotels and residents' associations) with references |
+| «Zonas» | areas: Madrid city and the municipalities of the metropolitan area (list only, no per-neighbourhood pages) |
+| «La cinta» | the tape: visual signature, a cream masking tape with mono text that separates before/after (`brain/design.md`) |
+| D0 | prior validation of Astryx: which component covers each piece (`docs/astryx-componentes.md`) |
 
-## Tono
-«Tú», frases cortas (menos de 15 palabras), honesto, verbos de oficio. Nada de «usted», ni textos largos que
-no dicen nada, ni «soluciones integrales».
+## Tone
+The UI speaks Spanish in the informal «tú», with short sentences (under 15 words), honest, with trade verbs. Never
+«usted», no long texts that say nothing, no «soluciones integrales».
 
-## Cosas que NO hacer
-- (2026-11-15) No publicar precios, plazos, años, garantías, materiales reparables ni reseñas sin `confirmado: true`.
-- (2026-11-15) No inventar reseñas ni referencias; sin datos, el bloque no aparece (y no hay AggregateRating).
-- (2026-11-15) No escribir cifras, plazos, teléfonos o textos legales dentro de componentes: todo sale de `web/content`.
-- (2026-11-15) No poner más de un teléfono ni más de un WhatsApp; construir enlaces solo con `telLink`/`waLink`.
-- (2026-11-15) No usar `<div>`/`<span>` sueltos, hex, px, rem ni `style=`; solo componentes y tokens de Astryx
-  (hex solo en `web/src/app/globals.css` y en las ilustraciones SVG con `var(--…)`). Ningún otro design system ni librería de UI.
-- (2026-11-15) No usar SSR, server actions, API routes ni middleware de Next (export estático).
-- (2026-11-15) No servir las fotos de clientes por HTTP ni guardar IPs en claro.
-- (2026-11-15) No añadir servicios de pago (Google Places, Maps, Formspree, Resend…) ni analítica sin banner.
-- (2026-11-15) No construir lo pospuesto: páginas por barrio, panel de admin, login, blog, calculadora, mapa, despliegue.
-- (2026-11-15) No copiar textos, nombres ni fotos de Repaban u otros competidores, ni usar sus nombres en metadatos.
-- (2026-11-15) No ocultar los botones «Llamar»/«WhatsApp» bajo el pliegue en móvil 360 px.
-- (2026-11-15) No mostrar en el build público «PENDIENTE», «{{», «0 años» ni contadores sin cifra.
-- (2026-11-15) No editar migraciones publicadas de `src/db.ts`: solo se añaden al final.
+## Things NOT to do
+- (2026-11-15) Do not publish prices, lead times, years, guarantees, repairable materials or reviews without `confirmado: true`.
+- (2026-11-15) Do not invent reviews or references; without data, the block does not appear (and there is no AggregateRating).
+- (2026-11-15) Do not write figures, lead times, phone numbers or legal texts inside components: everything comes from `web/content`.
+- (2026-11-15) Do not show more than one phone number or more than one WhatsApp; build links only with `telLink`/`waLink`.
+- (2026-11-15) Do not use loose `<div>`/`<span>`, hex, px, rem or `style=`; only Astryx components and tokens
+  (hex only in `web/src/app/globals.css` and in the SVG illustrations with `var(--…)`). No other design system or UI library.
+- (2026-11-15) Do not use SSR, server actions, API routes or Next middleware (static export).
+- (2026-11-15) Do not serve customer photos over HTTP or store IPs in clear text.
+- (2026-11-15) Do not add paid services (Google Places, Maps, Formspree, Resend…) or analytics without a banner.
+- (2026-11-15) Do not build what was postponed: per-neighbourhood pages, admin panel, login, blog, calculator, map, deployment.
+- (2026-11-15) Do not copy texts, names or photos from Repaban or other competitors, or use their names in metadata.
+- (2026-11-15) Do not hide the «Llamar»/«WhatsApp» buttons below the fold on a 360 px phone.
+- (2026-11-15) Do not show «PENDIENTE», «{{», «0 años» or counters without a figure in the public build.
+- (2026-11-15) Do not edit published migrations in `src/db.ts`: they are only appended at the end.
