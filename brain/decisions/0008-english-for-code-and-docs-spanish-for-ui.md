@@ -1,6 +1,6 @@
 # 0008 — English for code and docs, Spanish for the UI
 
-- Estado: propuesto (entrega 19265f1eec)
+- Estado: aceptado el 2026-12-04 (entrega 19265f1eec, PR 34)
 - Date: 2026-12-04
 
 ## Context

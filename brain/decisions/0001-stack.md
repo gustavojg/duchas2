@@ -1,6 +1,6 @@
 # 0001 — Stack: `node-hono-next` (static Next.js + Astryx + Hono + SQLite, one process)
 
-Estado: propuesto · outside the catalogue, requires human approval · 2026-11-14
+Estado: aceptado el 2026-12-04 (entrega 19265f1eec, PR 34)
 
 ## Context
 
