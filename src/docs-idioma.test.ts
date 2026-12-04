@@ -37,7 +37,9 @@ export function stripLiterals(text: string): string {
     .replace(/`[^`\n]*`/g, '')
     .replace(/«[^»]*»/g, '')
     .replace(/"[^"\n]*"/g, '')
-    .replace(/“[^”]*”/g, '');
+    .replace(/“[^”]*”/g, '')
+    // The factory stamps this Spanish status marker into ADRs and reads it back, so it may stay in Spanish.
+    .replace(/^[ \t]*(?:-[ \t]+)?Estado:[^\n]*$/gm, '');
 }
 
 export function spanishLines(text: string): string[] {
