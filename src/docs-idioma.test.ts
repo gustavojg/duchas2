@@ -47,6 +47,12 @@ export function spanishLines(text: string): string[] {
 }
 
 describe('stripLiterals and spanishLines', () => {
+  it('ignores the factory status line but not prose that mentions Estado', () => {
+    expect(spanishLines('Estado: aceptado el 2026-12-04 (entrega 19265f1eec, PR 34)')).toEqual([]);
+    expect(spanishLines('- Estado: aceptado el 2026-12-04')).toEqual([]);
+    expect(spanishLines('Estado is the state of the web para la ducha')).toHaveLength(1);
+  });
+
   it('flag Spanish prose and ignore quoted, inline and fenced Spanish', () => {
     expect(spanishLines('Esta es la web del plato.')).toHaveLength(1);
     expect(spanishLines('The H1 is «Tu plato de ducha se repara».')).toEqual([]);
