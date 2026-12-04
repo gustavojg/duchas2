@@ -1,28 +1,28 @@
-# 0006 — Conservación de peticiones: un único valor de retención y borrado automático
+# 0006 — Retention of requests: a single retention value and automatic deletion
 
 Estado: aceptada · 2026-11-14
 
-## Contexto
+## Context
 
-El formulario recoge datos personales y fotos de viviendas. El PRD exige que la página de privacidad
-muestre el plazo de conservación leyendo **el mismo valor** que usa el borrado automático (90 días por
-defecto, configurable) y que el borrado ocurra al arrancar y una vez al día.
+The form collects personal data and photos of homes. The PRD requires the privacy page to show the retention
+period by reading **the same value** that the automatic deletion uses (90 days by default, configurable) and the
+deletion to happen at startup and once a day.
 
-## Decisión
+## Decision
 
-- `retencion_dias` en `web/content/config.json`, con override por `RETENCION_DIAS`; una sola función
-  (`web/src/lib/config.ts`) lo lee, y la usan el build (página de privacidad) y el servidor.
-- `borrarCaducadas(db, dataDir, dias, ahora)` borra filas y fotos caducadas y los registros de IP fuera
-  de ventana; corre al arrancar, cada 24 h y con `pnpm limpieza`.
-- IP solo como HMAC; fotos fuera del directorio público.
+- `retencion_dias` in `web/content/config.json`, with an override through `RETENCION_DIAS`; a single function
+  (`web/src/lib/config.ts`) reads it, and both the build (privacy page) and the server use it.
+- `borrarCaducadas(db, dataDir, dias, ahora)` deletes expired rows and photos and the IP records outside
+  the window; it runs at startup, every 24 h and with `pnpm limpieza`.
+- IP only as an HMAC; photos outside the public directory.
 
-## Alternativas descartadas
+## Discarded alternatives
 
-- **Valor duplicado** (texto en la página y constante en el servidor): se desincronizan.
-- **Cron del sistema**: otra pieza que configurar; el proceso único basta para el MVP.
+- **Duplicated value** (text on the page and a constant on the server): they drift apart.
+- **System cron**: another piece to configure; the single process is enough for the MVP.
 
-## Consecuencias
+## Consequences
 
-- Si se cambia `RETENCION_DIAS` en el servidor hay que regenerar el sitio con el mismo valor; el README
-  lo dice y el arranque avisa si el valor del servidor difiere del que se usó en el build (se escribe en
+- If `RETENCION_DIAS` is changed on the server, the site must be regenerated with the same value; the README
+  says so and startup warns if the server value differs from the one used in the build (it is written to
   `web/out/build-info.json`).

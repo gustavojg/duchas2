@@ -1,37 +1,37 @@
-# 0003 — Formulario: Hono + SQLite + fotos en disco + SMTP con nodemailer
+# 0003 — Form: Hono + SQLite + photos on disk + SMTP with nodemailer
 
 Estado: aceptada · 2026-11-14
 
-## Contexto
+## Context
 
-F5 pide: formulario con una foto opcional (JPEG/PNG/WebP/HEIC, ≤ 10 MB), email a la empresa con la foto
-(Mailpit en local, SMTP configurable), petición guardada en local, honeypot, 5 envíos/IP/60 min, códigos
-HTTP concretos (201/400/413/415/429/5xx) y borrado automático a los N días. Sin servicios de pago.
+F5 asks for: a form with one optional photo (JPEG/PNG/WebP/HEIC, ≤ 10 MB), an email to the company with the photo
+(Mailpit locally, configurable SMTP), the request stored locally, a honeypot, 5 submissions/IP/60 min, specific
+HTTP codes (201/400/413/415/429/5xx) and automatic deletion after N days. No paid services.
 
-## Decisión
+## Decision
 
-- `POST /api/contacto` en el mismo proceso Hono que sirve el sitio. Orden: límite de cuerpo (413) →
-  límite por IP (429) → honeypot (201 falso) → validación zod compartida con el cliente (400 con campo)
-  → tipo de foto por **bytes mágicos** (415) → guardar → enviar email.
-- Peticiones en SQLite (`node:sqlite`, tabla `peticiones`), fotos en `DATA_DIR/fotos/` (nunca servidas).
-- Límite por IP persistente en SQLite (`envios_ip`), IP guardada como HMAC con `IP_SALT`. Cuenta todos
-  los intentos que llegan al handler.
-- Email con `nodemailer`: transporte `smtp` (por defecto `127.0.0.1:1025` = Mailpit) o `file` (escribe
-  `.eml`, para E2E). La app recibe un `Mailer` inyectado; los tests usan uno falso.
-- Si el email falla se deshace el guardado (fila y foto) y se responde **503**: el usuario ve teléfono
-  y WhatsApp y conserva lo que escribió; no quedan peticiones que la empresa no recibió.
-- Reloj e IP inyectables en `createApp` para probar ventanas y caducidad sin esperar.
+- `POST /api/contacto` in the same Hono process that serves the site. Order: body limit (413) →
+  per-IP limit (429) → honeypot (fake 201) → zod validation shared with the client (400 with the field)
+  → photo type by **magic bytes** (415) → store → send email.
+- Requests in SQLite (`node:sqlite`, table `peticiones`), photos in `DATA_DIR/fotos/` (never served).
+- Persistent per-IP limit in SQLite (`envios_ip`), IP stored as an HMAC with `IP_SALT`. It counts every
+  attempt that reaches the handler.
+- Email with `nodemailer`: `smtp` transport (by default `127.0.0.1:1025` = Mailpit) or `file` (writes
+  `.eml`, for E2E). The app receives an injected `Mailer`; tests use a fake one.
+- If the email fails, the storing is undone (row and photo) and the reply is **503**: the user sees the phone
+  and WhatsApp and keeps what they wrote; no requests remain that the company did not receive.
+- Clock and IP injectable in `createApp` to test windows and expiry without waiting.
 
-## Alternativas descartadas
+## Discarded alternatives
 
-- **Formspree u otros SaaS de formularios**: adjuntos solo en planes de pago; datos fuera.
-- **Límite en memoria**: se pierde al reiniciar y no se puede limpiar igual que el resto.
-- **Guardar aunque falle el email y reintentar más tarde**: necesita cola y reintentos; el PRD pide que
-  el usuario vea un error si el envío falla.
-- **Confiar en `Content-Type` del archivo**: lo controla el cliente; los bytes mágicos no.
+- **Formspree or other form SaaS**: attachments only on paid plans; data held elsewhere.
+- **In-memory limit**: lost on restart and cannot be cleaned up like the rest.
+- **Storing even if the email fails and retrying later**: needs a queue and retries; the PRD asks that
+  the user sees an error if sending fails.
+- **Trusting the file's `Content-Type`**: the client controls it; magic bytes it does not.
 
-## Consecuencias
+## Consequences
 
-- Un único `DATA_DIR` que respaldar; el borrado de RGPD es un `DELETE` + `unlink`.
-- Detrás de un proxy habrá que activar `TRUST_PROXY=1` para que el límite use la IP real.
-- HEIC se acepta sin convertir (solo adjunto), sin dependencias nativas en el servidor.
+- A single `DATA_DIR` to back up; GDPR deletion is a `DELETE` + `unlink`.
+- Behind a proxy, `TRUST_PROXY=1` must be turned on so the limit uses the real IP.
+- HEIC is accepted without conversion (attachment only), with no native dependencies on the server.
