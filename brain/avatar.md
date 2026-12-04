@@ -1,25 +1,26 @@
-# Avatar de usuario
+# User avatar
 
-Quién usa el producto (PRD §2). Lo usa el revisor de UX para juzgar si un flujo se entiende.
+Who uses the product (PRD §2). The UX reviewer uses it to judge whether a flow is understandable.
 
-## Principal: Marta Gil
-- **Nombre ficticio**: Marta Gil, 47 años, Carabanchel (Madrid).
-- **Rol / contexto**: administrativa; vive con su pareja y dos hijos adolescentes en un piso de los 80. Su plato
-  de ducha de porcelana tiene un desconchón (se le cayó un bote de cristal) con una mancha de óxido que crece.
-  Cree que hay que cambiarlo: obra, polvo, más de 1.000 €.
-- **Qué quiere conseguir**: saber si se puede arreglar sin cambiar el plato, cuánto le costará más o menos, y
-  mandar una foto para que le digan algo rápido, sin explicarlo por teléfono en horario de trabajo. Saber si
-  trabajan en Carabanchel, cuánto tiempo estará sin ducha, qué garantía dan por escrito y cuánto guardan la foto.
-- **Qué le frustra**: pensar que tiene que levantar azulejos y pagar más de 1.000 €; webs con textos largos y en
-  «usted» que no dicen precio; no saber si el número al que llama es el bueno; pedir presupuesto en un portal y
-  recibir cinco llamadas de desconocidos; no saber cuánto tiempo estará sin ducha.
-- **Dispositivo y situación de uso**: móvil (360 px), de pie en su baño, con la avería delante; llega desde Google
-  buscando «plato de ducha desconchado arreglar». Una mano en el móvil: necesita ver en la primera pantalla que se
-  repara sin obra y el botón de WhatsApp.
+## Main: Marta Gil
+- **Fictional name**: Marta Gil, 47, Carabanchel (Madrid).
+- **Role / context**: office administrator; lives with her partner and two teenage children in a flat from the
+  80s. Her porcelain shower tray has a chip (a glass jar fell on it) with a rust stain that keeps growing.
+  She thinks it has to be replaced: building work, dust, more than 1,000 €.
+- **What she wants to achieve**: to know whether it can be fixed without replacing the tray, roughly how much it
+  will cost, and to send a photo so they get back to her quickly, without explaining it by phone during working
+  hours. To know whether they work in Carabanchel, how long she will be without a shower, what written guarantee
+  they give and how long they keep the photo.
+- **What frustrates her**: thinking she has to lift tiles and pay more than 1,000 €; websites with long texts in
+  «usted» that do not give a price; not knowing whether the number she is calling is the right one; asking for a
+  quote on a portal and getting five calls from strangers; not knowing how long she will be without a shower.
+- **Device and usage situation**: phone (360 px), standing in her bathroom, with the damage in front of her; she
+  arrives from Google searching «plato de ducha desconchado arreglar». One hand on the phone: on the first screen
+  she needs to see that it is repaired without building work, and the WhatsApp button.
 
-## Secundario: Javier
-- **Rol / contexto**: responsable de mantenimiento de un hotel de 60 habitaciones en Madrid centro.
-- **Qué quiere conseguir**: renovar 15 bañeras sin cerrar habitaciones más de un día; ver referencias y la
-  garantía por escrito; algo que reenviar a su dirección. Le interesa «Hoteles y comunidades».
-- **Qué le frustra**: no poder planificar por plantas ni tener certificado por pieza.
-- **Dispositivo y situación de uso**: ordenador, en la oficina, comparando proveedores.
+## Secondary: Javier
+- **Role / context**: maintenance manager at a 60-room hotel in central Madrid.
+- **What he wants to achieve**: renovate 15 bathtubs without closing rooms for more than a day; see references and
+  the written guarantee; something he can forward to his management. He is interested in «Hoteles y comunidades».
+- **What frustrates him**: not being able to plan floor by floor or to get a certificate per piece.
+- **Device and usage situation**: computer, at the office, comparing suppliers.

@@ -1,52 +1,52 @@
-# 0001 — Stack: `node-hono-next` (Next.js estático + Astryx + Hono + SQLite, un proceso)
+# 0001 — Stack: `node-hono-next` (static Next.js + Astryx + Hono + SQLite, one process)
 
-Estado: propuesto · fuera del catálogo, requiere aprobación humana · 2026-11-14
+Estado: aceptado el 2026-12-04 (entrega 19265f1eec, PR 34)
 
-## Contexto
+## Context
 
-El PRD fija decisiones que no se reabren: sitio en **React** con **HTML estático por página**, design
-system **Astryx** (sin DS propio ni HTML suelto), y la propuesta aceptada nº 2: **Next.js con
-exportación estática + un pequeño servicio Node** para el formulario (SMTP, foto, límite por IP), todo
-en local y sin servicios de pago. Astryx es beta y solo documenta Next.js y Vite.
+The PRD sets decisions that are not reopened: a **React** site with **static HTML per page**, the **Astryx**
+design system (no own DS and no loose HTML), and accepted proposal no. 2: **Next.js with static export + a
+small Node service** for the form (SMTP, photo, per-IP limit), all local and with no paid services. Astryx is
+in beta and only documents Next.js and Vite.
 
-Catálogo actual:
-- `node-hono-sqlite`: server-rendered con plantillas de Hono (strings/JSX de Hono), **sin React** ⇒ no
-  puede usar Astryx (paquete React + StyleX) y contradice «React, HTML estático, Astryx».
-- `python-fastapi-next`: Next estático + Astryx 0.7.16 ya integrado, pero el backend es **Python**, su
-  `not_when` excluye expresamente SEO y «CRUD sencillo sin lógica en Python (para eso
-  node-hono-sqlite es más pequeño)», y el PRD pide un servicio **Node**.
+Current catalogue:
+- `node-hono-sqlite`: server-rendered with Hono templates (Hono strings/JSX), **without React** ⇒ it cannot
+  use Astryx (a React + StyleX package) and contradicts «React, HTML estático, Astryx».
+- `python-fastapi-next`: static Next + Astryx 0.7.16 already integrated, but the backend is **Python**, its
+  `not_when` expressly excludes SEO and «CRUD sencillo sin lógica en Python (para eso node-hono-sqlite es más
+  pequeño)», and the PRD asks for a **Node** service.
 
-Ninguno sirve tal cual; los dos juntos contienen todas las piezas ya probadas.
+Neither works as is; together they contain all the pieces, already tested.
 
-## Decisión
+## Decision
 
-Nuevo stack `node-hono-next`, que es la unión de las dos plantillas existentes:
-- **Servidor**: lo de `node-hono-sqlite` (Node ≥ 22/24, Hono 4, `@hono/node-server`, `node:sqlite`,
-  zod, tsx, vitest sobre `app.request()`), más `nodemailer` para SMTP. Sirve `web/out` con
-  `serveStatic` y expone `/health` y `/api/contacto`. **Un proceso, un puerto** (`PORT`, 3000).
-- **Web**: lo de `python-fastapi-next/web` (Next 16.4.4 con `output: 'export'`, `trailingSlash`,
-  React 19.3.1, Astryx 0.7.16 por CSS precompilado, sin compilador StyleX, tests con
-  `renderToStaticMarkup`), como miembro `web/` de un workspace pnpm.
-- `pnpm dev` arranca `next dev` (:3000, rewrites a :3001) y Hono (:3001) con `concurrently`;
-  `pnpm build` = `next build` + `scripts/seo-build.ts`; `pnpm start` = Hono sirviendo `web/out`.
-- Tests: vitest (servidor + lógica + componentes), vitest sobre `web/out` (`test:build`) y Playwright
-  (E2E). Todo gratuito.
+New stack `node-hono-next`, which is the union of the two existing templates:
+- **Server**: what `node-hono-sqlite` has (Node ≥ 22/24, Hono 4, `@hono/node-server`, `node:sqlite`,
+  zod, tsx, vitest over `app.request()`), plus `nodemailer` for SMTP. It serves `web/out` with
+  `serveStatic` and exposes `/health` and `/api/contacto`. **One process, one port** (`PORT`, 3000).
+- **Web**: what `python-fastapi-next/web` has (Next 16.4.4 with `output: 'export'`, `trailingSlash`,
+  React 19.3.1, Astryx 0.7.16 through precompiled CSS, no StyleX compiler, tests with
+  `renderToStaticMarkup`), as the `web/` member of a pnpm workspace.
+- `pnpm dev` starts `next dev` (:3000, rewrites to :3001) and Hono (:3001) with `concurrently`;
+  `pnpm build` = `next build` + `scripts/seo-build.ts`; `pnpm start` = Hono serving `web/out`.
+- Tests: vitest (server + logic + components), vitest over `web/out` (`test:build`) and Playwright
+  (E2E). All free.
 
-## Alternativas descartadas
+## Discarded alternatives
 
-- **`node-hono-sqlite` con Hono JSX**: incompatible con Astryx y con «React»; obligaría a un DS propio.
-- **`python-fastapi-next`**: añade Python sin lógica Python, contradice «servicio Node» y su `not_when`.
-- **Next con servidor (`next start`, route handlers)**: rompe «HTML estático por página» y la decisión
-  aceptada; además mete la lógica del formulario en el runtime de Next.
-- **Astro + islas React**: Astryx no documenta Astro (riesgo señalado en la investigación).
-- **Dos procesos también en producción** (estático en un host + API aparte): el PRD lo acepta, pero un
-  proceso único sirve igual en local/staging y encaja con el formato de la fábrica (un puerto,
-  `/health`). Desplegar el front en un CDN sigue siendo posible después (es `web/out`).
+- **`node-hono-sqlite` with Hono JSX**: incompatible with Astryx and with «React»; it would force an own DS.
+- **`python-fastapi-next`**: adds Python without any Python logic, contradicts «servicio Node» and its `not_when`.
+- **Next with a server (`next start`, route handlers)**: breaks «HTML estático por página» and the accepted
+  decision; it also puts the form logic in the Next runtime.
+- **Astro + React islands**: Astryx does not document Astro (risk flagged in the research).
+- **Two processes in production too** (static site on one host + separate API): the PRD accepts it, but a
+  single process works the same in local/staging and fits the factory format (one port,
+  `/health`). Deploying the front end to a CDN is still possible later (it is `web/out`).
 
-## Consecuencias
+## Consequences
 
-- Una persona debe aprobar el stack nuevo; la máquina Stack lo construye combinando las dos plantillas.
-- El servidor importa lógica pura de `web/src/lib` (validación, config, textos): una sola fuente.
-- `setup`/`verify` incluyen `pnpm build`, porque los tests de `web/out` lo necesitan; el build tarda más
-  que en `node-hono-sqlite`.
-- Lighthouse y Mailpit quedan como comprobaciones manuales (necesitan Chrome/Mailpit).
+- A person must approve the new stack; the Stack machine builds it by combining the two templates.
+- The server imports pure logic from `web/src/lib` (validation, config, texts): a single source.
+- `setup`/`verify` include `pnpm build`, because the `web/out` tests need it; the build takes longer
+  than in `node-hono-sqlite`.
+- Lighthouse and Mailpit remain manual checks (they need Chrome/Mailpit).
