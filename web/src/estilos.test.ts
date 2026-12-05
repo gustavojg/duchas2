@@ -39,7 +39,7 @@ const EXENTOS = new Set(['src/app/globals.css', 'src/ui/art.tsx']);
 /** Ficheros de composición registrados en la tabla «Composiciones registradas» del documento D0. */
 function composiciones(): Set<string> {
   const md = readFileSync(join(WEB, '..', 'docs', 'astryx-componentes.md'), 'utf8');
-  const seccion = md.split('## Composiciones registradas')[1] ?? '';
+  const seccion = md.split('## Registered compositions')[1] ?? '';
   return new Set([...seccion.matchAll(/`web\/(src\/ui\/[^`]+\.tsx?)`/g)].map((m) => m[1]));
 }
 

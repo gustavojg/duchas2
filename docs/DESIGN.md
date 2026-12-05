@@ -1,331 +1,331 @@
-# Diseño — Duchas 2
+# Design — Duchas 2
 
-Fecha: 2026-11-14 · Dirección de diseño · Fuentes: `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/research.md`,
-`docs/COMPETENCIA.md`. Stack `node-hono-next` con **Astryx 0.7.16**: se aplica el punto 9b (tema Astryx +
-overrides), no el bloque `--surface-*`/`--ink-*` de `node-hono-sqlite`. Los nombres `surface/ink/edge/brand`
-de este documento son **nombres de paleta**; la sección «Tokens» dice a qué variable de Astryx va cada uno.
+Date: 2026-11-14 · Design direction · Sources: `docs/PRD.md`, `docs/ARCHITECTURE.md`, `docs/research.md`,
+`docs/COMPETENCIA.md`. Stack `node-hono-next` with **Astryx 0.7.16**: point 9b applies (Astryx theme +
+overrides), not the `--surface-*`/`--ink-*` block of `node-hono-sqlite`. The names `surface/ink/edge/brand`
+in this document are **palette names**; the «Tokens» section says which Astryx variable each one maps to.
 
-## Ficha del encargo
+## Brief sheet
 
-- **Tipo de web:** de servicios (captar clientes de un oficio). Lleva una parte informativa (FAQ, tarifas,
-  página larga del plato) que **sirve a la captación**: manda la captación.
-- **Industria y ámbito:** reparación y esmaltado de sanitarios (platos de ducha primero; bañeras, azulejos)
-  para particulares y, en segundo lugar, hoteles y comunidades. Local: Madrid capital y área metropolitana.
-- **Avatar y momento:** Marta, 47 años, llega **desde Google en el móvil, de pie en su baño**, con el plato
-  desconchado delante y la creencia de que hay que cambiarlo. Secundario: Javier (hotel), en el ordenador,
-  comparando y buscando referencias y garantía.
-- **Objetivo medible:** contactos — WhatsApp con foto (principal), llamadas y formularios enviados. Cada
-  página y módulo se juzga por si acerca a uno de esos tres toques.
-- **Objetivos secundarios:** posicionar por la cola larga del plato de ducha (nadie la ocupa); desmontar «hay
-  que cambiarlo» con «¿Reparar o cambiar?»; transmitir confianza con un solo teléfono, garantía por escrito y
-  fotos reales; dar a Javier una página que pueda reenviar a su dirección.
-- **Palabras clave:** plato de ducha desconchado arreglar · reparar plato de ducha (resina / carga mineral)
+- **Type of website:** services (winning customers for a trade). It has an informative part (FAQ, rates,
+  long shower tray page) that **serves lead capture**: capture rules.
+- **Industry and scope:** repair and enamelling of sanitary ware (shower trays first; bathtubs, tiles)
+  for private individuals and, second, hotels and communities. Local: Madrid city and metropolitan area.
+- **Avatar and moment:** Marta, 47, arrives **from Google on her phone, standing in her bathroom**, with the chipped
+  tray in front of her and the belief that it must be replaced. Secondary: Javier (hotel), on a computer,
+  comparing and looking for references and warranty.
+- **Measurable goal:** contacts — WhatsApp with a photo (main), calls and submitted forms. Each
+  page and module is judged by whether it brings someone closer to one of those three touches.
+- **Secondary goals:** rank for the long tail of the shower tray (nobody occupies it); dismantle «hay
+  que cambiarlo» with «¿Reparar o cambiar?»; convey trust with a single phone, written warranty and
+  real photos; give Javier a page he can forward to his management.
+- **Keywords:** plato de ducha desconchado arreglar · reparar plato de ducha (resina / carga mineral)
   Madrid · plato de ducha agrietado · esmaltar plato de ducha precio · renovar plato de ducha sin obra ·
   cambiar plato de ducha o repararlo · esmaltar bañera Madrid / precio · esmaltado hoteles Madrid.
 
-## Intención
+## Intent
 
-- **Para quién:** Marta en su baño con una mano en el móvil. Lo que manda en cada pantalla es la respuesta
-  a «¿se arregla?» y el botón para mandar la foto. Lo que se esconde: historia de la empresa, técnica,
-  servicios secundarios — están, pero debajo.
-- **Verbo:** *mandar la foto*. Todo lo demás (precio orientativo, comparación, garantía, antes/después)
-  existe para que se atreva a mandarla.
-- **Cómo debe sentirse:** como el plato recién esmaltado — **porcelana cálida, brillo limpio, oficio a la
-  vista**. Ni spa de catálogo ni ferretería: la seguridad de alguien que ha preparado bien la superficie,
-  ha puesto la cinta y no deja manchas.
+- **Who for:** Marta in her bathroom with one hand on the phone. What rules each screen is the answer
+  to «¿se arregla?» and the button to send the photo. What is hidden: company history, technique,
+  secondary services — they are there, but lower down.
+- **Verb:** *send the photo*. Everything else (indicative price, comparison, warranty, before/after)
+  exists so that she dares to send it.
+- **How it should feel:** like the freshly enamelled tray — **warm porcelain, clean gloss, craft on
+  display**. Neither a catalogue spa nor a hardware shop: the assurance of someone who has prepared the surface well,
+  put the tape on and leaves no stains.
 
-## Competencia
+## Competition
 
-(Resumen de `docs/COMPETENCIA.md`: 6 competidores directos y 2 del sustituto, leídos el 2026-11-14.)
-- Todos dicen «sin obras ni polvo» y enseñan teléfono y antes/después: **nos parecemos** ahí, porque es
-  lo que hace reconocible una web seria del oficio.
-- Nadie tiene el plato de ducha como protagonista; Google no devuelve ninguna empresa para «plato de ducha
-  desconchado arreglar». **Diferencia 1:** el plato es el titular, la primera imagen y la primera tarjeta.
-- Solo Redesban publica precios; nadie compara con el coste de cambiarlo (Mister Ducha: 1.700 €; Cronoshare
-  865-1.200 €). **Diferencia 2:** «¿Reparar o cambiar?» en la portada.
-- Repaban enseña 4 teléfonos y Mister Ducha 2. **Diferencia 3:** un solo número, en todas partes igual.
-- Solo Dúchate (el sustituto) da garantía con plazo; nadie dice qué pasa con la foto que mandas.
-  **Diferencia 4:** garantía con plazo cuando esté confirmada y «guardamos tu foto N días» junto al botón.
-- Dúchate tiene la mejor barra de contacto móvil y el mejor ritmo de portada: lo adaptamos.
-- Color: la competencia verificada usa azul medio (Repaban #1B7CD4) y verde vivo (Mister Ducha #049B44);
-  el sector usa azul «agua». **Nos quedamos en la familia agua pero en verde azulado profundo** y blancos de
-  porcelana cálidos: parece del baño, no se confunde con nadie.
-- Lo que no hacemos aunque otros lo tengan: tienda de kits, banners de oferta, contadores sin cifra, blog
-  (pospuesto por el PRD).
+(Summary of `docs/COMPETENCIA.md`: 6 direct competitors and 2 of the substitute, read on 2026-11-14.)
+- They all say «sin obras ni polvo» and show a phone and before/after: **we look alike** there, because it is
+  what makes a serious trade website recognisable.
+- Nobody has the shower tray as the protagonist; Google returns no company for «plato de ducha
+  desconchado arreglar». **Difference 1:** the tray is the headline, the first image and the first card.
+- Only Redesban publishes prices; nobody compares with the cost of replacing it (Mister Ducha: 1,700 €; Cronoshare
+  865-1,200 €). **Difference 2:** «¿Reparar o cambiar?» on the home page.
+- Repaban shows 4 phone numbers and Mister Ducha 2. **Difference 3:** a single number, the same everywhere.
+- Only Dúchate (the substitute) gives a warranty with a term; nobody says what happens to the photo you send.
+  **Difference 4:** warranty with a term when confirmed and «guardamos tu foto N días» next to the button.
+- Dúchate has the best mobile contact bar and the best home page rhythm: we adapt it.
+- Colour: the verified competition uses medium blue (Repaban #1B7CD4) and vivid green (Mister Ducha #049B44);
+  the sector uses «water» blue. **We stay in the water family but in a deep teal** and warm porcelain
+  whites: it looks like the bathroom and is not confused with anyone.
+- What we do not do even if others have it: kit shop, offer banners, counters without a figure, blog
+  (postponed by the PRD).
 
-## Páginas y módulos
+## Pages and modules
 
-### Mapa del sitio
+### Site map
 
-| Página | Ruta | Objetivo respecto a la ficha |
+| Page | Route | Goal with respect to the brief sheet |
 |---|---|---|
-| Portada | `/` | Captar: que Marta mande la foto o llame en < 2 min |
-| Platos de ducha | `/platos-de-ducha/` | Posicionar por la cola larga del plato y convertir esa visita (WhatsApp precargado con «plato de ducha») |
-| 8 servicios | `/servicios/[slug]/` | Posicionar cada servicio y convertir con mensaje propio |
-| Hoteles y comunidades | `/hoteles-y-comunidades/` | Dar a Javier algo que llevar a su dirección y un WhatsApp de empresa |
-| Tarifas | `/tarifas/` | Responder «cuánto cuesta» (búsqueda «esmaltar bañera precio») sin mandar a un portal |
-| Antes y después | `/antes-y-despues/` | Convencer con resultados filtrables por servicio |
-| Preguntas frecuentes | `/preguntas-frecuentes/` | Posicionar preguntas y quitar dudas antes del contacto |
-| Zonas | `/zonas/` | Responder «¿venís a mi barrio?» y posicionar «Madrid + municipio» |
-| Quiénes somos | `/quienes-somos/` | Confianza: forma de trabajar, garantía, años si confirmados |
-| Contacto | `/contacto/` | Convertir a quien ya decidió: teléfono, WhatsApp, horario, formulario |
-| Legales | `/aviso-legal/`, `/privacidad/`, `/cookies/` | Cumplir LSSI/RGPD; privacidad dice cuánto se guarda la foto |
-| 404 | — | Recuperar la visita: CTAs y enlaces a plato y servicios |
+| Home | `/` | Capture: that Marta sends the photo or calls in < 2 min |
+| Shower trays | `/platos-de-ducha/` | Rank for the long tail of the tray and convert that visit (WhatsApp preloaded with «plato de ducha») |
+| 8 services | `/servicios/[slug]/` | Rank each service and convert with its own message |
+| Hotels and communities | `/hoteles-y-comunidades/` | Give Javier something to take to his management and a business WhatsApp |
+| Rates | `/tarifas/` | Answer «cuánto cuesta» (search «esmaltar bañera precio») without sending to a portal |
+| Before and after | `/antes-y-despues/` | Convince with results filterable by service |
+| FAQ | `/preguntas-frecuentes/` | Rank questions and remove doubts before contact |
+| Areas | `/zonas/` | Answer «¿venís a mi barrio?» and rank «Madrid + municipality» |
+| About us | `/quienes-somos/` | Trust: way of working, warranty, years if confirmed |
+| Contact | `/contacto/` | Convert whoever has already decided: phone, WhatsApp, opening hours, form |
+| Legal | `/aviso-legal/`, `/privacidad/`, `/cookies/` | Comply with LSSI/GDPR; privacy says how long the photo is kept |
+| 404 | — | Recover the visit: CTAs and links to tray and services |
 
-- **Nos faltaría** respecto a la competencia una «Tarifas» (solo Redesban) y una página de plato propia
-  (nadie): las tenemos. **No hacemos** tienda (Redesban), promociones (Mister Ducha) ni blog (pospuesto): no
-  sirven al objetivo del MVP.
+- **We would be missing** with respect to the competition a «Tarifas» (only Redesban) and a page of our own for the tray
+  (nobody): we have them. **We do not do** a shop (Redesban), promotions (Mister Ducha) or blog (postponed): they do not
+  serve the MVP goal.
 
-Notación de las tablas: **Obj.** posicionar · confianza · resultados · convertir · informar · orientar.
-**Peso** = pantallas de móvil (360 × 740) que ocupa. **CTA** = qué acción se ve en esa pantalla. En todas las
-pantallas hay además cabecera fija con «Llamar» y el botón flotante de WhatsApp (ver patrones).
+Notation of the tables: **Obj.** rank · trust · results · convert · inform · guide.
+**Weight** = number of mobile screens (360 × 740) it takes up. **CTA** = which action is seen on that screen. On all
+screens there is also a fixed header with «Llamar» and the floating WhatsApp button (see patterns).
 
-### Portada `/` — «Tu plato de ducha se repara. Sin obras.»
+### Home (Portada) `/` — «Tu plato de ducha se repara. Sin obras.»
 
-Orden: lo que lleva al contacto va primero; el texto que posiciona va después, pero existe. Respecto a la
-lista de `ARCHITECTURE.md` §5.2 se **adelantan** antes/después y «¿Reparar o cambiar?» (el PRD no fija el
-orden de la portada salvo el de los 4 pasos): primero el resultado y la comparación que desmonta la creencia
-de Marta, luego el proceso.
+Order: what leads to contact goes first; the text that ranks goes after, but it exists. With respect to the
+list in `ARCHITECTURE.md` §5.2, before/after and «¿Reparar o cambiar?» are **moved forward** (the PRD does not fix the
+order of the home page except that of the 4 steps): first the result and the comparison that dismantles Marta's
+belief, then the process.
 
-| # | Módulo | Obj. | Tipo · peso | Contenido (y qué se ve sin el dato) | CTA |
+| # | Module | Obj. | Type · weight | Content (and what is seen without the datum) | CTA |
 |---|---|---|---|---|---|
-| 1 | Hero | convertir | visual + titular · 1 | Etiqueta de cinta «MADRID · PLATOS DE DUCHA, BAÑERAS Y AZULEJOS»; H1 «Tu plato de ducha se repara. Sin obras.»; subtítulo «Lo esmaltamos en tu baño, sin polvo y con garantía por escrito. Mándanos una foto y te decimos si tiene arreglo.» (plazos solo si confirmados: «Reparado en unas horas»). Imagen: par antes/después real del plato partido por la cinta; sin fotos: ilustración SVG «Plato partido» (ver Imágenes). Línea de privacidad bajo los botones: «Tu foto solo la vemos nosotros y se borra a los {retencion_dias} días». | WhatsApp «Manda la foto por WhatsApp» (primario) + «Llamar» (secundario), ambos sin scroll en 360 px |
-| 2 | Franja de confianza | confianza | cifras/lista · 0,4 | 4 compromisos con icono SVG: «Garantía por escrito» (+ «de N años» si confirmado), «Sin obras ni polvo», «Un solo teléfono, siempre el mismo», «Trabajamos para hoteles y comunidades». «N años reparando baños» se añade solo si `anios` confirmado; nunca un contador vacío. | — (CTA del hero aún visible al final de la pantalla 1) |
-| 3 | Antes y después | resultados | visual · 1 | Deslizador con un par del plato (servicio principal), etiqueta «Plato de resina · desconchón». Debajo, 3 miniaturas de otros servicios y enlace «Ver todos los trabajos». Sin fotos: ilustración SVG antes/después rotulada «Ilustración» (nunca una foto ajena). | «Manda la foto del tuyo» (WhatsApp, botón bajo el deslizador) |
-| 4 | ¿Reparar o cambiar? | convencer/informar | tabla corta · 0,8 | 3 filas (coste, tiempo, obra) × 2 columnas («Reparar» con cabecera de cinta, «Cambiar»). Cifras de `comparativa.json` solo confirmadas; sin cifras, solo tiempo y obra («Sin obras ni polvo» vs «Obra, escombro y alicatado»). Fuente del coste de cambiar en letra pequeña. | «¿Se puede reparar el tuyo? Mándanos la foto» |
-| 5 | Cómo trabajamos | convertir | lista numerada · 0,9 | 4 pasos en orden PRD: foto por WhatsApp → presupuesto → reparación → garantía. Número en cinta «PASO 1». Textos según tabla de datos confirmados. | Paso 1 es en sí un botón de WhatsApp |
-| 6 | Servicios | orientar/posicionar | tarjetas · 1,5 | Tarjeta 1 grande: «Reparación y esmaltado de platos de ducha» con ilustración y 3 daños que repara. Resto: tarjetas compactas (icono SVG, nombre, una línea de `resumen`, precio «desde» o «Pide presupuesto gratuito»). Hoteles y comunidades al final con su propio tono. | Cada tarjeta enlaza a su página |
-| 7 | Precios orientativos | informar | lista de cifras · 0,6 | 3-4 trabajos con «Desde X €» en mono grande y la nota «precio orientativo; el presupuesto final depende del daño». Sin precios confirmados: un solo bloque «Presupuesto gratuito y sin compromiso a partir de una foto». Enlace a Tarifas. | WhatsApp (obligatorio por PRD si no hay precios) |
-| 8 | Reseñas | confianza | cita + cifras · 0,8 | Nota media grande (mono), número de opiniones, 3 reseñas con nombre, barrio y fecha; enlace «Escribir una reseña». **Sin reseñas, el bloque no existe** (PRD). | — |
-| 9 | Preguntas frecuentes (4-6) | informar/posicionar | acordeón · 1 | Preguntas con `en_portada`: ¿se puede reparar o hay que cambiarlo? ¿cuánto cuesta? ¿cuánto tiempo estoy sin ducha? ¿qué garantía? ¿qué materiales? ¿qué hacéis con mi foto? | Enlace «Todas las preguntas» |
-| 10 | Zonas | informar/posicionar | lista + gráfico · 0,7 | «Trabajamos en Madrid capital y estos municipios», distritos y municipios de `zonas.json` en dos grupos con el esquema SVG de anillos. | «¿No ves tu zona? Pregúntanos por WhatsApp» |
-| 11 | Formulario | convertir | formulario · 2 | Título «¿Prefieres escribirnos?»; campos del PRD en este orden: pieza (botones segmentados con icono), foto, teléfono, nombre, zona, daño, mensaje, privacidad. Respuesta según tabla («Te respondemos lo antes posible»). | Enviar (botón secundario: el primario sigue siendo WhatsApp) |
-| 12 | Pie | orientar | enlaces · 0,8 | Marca, teléfono, WhatsApp, email, horario, servicios, legales, «Guardamos tu foto {N} días». | — |
+| 1 | Hero | convert | visual + headline · 1 | Tape label «MADRID · PLATOS DE DUCHA, BAÑERAS Y AZULEJOS»; H1 «Tu plato de ducha se repara. Sin obras.»; subtitle «Lo esmaltamos en tu baño, sin polvo y con garantía por escrito. Mándanos una foto y te decimos si tiene arreglo.» (deadlines only if confirmed: «Reparado en unas horas»). Image: real before/after pair of the tray split by the tape; without photos: SVG illustration «Plato partido» (see Images). Privacy line under the buttons: «Tu foto solo la vemos nosotros y se borra a los {retencion_dias} días». | WhatsApp «Manda la foto por WhatsApp» (primary) + «Llamar» (secondary), both without scrolling at 360 px |
+| 2 | Trust strip | trust | figures/list · 0.4 | 4 commitments with an SVG icon: «Garantía por escrito» (+ «de N años» if confirmed), «Sin obras ni polvo», «Un solo teléfono, siempre el mismo», «Trabajamos para hoteles y comunidades». «N años reparando baños» is added only if `anios` is confirmed; never an empty counter. | — (hero CTA still visible at the end of screen 1) |
+| 3 | Before and after | results | visual · 1 | Slider with a pair of the tray (main service), label «Plato de resina · desconchón». Below, 3 thumbnails of other services and the link «Ver todos los trabajos». Without photos: SVG before/after illustration labelled «Ilustración» (never somebody else's photo). | «Manda la foto del tuyo» (WhatsApp, button under the slider) |
+| 4 | ¿Reparar o cambiar? | convince/inform | short table · 0.8 | 3 rows (cost, time, building work) × 2 columns («Reparar» with tape header, «Cambiar»). Figures from `comparativa.json`, confirmed only; without figures, only time and building work («Sin obras ni polvo» vs «Obra, escombro y alicatado»). Source of the replacement cost in small print. | «¿Se puede reparar el tuyo? Mándanos la foto» |
+| 5 | Cómo trabajamos | convert | numbered list · 0.9 | 4 steps in PRD order: photo via WhatsApp → quote → repair → warranty. Number on tape «PASO 1». Texts according to the confirmed data table. | Step 1 is itself a WhatsApp button |
+| 6 | Services | guide/rank | cards · 1.5 | Large card 1: «Reparación y esmaltado de platos de ducha» with illustration and the 3 damages it repairs. The rest: compact cards (SVG icon, name, a line of `resumen`, «desde» price or «Pide presupuesto gratuito»). Hoteles y comunidades at the end with its own tone. | Each card links to its page |
+| 7 | Indicative prices | inform | list of figures · 0.6 | 3-4 jobs with «Desde X €» in large mono and the note «precio orientativo; el presupuesto final depende del daño». Without confirmed prices: a single block «Presupuesto gratuito y sin compromiso a partir de una foto». Link to Rates. | WhatsApp (mandatory by PRD if there are no prices) |
+| 8 | Reviews | trust | quote + figures · 0.8 | Large average rating (mono), number of reviews, 3 reviews with name, neighbourhood and date; link «Escribir una reseña». **Without reviews, the block does not exist** (PRD). | — |
+| 9 | FAQ (4-6) | inform/rank | accordion · 1 | Questions with `en_portada`: «¿se puede reparar o hay que cambiarlo?», «¿cuánto cuesta?», «¿cuánto tiempo estoy sin ducha?», «¿qué garantía?», «¿qué materiales?», «¿qué hacéis con mi foto?» | Link «Todas las preguntas» |
+| 10 | Areas | inform/rank | list + graphic · 0.7 | «Trabajamos en Madrid capital y estos municipios», districts and municipalities from `zonas.json` in two groups with the SVG ring diagram. | «¿No ves tu zona? Pregúntanos por WhatsApp» |
+| 11 | Form | convert | form · 2 | Title «¿Prefieres escribirnos?»; PRD fields in this order: piece (segmented buttons with icon), photo, phone, name, area, damage, message, privacy. Response according to the table («Te respondemos lo antes posible»). | Send (secondary button: the primary is still WhatsApp) |
+| 12 | Footer | guide | links · 0.8 | Brand, phone, WhatsApp, email, opening hours, services, legal links, «Guardamos tu foto {N} días». | — |
 
-### Platos de ducha `/platos-de-ducha/` — «Reparación y esmaltado de platos de ducha en Madrid»
+### Shower trays `/platos-de-ducha/` — «Reparación y esmaltado de platos de ducha en Madrid»
 
-Página de posicionamiento que convierte: el primer bloque convierte, los bloques largos posicionan y cada
-dos pantallas hay un CTA en línea.
+A ranking page that converts: the first block converts, the long blocks rank and every
+two screens there is an inline CTA.
 
-| # | Módulo | Obj. | Tipo · peso | Contenido | CTA |
+| # | Module | Obj. | Type · weight | Content | CTA |
 |---|---|---|---|---|---|
-| 1 | Migas + hero | convertir | titular + visual · 1 | Migas «Inicio › Platos de ducha»; H1 «Reparación y esmaltado de platos de ducha en Madrid»; subtítulo «Grietas, golpes, desconchones y óxido: lo reparamos en tu baño, sin cambiar el plato.»; imagen del daño más buscado (desconchón) con la cinta. | WhatsApp con mensaje «Hola, vengo de la página de platos de ducha. Os mando una foto del daño» + Llamar |
-| 2 | ¿Qué le pasa a tu plato? | posicionar/orientar | rejilla de 6 daños · 1 | Grieta, golpe, desconchón, perforación, manchas/óxido, pérdida de brillo; cada uno con mini-ilustración SVG y enlace al apartado. Marta reconoce su daño en un vistazo. | — |
-| 3 | Apartados por daño | posicionar | texto largo · 3-4 | Un H2 por daño que responde a la búsqueda («¿Se puede arreglar un plato de ducha agrietado?»), 80-150 palabras, mini-ilustración, «qué hacemos» en 3 líneas. Cada 2 apartados, una línea de CTA. | CTA en línea cada 2 apartados |
-| 4 | Antideslizante y cambio de color | posicionar/informar | texto + muestras · 0,8 | Dos H2; muestras de color como fichas (solo si el cliente confirma colores; si no, texto sin muestras). | — |
-| 5 | Materiales que reparamos | informar | lista · 0,5 | Resina, carga mineral, acrílico, cerámica, piedra… solo los `reparable` confirmados; el resto no aparece. | — |
-| 6 | Antes y después del plato | resultados | visual · 1,2 | Galería solo de `servicio: plato-ducha` (deslizador + 3-6 pares). | «Manda la foto del tuyo» |
-| 7 | ¿Reparar o cambiar? (resumen) | convencer | tabla · 0,6 | Mismo componente de la portada, versión compacta. | — |
-| 8 | Proceso | informar | lista numerada · 0,7 | Los 4 pasos (mismo componente que la portada) con detalle técnico breve: preparar, imprimar, esmaltar, curado («{plazos.uso_ducha}» o «Te decimos cuándo puedes usar la ducha»). | Paso 1 = WhatsApp |
-| 9 | Precio orientativo | informar | cifra · 0,4 | «Desde X €» si confirmado; si no, «Pide presupuesto gratuito». | WhatsApp |
-| 10 | FAQ del plato (≥ 5) | posicionar | acordeón · 1 | Cuánto dura, cuándo usar la ducha, materiales, antideslizante, golpe/desconchón y óxido. | — |
-| 11 | Cierre | convertir | bloque de contacto · 0,6 | «¿Tu plato tiene arreglo? Te lo decimos con una foto.» + WhatsApp + Llamar + enlace a formulario. Relacionados: bañeras, esmaltado parcial, perforadas y óxido. | WhatsApp + Llamar |
+| 1 | Breadcrumbs + hero | convert | headline + visual · 1 | Breadcrumbs «Inicio › Platos de ducha»; H1 «Reparación y esmaltado de platos de ducha en Madrid»; subtitle «Grietas, golpes, desconchones y óxido: lo reparamos en tu baño, sin cambiar el plato.»; image of the most searched damage (chip) with the tape. | WhatsApp with message «Hola, vengo de la página de platos de ducha. Os mando una foto del daño» + Llamar |
+| 2 | ¿Qué le pasa a tu plato? | rank/guide | grid of 6 damages · 1 | Crack, knock, chip, perforation, stains/rust, loss of gloss; each with a mini SVG illustration and a link to its section. Marta recognises her damage at a glance. | — |
+| 3 | Sections per damage | rank | long text · 3-4 | One H2 per damage that answers the search («¿Se puede arreglar un plato de ducha agrietado?»), 80-150 words, mini illustration, «what we do» in 3 lines. Every 2 sections, a CTA line. | Inline CTA every 2 sections |
+| 4 | Anti-slip and colour change | rank/inform | text + swatches · 0.8 | Two H2; colour swatches as chips (only if the client confirms colours; otherwise text without swatches). | — |
+| 5 | Materials we repair | inform | list · 0.5 | Resin, mineral filler, acrylic, ceramic, stone… only the confirmed `reparable` ones; the rest do not appear. | — |
+| 6 | Tray before and after | results | visual · 1.2 | Gallery only of `servicio: plato-ducha` (slider + 3-6 pairs). | «Manda la foto del tuyo» |
+| 7 | ¿Reparar o cambiar? (summary) | convince | table · 0.6 | Same component as the home page, compact version. | — |
+| 8 | Process | inform | numbered list · 0.7 | The 4 steps (same component as the home page) with brief technical detail: prepare, prime, enamel, cure («{plazos.uso_ducha}» or «Te decimos cuándo puedes usar la ducha»). | Step 1 = WhatsApp |
+| 9 | Indicative price | inform | figure · 0.4 | «Desde X €» if confirmed; otherwise «Pide presupuesto gratuito». | WhatsApp |
+| 10 | Tray FAQ (≥ 5) | rank | accordion · 1 | How long it lasts, when to use the shower, materials, anti-slip, knock/chip and rust. | — |
+| 11 | Closing | convert | contact block · 0.6 | «¿Tu plato tiene arreglo? Te lo decimos con una foto.» + WhatsApp + Llamar + link to form. Related: bathtubs, partial enamelling, perforated and rust. | WhatsApp + Llamar |
 
-### Servicio `/servicios/[slug]/` (plantilla, 8 páginas)
+### Service `/servicios/[slug]/` (template, 8 pages)
 
-| # | Módulo | Obj. | Tipo · peso | Contenido | CTA |
+| # | Module | Obj. | Type · weight | Content | CTA |
 |---|---|---|---|---|---|
-| 1 | Migas + hero | convertir | titular + visual · 1 | H1 con el servicio y «Madrid»; `problema` en una frase; icono/ilustración grande del servicio o foto real. | WhatsApp con `whatsapp_mensaje` + Llamar |
-| 2 | Qué problema resuelve | posicionar | texto largo · 1 | `problema` desarrollado, H2 con la búsqueda. | — |
-| 3 | Cómo lo hacemos | informar | lista numerada · 0,7 | `como` (pasos) con la cinta en los números. | — |
-| 4 | Precio | informar | cifra · 0,3 | «Desde X €» o texto alternativo. | WhatsApp |
-| 5 | Antes y después | resultados | visual · 1 | Pares del servicio o ilustración rotulada. | «Manda la foto» |
-| 6 | Preguntas (2-4) | posicionar | acordeón · 0,7 | `faqs` del servicio. | — |
-| 7 | Relacionados + cierre | orientar/convertir | tarjetas · 0,8 | 2-3 servicios relacionados y bloque de contacto. | WhatsApp + Llamar |
+| 1 | Breadcrumbs + hero | convert | headline + visual · 1 | H1 with the service and «Madrid»; `problema` in one sentence; large icon/illustration of the service or real photo. | WhatsApp with `whatsapp_mensaje` + Llamar |
+| 2 | What problem it solves | rank | long text · 1 | `problema` developed, H2 with the search. | — |
+| 3 | How we do it | inform | numbered list · 0.7 | `como` (steps) with the tape on the numbers. | — |
+| 4 | Price | inform | figure · 0.3 | «Desde X €» or fallback text. | WhatsApp |
+| 5 | Before and after | results | visual · 1 | Pairs of the service or labelled illustration. | «Manda la foto» |
+| 6 | Questions (2-4) | rank | accordion · 0.7 | `faqs` of the service. | — |
+| 7 | Related + closing | guide/convert | cards · 0.8 | 2-3 related services and contact block. | WhatsApp + Llamar |
 
-### Hoteles y comunidades `/hoteles-y-comunidades/`
+### Hotels and communities `/hoteles-y-comunidades/`
 
-| # | Módulo | Obj. | Tipo · peso | Contenido | CTA |
+| # | Module | Obj. | Type · weight | Content | CTA |
 |---|---|---|---|---|---|
-| 1 | Hero | convertir | titular · 1 | H1 «Renovamos bañeras de hotel sin cerrar habitaciones»; subtítulo con la promesa (habitación lista en el día solo si confirmado). | WhatsApp de empresa + Llamar |
-| 2 | Cómo trabajamos con hoteles | informar | lista · 1 | Planificación por plantas, horario pactado, sin escombro, certificado por pieza. | — |
-| 3 | Referencias | confianza | logos/citas · 0,8 | `referencias.json`; vacío ⇒ el bloque no aparece. | — |
-| 4 | Garantía por escrito | confianza | texto + documento · 0,5 | Garantía con plazo/condiciones según tabla; foto del certificado si existe. | — |
-| 5 | Antes y después | resultados | visual · 1 | Pares de bañeras. | — |
-| 6 | Cierre | convertir | contacto · 0,6 | «Cuéntanos cuántas bañeras y cuándo». | WhatsApp empresa + Llamar + formulario |
+| 1 | Hero | convert | headline · 1 | H1 «Renovamos bañeras de hotel sin cerrar habitaciones»; subtitle with the promise (room ready the same day only if confirmed). | Business WhatsApp + Llamar |
+| 2 | How we work with hotels | inform | list · 1 | Planning by floors, agreed schedule, no rubble, certificate per piece. | — |
+| 3 | References | trust | logos/quotes · 0.8 | `referencias.json`; empty ⇒ the block does not appear. | — |
+| 4 | Written warranty | trust | text + document · 0.5 | Warranty with term/conditions according to the table; photo of the certificate if it exists. | — |
+| 5 | Before and after | results | visual · 1 | Pairs of bathtubs. | — |
+| 6 | Closing | convert | contact · 0.6 | «Cuéntanos cuántas bañeras y cuándo». | Business WhatsApp + Llamar + form |
 
-### Páginas de soporte
+### Support pages
 
-| Página | Módulos en orden (obj. · tipo · contenido) | CTA |
+| Page | Modules in order (obj. · type · content) | CTA |
 |---|---|---|
-| Tarifas | 1 H1 «Precios orientativos de reparación y esmaltado» + nota (informar · texto); 2 tabla trabajo / «desde» / qué incluye (informar · tabla; sin confirmar ⇒ «Pide presupuesto gratuito»); 3 qué sube o baja el precio (posicionar · lista); 4 «¿Reparar o cambiar?» (convencer · tabla); 5 cierre | WhatsApp en la cabecera de la tabla y en el cierre |
-| Antes y después | 1 H1; 2 filtro por servicio (orientar · Selector); 3 rejilla de pares (resultados · visual; hueco ⇒ ilustración rotulada; vacío ⇒ `EmptyState` de Astryx con título «Aún no hemos subido fotos de este trabajo.», descripción «Mándanos la tuya y te decimos qué podemos hacer.» y WhatsApp); 4 cierre | «Manda la foto del tuyo» |
-| Preguntas frecuentes | 1 H1; 2 temas como anclas; 3 acordeones por tema (posicionar); 4 «¿No está tu pregunta?» | WhatsApp |
-| Zonas | 1 H1 «Zonas donde trabajamos en Madrid»; 2 esquema de anillos SVG; 3 distritos; 4 municipios; 5 cierre | «¿No ves tu zona? Pregúntanos» |
-| Quiénes somos | 1 H1; 2 forma de trabajar (confianza · texto + foto del equipo o ilustración de herramientas); 3 garantía (confianza); 4 años (solo si confirmados); 5 cierre | WhatsApp + Llamar |
-| Contacto | 1 H1 «Mándanos una foto y te decimos si tiene arreglo»; 2 tres vías en tarjetas (WhatsApp grande, teléfono + horario, email); 3 formulario; 4 qué pasa después (3 pasos) y retención | WhatsApp primario |
-| Legales | H1 + texto largo con medida de lectura; privacidad con `{retencion_dias}` | — |
-| 404 | «Esta página no existe, pero tu plato sí tiene arreglo» + WhatsApp + enlaces a plato, servicios, contacto | WhatsApp |
+| Rates | 1 H1 «Precios orientativos de reparación y esmaltado» + note (inform · text); 2 table job / «desde» / what is included (inform · table; unconfirmed ⇒ «Pide presupuesto gratuito»); 3 what raises or lowers the price (rank · list); 4 «¿Reparar o cambiar?» (convince · table); 5 closing | WhatsApp in the table header and in the closing |
+| Before and after | 1 H1; 2 filter by service (guide · Selector); 3 grid of pairs (results · visual; placeholder ⇒ labelled illustration; empty ⇒ Astryx `EmptyState` with title «Aún no hemos subido fotos de este trabajo.», description «Mándanos la tuya y te decimos qué podemos hacer.» and WhatsApp); 4 closing | «Manda la foto del tuyo» |
+| FAQ | 1 H1; 2 topics as anchors; 3 accordions per topic (rank); 4 «¿No está tu pregunta?» | WhatsApp |
+| Areas | 1 H1 «Zonas donde trabajamos en Madrid»; 2 SVG ring diagram; 3 districts; 4 municipalities; 5 closing | «¿No ves tu zona? Pregúntanos» |
+| About us | 1 H1; 2 way of working (trust · text + photo of the team or tool illustration); 3 warranty (trust); 4 years (only if confirmed); 5 closing | WhatsApp + Llamar |
+| Contact | 1 H1 «Mándanos una foto y te decimos si tiene arreglo»; 2 three channels in cards (large WhatsApp, phone + opening hours, email); 3 form; 4 what happens next (3 steps) and retention | Primary WhatsApp |
+| Legal | H1 + long text with reading measure; privacy with `{retencion_dias}` | — |
+| 404 | «Esta página no existe, pero tu plato sí tiene arreglo» + WhatsApp + links to tray, services, contact | WhatsApp |
 
-**Preguntas que respondemos y la competencia no:** ¿se repara el plato (no la bañera)? · ¿cuánto cuesta frente a
-cambiarlo? · ¿cuánto tiempo sin ducha? · ¿qué pasa con mi foto? · ¿cuál es el número bueno? · ¿qué garantía,
-cuánto dura y qué cubre? **Señales de confianza desde el primer día** (sin datos del cliente): garantía por
-escrito, un solo teléfono, retención de la foto con su plazo, «sin obras ni polvo», páginas legales completas.
+**Questions we answer and the competition does not:** is the tray repaired (not just the bathtub)? · how much does it cost compared with
+replacing it? · how long without a shower? · what happens to my photo? · which is the right number? · what warranty,
+how long and what does it cover? **Trust signals from day one** (without client data): written
+warranty, a single phone, photo retention with its term, «sin obras ni polvo», complete legal pages.
 
-## Referencias de diseño
+## Design references
 
-(Detalle y URL en `docs/COMPETENCIA.md` › «Referencias de diseño».)
+(Detail and URL in `docs/COMPETENCIA.md` › «Design references».)
 
-| Página / módulo nuestro | Parte de | Qué se adapta |
+| Our page / module | Starts from | What is adapted |
 |---|---|---|
-| Portada: ritmo general | R3 Dúchate (https://duchate.es/) | Beneficios → antes/después → proceso → reseñas → garantías → FAQ → formulario; añadimos «¿Reparar o cambiar?» y precios |
-| Hero (portada y plato) | R2 Miracle Method (https://www.miraclemethod.com/) + R1 NuFinishPro (https://nufinishpro.com/services/bathtub-refinishing/) | «Reparar gana a cambiar» como titular; CTA doble; nuestra imagen es el daño de Marta partido por la cinta |
-| Cabecera fija + botón flotante | R4 Bath Fitter (https://www.bathfitter.com/us-en/) + R3 Dúchate | Teléfono como texto clicable en cabecera; acción fija abajo, que en nuestro caso es WhatsApp |
-| Franja de confianza | R4 Bath Fitter (4 iconos) + R1 (logos + garantía) | 4 compromisos con icono propio, sin cifras no confirmadas |
-| Antes y después | R5 Swiper Studio (https://studio.swiperjs.com/templates/before-after-home-renovation) + R2 | Etiqueta de servicio y daño, «ANTES/DESPUÉS» en cinta, deslizador con asa de cinta |
-| ¿Reparar o cambiar? | R2 «Why refinishing» | Tres filas tiempo/coste/obra |
-| Cómo trabajamos / Proceso | R3 (4 pasos) + R1 (proceso detallado) | 4 pasos del PRD, número en cinta, paso 1 = botón |
-| FAQ | R1 (FAQ con precio y curado) + R3 (8 preguntas) | Acordeón con preguntas del avatar |
-| Zonas | R6 Revamp Remodel (ficha) | Lista agrupada + esquema; sin mapa interactivo (pospuesto) |
-| Página del plato | R1 NuFinishPro | Página larga de servicio con proceso, precio y FAQ |
-| Hoteles | R4 (bloque de consulta) | Cierre con contacto empresa |
+| Home page: general rhythm | R3 Dúchate (https://duchate.es/) | Benefits → before/after → process → reviews → warranties → FAQ → form; we add «¿Reparar o cambiar?» and prices |
+| Hero (home and tray) | R2 Miracle Method (https://www.miraclemethod.com/) + R1 NuFinishPro (https://nufinishpro.com/services/bathtub-refinishing/) | «Repair beats replace» as the headline; double CTA; our image is Marta's damage split by the tape |
+| Fixed header + floating button | R4 Bath Fitter (https://www.bathfitter.com/us-en/) + R3 Dúchate | Phone as clickable text in the header; fixed action at the bottom, which in our case is WhatsApp |
+| Trust strip | R4 Bath Fitter (4 icons) + R1 (logos + warranty) | 4 commitments with an icon of our own, no unconfirmed figures |
+| Before and after | R5 Swiper Studio (https://studio.swiperjs.com/templates/before-after-home-renovation) + R2 | Service and damage label, «ANTES/DESPUÉS» on tape, slider with a tape handle |
+| ¿Reparar o cambiar? | R2 «Why refinishing» | Three rows time/cost/building work |
+| Cómo trabajamos / Process | R3 (4 steps) + R1 (detailed process) | 4 PRD steps, number on tape, step 1 = button |
+| FAQ | R1 (FAQ with price and curing) + R3 (8 questions) | Accordion with the avatar's questions |
+| Areas | R6 Revamp Remodel (sheet) | Grouped list + diagram; no interactive map (postponed) |
+| Tray page | R1 NuFinishPro | Long service page with process, price and FAQ |
+| Hotels | R4 (consultation block) | Closing with business contact |
 
-Paletas vistas: PaintDB baño 2026 (superficies), Cube Creative fontanería/HVAC (convención agua y teal),
-Thumbtack (tinta carbón), logos de Repaban y Mister Ducha (a evitar). Tendencias aplicadas: rendimiento móvil,
-titulares grandes, microcopy en formularios, estructura semántica, modo oscuro del sistema. Descartadas:
-glass/neumorfismo, 3D/vídeo, gradientes/bento.
+Palettes seen: PaintDB bathroom 2026 (surfaces), Cube Creative plumbing/HVAC (water and teal convention),
+Thumbtack (charcoal ink), logos of Repaban and Mister Ducha (to avoid). Trends applied: mobile performance,
+large headlines, microcopy in forms, semantic structure, system dark mode. Discarded:
+glass/neumorphism, 3D/video, gradients/bento.
 
-## Mundo del producto
+## Product world
 
-**Dominio:** esmalte y su brillo · cinta de enmascarar (la cinta de papel crema con la que el esmaltador
-protege juntas y grifería antes de pistolear) · pistola de esmalte y neblina · lijado y masilla · imprimación
-anticorrosión · desconchón que deja ver el cuerpo oscuro del plato · mancha de óxido que crece desde el golpe ·
-desagüe y rejilla · junta de silicona · azulejo de 20 × 20 y su lechada · curado («no uses la ducha hasta…») ·
-certificado de garantía firmado.
+**Domain:** enamel and its gloss · masking tape (the cream paper tape with which the enameller
+protects joints and fittings before spraying) · enamel gun and mist · sanding and filler · anticorrosion
+primer · chip that reveals the dark body of the tray · rust stain that grows from the knock ·
+drain and grille · silicone joint · 20 × 20 tile and its grout · curing («no uses la ducha hasta…») ·
+signed warranty certificate.
 
-**Mundo de color:**
-- Porcelana / esmalte nuevo — blanco cálido, nunca azulado (#FBFAF6, #FFFFFF en piezas recién esmaltadas).
-- Lechada y azulejo claro — crema grisáceo (#F3F0E7, #E7E2D4).
-- Cinta de enmascarar — crema amarillento (#F1DA94).
-- Verde azulado del agua estancada en el plato y de los azulejos «verde agua» de los baños de los 80 — llevado
-  a profundo (#0A6E64).
-- Óxido de la mancha — ámbar tostado (#8C5A00) y rojo hierro (#B3261E).
-- Fondo del desconchón (hierro, cerámica cruda) — verde negro (#13201E).
+**Colour world:**
+- Porcelain / new enamel — warm white, never bluish (#FBFAF6, #FFFFFF on freshly enamelled pieces).
+- Grout and light tile — greyish cream (#F3F0E7, #E7E2D4).
+- Masking tape — yellowish cream (#F1DA94).
+- Teal of the stagnant water in the tray and of the «verde agua» tiles of 1980s bathrooms — taken
+  to deep (#0A6E64).
+- Rust of the stain — toasted amber (#8C5A00) and iron red (#B3261E).
+- Background of the chip (iron, raw ceramic) — black green (#13201E).
 
-**Firma — «la línea de cinta»:** una tira de cinta de enmascarar crema con texto en mono mayúscula, que en
-el oficio separa lo que se va a esmaltar de lo que no; en la web separa **antes** de **después** y marca lo que
-importa. Aparece en:
-1. **Hero:** la imagen (foto o SVG) del plato partida en vertical por la cinta, con «ANTES» y «DESPUÉS» rotulados en ella.
-2. **Deslizador antes/después** (`DeslizadorAntesDespues`): el asa es una tira vertical de cinta; las etiquetas, cinta.
-3. **Cómo trabajamos / Proceso** (`PasosTrabajo`): el número de cada paso va en un trozo de cinta («PASO 1»).
-4. **¿Reparar o cambiar?** (`TablaRepararCambiar`): la cabecera de la columna «Reparar» es cinta.
-5. **Eyebrow del hero** (`CintaEtiqueta`): «MADRID · PLATOS DE DUCHA, BAÑERAS Y AZULEJOS».
-La cinta es plana (sin rotación ni textura) para que salga con tokens y composición Astryx; su único color es
-`--color-tape` y su texto `--color-on-tape`. Nunca se usa como botón ni como decoración sin texto.
+**Signature — «la línea de cinta»:** a strip of cream masking tape with uppercase mono text, which in
+the trade separates what will be enamelled from what will not; on the web it separates **before** from **after** and marks what
+matters. It appears in:
+1. **Hero:** the image (photo or SVG) of the tray split vertically by the tape, with «ANTES» and «DESPUÉS» lettered on it.
+2. **Before/after slider** (`DeslizadorAntesDespues`): the handle is a vertical strip of tape; the labels, tape.
+3. **Cómo trabajamos / Process** (`PasosTrabajo`): the number of each step goes on a piece of tape («PASO 1»).
+4. **¿Reparar o cambiar?** (`TablaRepararCambiar`): the header of the «Reparar» column is tape.
+5. **Hero eyebrow** (`CintaEtiqueta`): «MADRID · PLATOS DE DUCHA, BAÑERAS Y AZULEJOS».
+The tape is flat (no rotation or texture) so that it comes out with Astryx tokens and composition; its only colour is
+`--color-tape` and its text `--color-on-tape`. It is never used as a button or as decoration without text.
 
-**Defaults rechazados:**
-1. *Foto de banco de un baño de lujo con el titular encima* → **el daño de Marta partido por la cinta** (foto
-   real o ilustración propia): enseña el problema que tiene y el resultado a la vez, y ocupa el mismo sitio.
-2. *Azul «agua» de fontanería sobre blanco frío* → **verde azulado profundo sobre porcelana cálida** con la
-   cinta crema: sigue diciendo «agua y limpieza», pero no se confunde con Repaban ni con el fontanero genérico.
-3. *Contadores «Años / Clientes / Trabajos» y «Pide presupuesto» como acción* (Redesban y Duchaybañera los
-   enseñan sin cifra) → **franja de compromisos verificables** (garantía por escrito, un teléfono, la foto se
-   borra a los N días, sin obras) y **«Manda la foto por WhatsApp»** como acción única: igual de visibles,
-   y no dependen de datos que aún no hay.
-4. *Botón verde WhatsApp #25D366 con texto blanco* (contraste 1,98:1) → botón de marca (#0A6E64, 6,1:1)
-   con el glifo de WhatsApp en blanco: se reconoce por el icono y se lee al sol.
+**Rejected defaults:**
+1. *Stock photo of a luxury bathroom with the headline on top* → **Marta's damage split by the tape** (real
+   photo or own illustration): it shows the problem she has and the result at the same time, and takes up the same space.
+2. *Plumbing «water» blue on cold white* → **deep teal on warm porcelain** with the cream
+   tape: it still says «water and cleanliness», but is not confused with Repaban or with the generic plumber.
+3. *Counters «Years / Customers / Jobs» and «Pide presupuesto» as the action* (Redesban and Duchaybañera
+   show them without a figure) → **strip of verifiable commitments** (written warranty, one phone, the photo is
+   deleted after N days, no building work) and **«Manda la foto por WhatsApp»** as the single action: just as visible,
+   and they do not depend on data that does not exist yet.
+4. *Green WhatsApp button #25D366 with white text* (contrast 1.98:1) → brand button (#0A6E64, 6.1:1)
+   with the WhatsApp glyph in white: recognised by the icon and readable in the sun.
 
-## Dirección
+## Direction
 
-1. Porcelana cálida y verde azulado profundo: parece un baño limpio y un oficio serio, no una franquicia ni un spa.
-2. El daño de Marta es la primera imagen; la cinta de enmascarar lo separa del resultado y se vuelve la firma.
-3. Una sola acción en todo el sitio, «Manda la foto por WhatsApp», en el único color de marca; «Llamar» siempre al lado, en secundario.
-4. Titulares en Archivo pesada, como el rótulo de una furgoneta; texto en Figtree a 16 px; cifras y etiquetas en mono.
-5. Honestidad visible: nada de cifras sin confirmar ni huecos, un teléfono y la retención de la foto escrita junto al botón.
+1. Warm porcelain and deep teal: it looks like a clean bathroom and a serious trade, not a franchise or a spa.
+2. Marta's damage is the first image; the masking tape separates it from the result and becomes the signature.
+3. A single action across the whole site, «Manda la foto por WhatsApp», in the only brand colour; «Llamar» always next to it, secondary.
+4. Headlines in heavy Archivo, like a van's lettering; text in Figtree at 16 px; figures and labels in mono.
+5. Visible honesty: no unconfirmed figures or gaps, one phone and the photo retention written next to the button.
 
-## Paleta
+## Palette
 
-Contrastes WCAG 2.x calculados a mano con la fórmula de luminancia relativa (sRGB); valores redondeados.
+WCAG 2.x contrasts calculated by hand with the relative luminance formula (sRGB); rounded values.
 
-| Token (paleta) | Claro | Oscuro | De dónde sale | Competencia |
+| Token (palette) | Light | Dark | Where it comes from | Competition |
 |---|---|---|---|---|
-| `surface-0` | #FBFAF6 | #0F1716 | Porcelana recién esmaltada; PaintDB «Chantilly Lace» #F4F6F1 calentado | Nadie verificado usa blanco cálido (Repaban fondo #F1F0F3, frío) |
-| `surface-1` | #F3F0E7 | #162120 | Lechada clara / «Pure White» #EDECE6 | — |
-| `surface-2` | #E7E2D4 | #1E2B29 | Azulejo crema de los 80 | — |
-| `card` | #FFFFFF | #1E2B29 | Pieza recién esmaltada, sobre secciones `surface-1` | — |
-| `ink-1` | #13201E | #F3F1EA | Fondo verde-negro del desconchón; Thumbtack #2F3033 como referencia de tinta | — |
-| `ink-2` | #36443F | #CDD3CF | Junta envejecida | — |
-| `ink-3` | #56635F | #A5AEAA | Lechada sucia (pies de foto, ayudas) | — |
-| `ink-4` | #77827E | #808A86 | Solo deshabilitado y placeholders | — |
-| `edge-1` | #DDD8CA | #26332F | Línea de lechada (separadores, bordes de tarjeta) | — |
-| `edge-2` | #C4BEAE | #34433F | Borde marcado (tabla, divisores fuertes) | — |
-| `edge-3` | #7F8A86 | #7A8783 | Bordes de controles (input, select, casilla) | — |
-| `brand` | #0A6E64 | #4CC2B1 | Verde agua de los azulejos de los 80 llevado a profundo; teal HVAC #469EA6 de Cube Creative como origen | Repaban azul #1B7CD4, Mister Ducha verde #049B44: ninguno teal profundo |
-| `brand-ink` | #FFFFFF | #062421 | Texto sobre `brand` | — |
-| `brand-soft` | #D5ECE7 | #173A35 | Fondo de avisos informativos y estado seleccionado | — |
-| `brand-text` | #08574F | #7FD6C9 | Enlaces y texto de acento | — |
-| `brand-2` (`tape`) | #F1DA94 | #E3C877 | Cinta de enmascarar. **Único uso: la firma** | Nadie |
-| `on-tape` | #13201E | #13201E | Texto sobre la cinta (en ambos modos) | — |
-| `ok` | #3B7A12 | #8BC86A | Verde hoja (distinto del teal de marca: tono ~95° frente a ~174°) | — |
-| `warn` | #8C5A00 (texto) · relleno #F2B33D | #E7B54A | Óxido ámbar | — |
-| `bad` | #B3261E | #FF8A7A | Rojo hierro del óxido | — |
-| `shadow-1` | `0 6px 16px #0A6E6433` | `0 6px 16px #00000066` | Solo botón flotante de WhatsApp y CTA primario del hero | — |
+| `surface-0` | #FBFAF6 | #0F1716 | Freshly enamelled porcelain; PaintDB «Chantilly Lace» #F4F6F1 warmed | Nobody verified uses warm white (Repaban background #F1F0F3, cold) |
+| `surface-1` | #F3F0E7 | #162120 | Light grout / «Pure White» #EDECE6 | — |
+| `surface-2` | #E7E2D4 | #1E2B29 | Cream tile of the 80s | — |
+| `card` | #FFFFFF | #1E2B29 | Freshly enamelled piece, on `surface-1` sections | — |
+| `ink-1` | #13201E | #F3F1EA | Green-black background of the chip; Thumbtack #2F3033 as an ink reference | — |
+| `ink-2` | #36443F | #CDD3CF | Aged joint | — |
+| `ink-3` | #56635F | #A5AEAA | Dirty grout (captions, help) | — |
+| `ink-4` | #77827E | #808A86 | Only disabled and placeholders | — |
+| `edge-1` | #DDD8CA | #26332F | Grout line (separators, card borders) | — |
+| `edge-2` | #C4BEAE | #34433F | Marked border (table, strong dividers) | — |
+| `edge-3` | #7F8A86 | #7A8783 | Control borders (input, select, checkbox) | — |
+| `brand` | #0A6E64 | #4CC2B1 | «Verde agua» of the 80s tiles taken to deep; HVAC teal #469EA6 from Cube Creative as origin | Repaban blue #1B7CD4, Mister Ducha green #049B44: none deep teal |
+| `brand-ink` | #FFFFFF | #062421 | Text on `brand` | — |
+| `brand-soft` | #D5ECE7 | #173A35 | Background of informative notices and selected state | — |
+| `brand-text` | #08574F | #7FD6C9 | Links and accent text | — |
+| `brand-2` (`tape`) | #F1DA94 | #E3C877 | Masking tape. **Only use: the signature** | Nobody |
+| `on-tape` | #13201E | #13201E | Text on the tape (in both modes) | — |
+| `ok` | #3B7A12 | #8BC86A | Leaf green (different from the brand teal: hue ~95° versus ~174°) | — |
+| `warn` | #8C5A00 (text) · fill #F2B33D | #E7B54A | Amber rust | — |
+| `bad` | #B3261E | #FF8A7A | Iron red of the rust | — |
+| `shadow-1` | `0 6px 16px #0A6E6433` | `0 6px 16px #00000066` | Only floating WhatsApp button and primary hero CTA | — |
 
-**Contrastes calculados**
+**Calculated contrasts**
 
-| Par | Claro | Oscuro | Mínimo | ✓ |
+| Pair | Light | Dark | Minimum | ✓ |
 |---|---|---|---|---|
-| `ink-1` / `surface-0` | 16,0 | 16,1 | 7 | ✓ |
-| `ink-1` / `surface-1` | 14,7 | 14,6 | 7 | ✓ |
-| `ink-1` / `surface-2` | 13,0 | 12,9 | 7 | ✓ |
-| `ink-2` / `surface-0` · `surface-1` · `surface-2` | 9,8 · 9,0 · 7,9 | 12,0 · — · 9,6 | 4,5 (secundario) | ✓ |
-| `ink-3` / `surface-0` · `surface-1` · `surface-2` | 6,0 · 5,5 · 4,9 | 8,0 · — · 6,4 | 4,5 | ✓ |
-| `ink-4` / `surface-0` | 3,8 | 5,1 | 3 (solo deshabilitado/placeholder, no texto informativo) | ✓ |
-| `brand-ink` / `brand` | 6,1 | 7,5 | 4,5 | ✓ |
-| `brand` / `surface-0` (botón como forma, enlace) | 5,9 | 8,4 | 3 (forma) / 4,5 (texto) | ✓ |
-| `brand-text` / `surface-0` | 8,1 | 10,7 | 4,5 | ✓ |
-| `brand-text` / `brand-soft` | 6,8 | 7,3 | 4,5 | ✓ |
-| `ink-1` / `brand-soft` | 13,6 | 11,0 | 7 | ✓ |
-| `on-tape` / `tape` | 12,1 | 10,3 | 4,5 | ✓ |
-| `edge-3` (controles) / `surface-0` · `surface-1` | 3,4 · 3,1 | 4,9 · 4,4 | 3 | ✓ |
-| `ok` / `surface-0`; blanco / `ok` | 5,1; 5,3 | 8,4 | 4,5 | ✓ |
-| `warn` / `surface-0` | 5,6 | 9,6 | 4,5 | ✓ |
-| `bad` / `surface-0`; blanco / `bad` | 6,3; 6,5 | 7,9 | 4,5 | ✓ |
-| Referencia rechazada: blanco / #25D366 (WhatsApp) | 2,0 | — | 4,5 | ✗ (por eso no se usa) |
+| `ink-1` / `surface-0` | 16.0 | 16.1 | 7 | ✓ |
+| `ink-1` / `surface-1` | 14.7 | 14.6 | 7 | ✓ |
+| `ink-1` / `surface-2` | 13.0 | 12.9 | 7 | ✓ |
+| `ink-2` / `surface-0` · `surface-1` · `surface-2` | 9.8 · 9.0 · 7.9 | 12.0 · — · 9.6 | 4.5 (secondary) | ✓ |
+| `ink-3` / `surface-0` · `surface-1` · `surface-2` | 6.0 · 5.5 · 4.9 | 8.0 · — · 6.4 | 4.5 | ✓ |
+| `ink-4` / `surface-0` | 3.8 | 5.1 | 3 (disabled/placeholder only, not informative text) | ✓ |
+| `brand-ink` / `brand` | 6.1 | 7.5 | 4.5 | ✓ |
+| `brand` / `surface-0` (button as a shape, link) | 5.9 | 8.4 | 3 (shape) / 4.5 (text) | ✓ |
+| `brand-text` / `surface-0` | 8.1 | 10.7 | 4.5 | ✓ |
+| `brand-text` / `brand-soft` | 6.8 | 7.3 | 4.5 | ✓ |
+| `ink-1` / `brand-soft` | 13.6 | 11.0 | 7 | ✓ |
+| `on-tape` / `tape` | 12.1 | 10.3 | 4.5 | ✓ |
+| `edge-3` (controls) / `surface-0` · `surface-1` | 3.4 · 3.1 | 4.9 · 4.4 | 3 | ✓ |
+| `ok` / `surface-0`; white / `ok` | 5.1; 5.3 | 8.4 | 4.5 | ✓ |
+| `warn` / `surface-0` | 5.6 | 9.6 | 4.5 | ✓ |
+| `bad` / `surface-0`; white / `bad` | 6.3; 6.5 | 7.9 | 4.5 | ✓ |
+| Rejected reference: white / #25D366 (WhatsApp) | 2.0 | — | 4.5 | ✗ (that is why it is not used) |
 
-`edge-1` y `edge-2` son separadores decorativos (no delimitan controles): no se les exige 3:1.
+`edge-1` and `edge-2` are decorative separators (they do not delimit controls): 3:1 is not required of them.
 
-## Tipografía y forma
+## Typography and shape
 
-- **Títulos: Archivo** (variable, OFL) autoalojada con `@fontsource-variable/archivo`, peso 700-800. Grotesca
-  robusta de rotulación: se lee como el vinilo de una furgoneta de oficio y aguanta 360 px sin partirse mal.
-  Coste cero, sin servicios de terceros. Solo se sirve el subconjunto latino (`latin` + `latin-ext` por la ñ).
-- **Texto: Figtree** autoalojada (`@fontsource-variable/figtree`), ya decidida en ARCHITECTURE/ADR 0004 y
-  nativa del tema neutral. 16 px mínimo en móvil y escritorio.
-- **Mono:** pila del sistema de Astryx (`ui-monospace, "SF Mono", Monaco, Consolas…`), coste cero. Solo para
-  lo rotulado: texto de la cinta, «PASO 1», precios «desde», nota media de reseñas.
-- **Escala:** la del tema, salvo `--font-size-base` y `--font-size-lg` en escritorio, que se suben a los
-  valores táctiles (1rem / 1,1875rem): Marta y Javier leen mejor a 16 px. Hero H1 con el estilo display de
-  Astryx (`--text-display-1-*`); H2 de sección con `Heading` nivel 2.
-- **Densidad:** cómoda. Botones de acción en tamaño grande (≥ 48 px de alto; mínimo PRD 44 × 44). Secciones
-  con aire suficiente para que cada una se lea como «una pantalla, una idea».
-- **Radios:** pequeños y firmes, como el canto romo de un plato y el bisel del azulejo: `inner` 4 px,
-  `element` 8 px, `container` 12 px, `page` 16 px. Nada de píldoras salvo el botón flotante.
-- **Profundidad:** bordes (`edge-1`) y alternancia `surface-0`/`surface-1` entre secciones; tarjetas blancas
-  sobre `surface-1`. **Sombra `shadow-1` solo** en el botón flotante de WhatsApp y en el CTA primario del hero.
-  Sin degradados.
-- **Medida de lectura:** `--measure: 65ch` para módulos de texto largo y legales.
+- **Headings: Archivo** (variable, OFL) self-hosted with `@fontsource-variable/archivo`, weight 700-800. Sturdy
+  lettering grotesque: it reads like the vinyl of a trade van and holds up at 360 px without breaking badly.
+  Zero cost, no third-party services. Only the Latin subset is served (`latin` + `latin-ext` for the ñ).
+- **Text: Figtree** self-hosted (`@fontsource-variable/figtree`), already decided in ARCHITECTURE/ADR 0004 and
+  native to the neutral theme. 16 px minimum on mobile and desktop.
+- **Mono:** Astryx system stack (`ui-monospace, "SF Mono", Monaco, Consolas…`), zero cost. Only for
+  lettered things: tape text, «PASO 1», «desde» prices, average review rating.
+- **Scale:** the theme's, except `--font-size-base` and `--font-size-lg` on desktop, which are raised to the
+  touch values (1rem / 1.1875rem): Marta and Javier read better at 16 px. Hero H1 with the Astryx display
+  style (`--text-display-1-*`); section H2 with `Heading` level 2.
+- **Density:** comfortable. Action buttons in large size (≥ 48 px tall; PRD minimum 44 × 44). Sections
+  with enough air so that each reads as «one screen, one idea».
+- **Radii:** small and firm, like the blunt edge of a tray and the bevel of a tile: `inner` 4 px,
+  `element` 8 px, `container` 12 px, `page` 16 px. No pills except the floating button.
+- **Depth:** borders (`edge-1`) and alternation of `surface-0`/`surface-1` between sections; white cards
+  on `surface-1`. **`shadow-1` only** on the floating WhatsApp button and on the primary hero CTA.
+  No gradients.
+- **Reading measure:** `--measure: 65ch` for long text modules and legal pages.
 
 ## Tokens
 
-**Tema base: `@astryxdesign/theme-neutral` 0.7.16.** Por qué: es el único tema probado en la fábrica con
-Next 16 y la ruta «Plain CSS» (ADR 0004), es neutro (acento #1B1B1B) y por tanto no arrastra un color que
-haya que pelear; trae `light-dark()` para el modo oscuro y Figtree como fuente de texto, que ya era la
-elegida. Variables leídas del fichero publicado
+**Base theme: `@astryxdesign/theme-neutral` 0.7.16.** Why: it is the only theme tested in the factory with
+Next 16 and the «Plain CSS» route (ADR 0004), it is neutral (accent #1B1B1B) and therefore carries no colour that
+has to be fought; it brings `light-dark()` for dark mode and Figtree as the text font, which was already
+the chosen one. Variables read from the published file
 (https://unpkg.com/@astryxdesign/theme-neutral@0.7.16/theme.css).
 
-**Dónde van los overrides** (STACK.md de la fábrica): en `web/src/app/globals.css`, **después** del import del
-tema, fuera de capas, con selector `[data-astryx-theme="neutral"]`. El tema redefine `--color-text-primary`,
-`--color-icon-primary` y `--color-accent` en elementos con `[data-astryx-media]`; como una declaración en el
-propio elemento gana a la heredada, el selector del bloque debe ser
+**Where the overrides go** (the factory's STACK.md): in `web/src/app/globals.css`, **after** the theme import,
+outside layers, with selector `[data-astryx-theme="neutral"]`. The theme redefines `--color-text-primary`,
+`--color-icon-primary` and `--color-accent` on elements with `[data-astryx-media]`; since a declaration on the
+element itself beats an inherited one, the block's selector must be
 `[data-astryx-theme="neutral"], [data-astryx-theme="neutral"] [data-astryx-media]`.
-`--spacing-*` no lo declara el tema (viene del core) y no se toca.
+`--spacing-*` is not declared by the theme (it comes from the core) and is not touched.
 
-| Variable del tema | Claro | Oscuro | Token de paleta |
+| Theme variable | Light | Dark | Palette token |
 |---|---|---|---|
 | `--color-background-body` | #FBFAF6 | #0F1716 | surface-0 |
 | `--color-background-surface` | #FBFAF6 | #162120 | surface-0 / surface-1 |
-| `--color-background-muted` | #F3F0E7 | #162120 | surface-1 (secciones alternas) |
+| `--color-background-muted` | #F3F0E7 | #162120 | surface-1 (alternate sections) |
 | `--color-background-card` | #FFFFFF | #1E2B29 | card |
 | `--color-background-popover` | #FFFFFF | #1E2B29 | card |
 | `--color-skeleton` | #E7E2D4 | #1E2B29 | surface-2 |
@@ -338,46 +338,46 @@ propio elemento gana a la heredada, el selector del bloque debe ser
 | `--color-icon-secondary` | #56635F | #A5AEAA | ink-3 |
 | `--color-icon-disabled` | #77827E | #808A86 | ink-4 |
 | `--color-border` | #DDD8CA | #26332F | edge-1 |
-| `--color-border-emphasized` | #7F8A86 | #7A8783 | edge-3 (controles) |
+| `--color-border-emphasized` | #7F8A86 | #7A8783 | edge-3 (controls) |
 | `--color-border-gray` | #C4BEAE | #34433F | edge-2 |
 | `--color-accent` | #0A6E64 | #4CC2B1 | brand |
 | `--color-accent-muted` | #D5ECE7 | #173A35 | brand-soft |
 | `--color-on-accent` | #FFFFFF | #062421 | brand-ink |
 | `--color-icon-accent` | #0A6E64 | #4CC2B1 | brand |
-| `--color-info` | #0A6E64 | #4CC2B1 | brand (sin azul ajeno) |
+| `--color-info` | #0A6E64 | #4CC2B1 | brand (no foreign blue) |
 | `--color-info-muted` | #D5ECE7 | #173A35 | brand-soft |
 | `--color-on-info` | #FFFFFF | #062421 | brand-ink |
 | `--color-on-info-muted` / `--color-text-info` | #08574F | #7FD6C9 | brand-text |
 | `--color-success` / `--color-text-success` | #3B7A12 | #8BC86A | ok |
 | `--color-success-muted` | #DCEBCF | #8BC86A3D | ok-soft |
-| `--color-warning` | #F2B33D | #E7B54A | warn (relleno) |
+| `--color-warning` | #F2B33D | #E7B54A | warn (fill) |
 | `--color-text-warning` / `--color-on-warning-muted` | #8C5A00 | #E7B54A | warn |
 | `--color-warning-muted` | #F7E3B5 | #E7B54A3D | warn-soft |
 | `--color-error` / `--color-text-error` | #B3261E | #FF8A7A | bad |
 | `--color-error-muted` | #F6D3CF | #FF8A7A3D | bad-soft |
-| `--shadow-inset-hover` | `inset 0 0 0 2px #0A6E644D` | `inset 0 0 0 2px #4CC2B14D` | focus (anillo hover) |
-| `--shadow-inset-selected` | `inset 0 0 0 2px #0A6E64` | `inset 0 0 0 2px #4CC2B1` | focus (anillo seleccionado, opaco para ≥ 3:1) |
+| `--shadow-inset-hover` | `inset 0 0 0 2px #0A6E644D` | `inset 0 0 0 2px #4CC2B14D` | focus (hover ring) |
+| `--shadow-inset-selected` | `inset 0 0 0 2px #0A6E64` | `inset 0 0 0 2px #4CC2B1` | focus (selected ring, opaque for ≥ 3:1) |
 | `--font-family-heading` | `"Archivo Variable", Figtree, -apple-system, "Segoe UI", Roboto, Arial, sans-serif` | = | display |
 | `--font-family-body` | `"Figtree Variable", Figtree, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif` | = | text |
-| `--font-family-code` | (sin cambio) pila mono del sistema | = | mono |
-| `--font-size-base` | 1rem | = | texto 16 px |
-| `--font-size-lg` | 1.1875rem | = | texto grande |
+| `--font-family-code` | (unchanged) system mono stack | = | mono |
+| `--font-size-base` | 1rem | = | 16 px text |
+| `--font-size-lg` | 1.1875rem | = | large text |
 | `--radius-inner` | 0.25rem | = | radius-sm |
 | `--radius-element` | 0.5rem | = | radius-md |
 | `--radius-container` | 0.75rem | = | radius-lg |
 | `--radius-page` | 1rem | = | — |
 
-Variables propias del producto (solo las leen los componentes de composición de `web/src/ui/` listados en
+Variables of the product itself (read only by the composition components of `web/src/ui/` listed in
 `docs/astryx-componentes.md`):
 
-| Variable | Claro | Oscuro | Uso |
+| Variable | Light | Dark | Use |
 |---|---|---|---|
-| `--color-tape` | #F1DA94 | #E3C877 | brand-2: cinta (firma) |
-| `--color-on-tape` | #13201E | #13201E | texto de la cinta |
-| `--shadow-1` | `0 6px 16px #0A6E6433` | `0 6px 16px #00000066` | botón flotante y CTA del hero |
-| `--measure` | 65ch | = | módulos de texto largo |
+| `--color-tape` | #F1DA94 | #E3C877 | brand-2: tape (signature) |
+| `--color-on-tape` | #13201E | #13201E | tape text |
+| `--shadow-1` | `0 6px 16px #0A6E6433` | `0 6px 16px #00000066` | floating button and hero CTA |
+| `--measure` | 65ch | = | long text modules |
 
-Bloque para `globals.css` (el adaptador lo copia tal cual tras el import del tema):
+Block for `globals.css` (the adapter copies it as is after the theme import):
 
 ```css
 [data-astryx-theme="neutral"],
@@ -436,152 +436,151 @@ Bloque para `globals.css` (el adaptador lo copia tal cual tras el import del tem
 }
 ```
 
-Las fuentes se importan en `globals.css` antes del bloque: `@import "@fontsource-variable/archivo";` y
-`@import "@fontsource-variable/figtree";` (dependencias npm OFL, servidas desde `web/out`, sin red externa).
-Nota para la guarda de D0: este bloque vive en `globals.css`, que es el único sitio autorizado para hex.
+The fonts are imported in `globals.css` before the block: `@import "@fontsource-variable/archivo";` and
+`@import "@fontsource-variable/figtree";` (OFL npm dependencies, served from `web/out`, no external network).
+Note for the D0 guard: this block lives in `globals.css`, which is the only place authorised for hex.
 
-## Imágenes
+## Images
 
-Fotos reales del cliente (pedir en este orden; horizontales 4:3, mínimo 1600 × 1200, luz natural o del baño
-sin flash, encuadre igual en el antes y el después; el pipeline `pnpm fotos` las lleva a WebP 1200 × 900 / 600 × 450):
+Real client photos (ask for them in this order; horizontal 4:3, minimum 1600 × 1200, natural light or bathroom light
+without flash, same framing in the before and the after; the `pnpm fotos` pipeline takes them to WebP 1200 × 900 / 600 × 450):
 
-| # | Foto | Encuadre | Dónde va |
+| # | Photo | Framing | Where it goes |
 |---|---|---|---|
-| 1 | Par antes/después de un plato desconchado | Cenital, plato entero, desagüe visible, mismo punto de vista | Hero de portada y de `/platos-de-ducha/` |
-| 2 | 3-6 pares de platos (grieta, golpe, óxido, pérdida de brillo, antideslizante, cambio de color) | Cenital + un detalle a 30 cm del daño | Galería del plato y apartados por daño |
-| 3 | 2-4 pares por cada otro servicio (bañera, parcial, perforada, azulejos, patas, juntas, mampara, mármol) | Pieza entera de frente | Tarjetas de servicio, páginas de servicio, `/antes-y-despues/` |
-| 4 | El esmaltador trabajando (mascarilla, pistola, cinta puesta) | Plano medio, sin cara si no quiere | Quiénes somos, hero de Hoteles |
-| 5 | La cinta puesta alrededor de un plato antes de esmaltar | Cenital | Cómo trabajamos (paso 3) — refuerza la firma con una foto real |
-| 6 | Certificado de garantía (sin datos personales) | Documento sobre la encimera | Franja de confianza (enlace), Quiénes somos, Hoteles |
-| 7 | Furgoneta o material rotulado (si existe) | Lateral | Quiénes somos, pie |
-| 8 | 1-3 baños de hotel renovados | Habitación con bañera | Hoteles y comunidades |
+| 1 | Before/after pair of a chipped tray | Overhead, whole tray, drain visible, same point of view | Hero of the home page and of `/platos-de-ducha/` |
+| 2 | 3-6 pairs of trays (crack, knock, rust, loss of gloss, anti-slip, colour change) | Overhead + a detail at 30 cm from the damage | Tray gallery and sections per damage |
+| 3 | 2-4 pairs for each other service (bathtub, partial, perforated, tiles, clawfoot, joints, shower screen, marble) | Whole piece from the front | Service cards, service pages, `/antes-y-despues/` |
+| 4 | The enameller at work (mask, gun, tape on) | Medium shot, without a face if they prefer | About us, Hotels hero |
+| 5 | The tape on around a tray before enamelling | Overhead | Cómo trabajamos (step 3) — reinforces the signature with a real photo |
+| 6 | Warranty certificate (without personal data) | Document on the countertop | Trust strip (link), About us, Hotels |
+| 7 | Van or lettered material (if it exists) | Side | About us, footer |
+| 8 | 1-3 renovated hotel bathrooms | Room with bathtub | Hotels and communities |
 
-Mientras no lleguen (nunca hueco vacío ni «pendiente» visible en público):
-- **Ilustraciones SVG propias** con la paleta, que dibuja el builder: trazo `ink-1` de 2 px, rellenos
-  `surface-1`/`card`, daño en `warn`/`bad`, brillo en `card`, la cinta en `--color-tape`.
-  - **«Plato partido»** (hero): plato visto desde arriba (rectángulo de esquinas romas con desagüe circular y
-    rejilla), mitad izquierda con desconchón (mancha irregular `ink-1` con halo de óxido `warn`) y mitad
-    derecha con dos reflejos de brillo; en medio, la cinta vertical con «ANTES · DESPUÉS».
-  - **6 daños** (página del plato): grieta (línea quebrada), golpe (estrella pequeña), desconchón (mancha
-    irregular), perforación (círculo con borde roto), manchas/óxido (halo ámbar), pérdida de brillo (superficie
-    con trama mate frente a reflejo).
-  - **Iconos de servicio** (9): plato cenital, bañera, bañera de patas, esmaltado parcial (bañera con zona
-    marcada con cinta), perforada/óxido, azulejos (rejilla 3 × 3), juntas (línea de silicona en esquina),
-    mampara (marco con cristal), mármol (veta); hoteles (puerta con número de habitación).
-  - **Franja de confianza** (4): documento con firma (garantía), plato sin escombro (sin obras), auricular con
-    «1» (un solo teléfono), edificio con ventanas (hoteles).
-  - **¿Reparar o cambiar?**: pistola de esmalte + reloj corto frente a maza + saco de escombro.
-  - **Zonas**: esquema de dos anillos concéntricos (capital / área metropolitana) con nombres; no es un mapa.
-- **Huecos de galería:** en público, la ilustración del servicio con la etiqueta de cinta «ILUSTRACIÓN» y el
-  pie «Pronto, fotos reales de este trabajo»; en modo pendientes, además el texto de qué foto va (PRD F4).
-- **Nada de fotos de banco ni iconos de librería genérica.**
+While they do not arrive (never an empty placeholder or a visible «pendiente» in public):
+- **Own SVG illustrations** with the palette, drawn by the builder: `ink-1` 2 px stroke, fills
+  `surface-1`/`card`, damage in `warn`/`bad`, gloss in `card`, the tape in `--color-tape`.
+  - **«Plato partido»** (hero): tray seen from above (blunt-cornered rectangle with a circular drain and
+    grille), left half with a chip (irregular `ink-1` stain with a `warn` rust halo) and right half with two gloss reflections; in the middle, the vertical tape with «ANTES · DESPUÉS».
+  - **6 damages** (tray page): crack (broken line), knock (small star), chip (irregular
+    stain), perforation (circle with a broken edge), stains/rust (amber halo), loss of gloss (surface
+    with matte texture versus reflection).
+  - **Service icons** (9): overhead tray, bathtub, clawfoot bathtub, partial enamelling (bathtub with an area
+    marked with tape), perforated/rust, tiles (3 × 3 grid), joints (silicone line in a corner),
+    shower screen (frame with glass), marble (vein); hotels (door with a room number).
+  - **Trust strip** (4): document with signature (warranty), tray without rubble (no building work), handset with
+    «1» (a single phone), building with windows (hotels).
+  - **¿Reparar o cambiar?**: enamel gun + short clock versus sledgehammer + rubble sack.
+  - **Areas**: diagram of two concentric rings (capital / metropolitan area) with names; it is not a map.
+- **Gallery placeholders:** in public, the illustration of the service with the tape label «ILUSTRACIÓN» and the
+  caption «Pronto, fotos reales de este trabajo»; in pendientes mode, in addition the text of which photo goes there (PRD F4).
+- **No stock photos or generic library icons.**
 
-**Logotipo:** marca tipográfica `{{MARCA}}` en Archivo 800, `ink-1`, precedida de un símbolo: un plato visto
-desde arriba (cuadrado de esquinas romas en `brand` con el desagüe como círculo `card`) atravesado por una
-franja diagonal de cinta. En cabecera, 32 px de alto; en favicon, solo el símbolo.
+**Logo:** wordmark `{{MARCA}}` in Archivo 800, `ink-1`, preceded by a symbol: a tray seen from
+above (blunt-cornered square in `brand` with the drain as a `card` circle) crossed by a diagonal
+strip of tape. In the header, 32 px tall; as favicon, the symbol only.
 
-## Patrones de pantalla
+## Screen patterns
 
-**Comunes a todas las páginas**
-- **Cabecera fija** (Astryx `Layout`/`Stack` + `Link` + `Button`): símbolo + marca a la izquierda; a la
-  derecha «Llamar» como `Button` secundario con icono de teléfono y el número visible desde 768 px (en móvil,
-  solo icono + «Llamar»). Menú en `Drawer`/menú del sistema en móvil.
-- **Botón flotante de WhatsApp** (`BotonFlotanteWhatsApp`, composición sobre `Button`): píldora abajo a la
-  derecha, `brand` con glifo blanco y texto «WhatsApp» (≥ 48 px), `--shadow-1`; mensaje según ruta. Se oculta
-  mientras el CTA de WhatsApp del hero esté en pantalla (para no duplicar) y nunca tapa el botón de enviar del
-  formulario (deja margen inferior).
-- **Un solo `Button` primario por pantalla**, y es WhatsApp. «Llamar» siempre secundario. Enviar formulario:
-  primario solo dentro del bloque de formulario cuando el CTA de WhatsApp no está en pantalla.
-- Pie con `Link`s agrupados.
+**Common to all pages**
+- **Fixed header** (Astryx `Layout`/`Stack` + `Link` + `Button`): symbol + brand on the left; on the
+  right «Llamar» as a secondary `Button` with a phone icon and the number visible from 768 px (on mobile,
+  icon + «Llamar» only). Menu in `Drawer`/system menu on mobile.
+- **Floating WhatsApp button** (`BotonFlotanteWhatsApp`, composition over `Button`): pill at the bottom
+  right, `brand` with white glyph and text «WhatsApp» (≥ 48 px), `--shadow-1`; message according to route. It is hidden
+  while the hero WhatsApp CTA is on screen (to avoid duplicating) and never covers the form's send button (it
+  leaves a bottom margin).
+- **A single primary `Button` per screen**, and it is WhatsApp. «Llamar» always secondary. Form submit:
+  primary only inside the form block when the WhatsApp CTA is not on screen.
+- Footer with grouped `Link`s.
 
-**Por tipo de módulo**
-- **Visual** (hero, antes/después): imagen o SVG a ancho completo en móvil, 55-60 % en escritorio con texto al
-  lado; CTA justo debajo de la imagen y dentro de la misma pantalla.
-- **Texto largo** (apartados por daño, legales): `--measure`, H2 que es la pregunta que se busca, párrafos de
-  2-4 líneas, mini-ilustración a la izquierda en escritorio y encima en móvil; CTA en línea cada 2 apartados.
-- **Cifras** (precios, nota de reseñas): número grande en mono, unidad y nota en `ink-3`; nunca una cifra
-  inventada ni un «0».
-- **Lista/proceso**: pasos con número en cinta, título en Archivo, una frase.
-- **Tabla** («¿Reparar o cambiar?», tarifas): `Table` de Astryx; en móvil, 3 columnas máximo (concepto,
-  reparar, cambiar) y sin scroll horizontal; cabecera «Reparar» en cinta.
-- **Formulario**: `Field` + `TextInput`/`Select`/`Checkbox`/`TextArea` con etiqueta arriba, ayuda debajo y
-  error junto al campo en `bad`; selector de pieza como `SegmentedControl` con iconos; adjuntar foto como
-  botón grande «Añadir foto del daño» que abre cámara o galería; estados de envío, error (con teléfono y
-  WhatsApp) y confirmación (`Banner` en `ok`).
+**By module type**
+- **Visual** (hero, before/after): full-width image or SVG on mobile, 55-60 % on desktop with text
+  beside it; CTA right below the image and within the same screen.
+- **Long text** (sections per damage, legal): `--measure`, H2 that is the question being searched, paragraphs of
+  2-4 lines, mini illustration on the left on desktop and above on mobile; inline CTA every 2 sections.
+- **Figures** (prices, review rating): large number in mono, unit and note in `ink-3`; never an
+  invented figure or a «0».
+- **List/process**: steps with number on tape, title in Archivo, one sentence.
+- **Table** («¿Reparar o cambiar?», rates): Astryx `Table`; on mobile, 3 columns at most (concept,
+  repair, replace) and no horizontal scroll; «Reparar» header on tape.
+- **Form**: `Field` + `TextInput`/`Select`/`Checkbox`/`TextArea` with label above, help below and
+  error next to the field in `bad`; piece selector as `SegmentedControl` with icons; attach photo as a
+  large button «Añadir foto del daño» that opens camera or gallery; states for sending, error (with phone and
+  WhatsApp) and confirmation (`Banner` in `ok`).
 
-**Por página**
-- **Portada:** manda el hero (titular + imagen partida + WhatsApp). Sigue: confianza, resultado, comparación,
-  proceso. Se esconde: técnica, historia, servicios secundarios (en tarjetas más abajo).
-- **Platos de ducha:** manda el reconocimiento del daño (rejilla de 6) tras el hero. Sigue: apartados SEO.
-  Se esconde: otros servicios (solo relacionados al final).
-- **Servicio:** manda problema + CTA; sigue cómo y precio; se esconde lo genérico.
-- **Hoteles:** manda la promesa sin cerrar habitaciones y la garantía; WhatsApp de empresa; se esconden los
-  precios de particular.
-- **Tarifas:** manda la tabla; se esconde el texto comercial.
-- **Antes y después:** manda el filtro + rejilla; CTA tras cada 6 pares.
-- **Contacto:** manda WhatsApp; formulario después; qué pasa con la foto, visible.
+**By page**
+- **Home:** the hero rules (headline + split image + WhatsApp). Next: trust, result, comparison,
+  process. Hidden: technique, history, secondary services (in cards further down).
+- **Shower trays:** recognition of the damage rules (grid of 6) after the hero. Next: SEO sections.
+  Hidden: other services (only related ones at the end).
+- **Service:** problem + CTA rule; next how and price; the generic is hidden.
+- **Hotels:** the promise of not closing rooms and the warranty rule; business WhatsApp; individual
+  prices are hidden.
+- **Rates:** the table rules; commercial text is hidden.
+- **Before and after:** filter + grid rule; CTA after every 6 pairs.
+- **Contact:** WhatsApp rules; form after; what happens to the photo, visible.
 
-**Componentes Astryx usados:** `Layout`, `Stack`, `Heading`, `Text`, `Link`, `Button`, `Card`, `Badge`,
+**Astryx components used:** `Layout`, `Stack`, `Heading`, `Text`, `Link`, `Button`, `Card`, `Badge`,
 `Banner`, `Table`, `Field`, `TextInput`, `TextArea`, `Select`, `Checkbox`, `SegmentedControl`, `Image`,
-`EmptyState` (404), y acordeón/`Disclosure` si D0 lo confirma.
-**Composiciones nuevas** (con primitivas y tokens Astryx; se registran en `docs/astryx-componentes.md`):
+`EmptyState` (404), and accordion/`Disclosure` if D0 confirms it.
+**New compositions** (with Astryx primitives and tokens; registered in `docs/astryx-componentes.md`):
 `CintaEtiqueta`, `DeslizadorAntesDespues`, `PasosTrabajo`, `TablaRepararCambiar`, `FranjaConfianza`,
 `TarjetaServicio`, `BotonWhatsApp`, `BotonFlotanteWhatsApp`, `CabeceraContacto`, `PrecioDesde`,
 `BloqueResenas`, `ListaZonas`, `FormularioContacto` (+ `CampoFoto`), `GaleriaFiltrable`, `MigasDePan`,
-`AcordeonFaq` (si D0 no trae acordeón), `IlustracionSvg` (familia de SVG del apartado Imágenes), `HuecoFoto`.
+`AcordeonFaq` (if D0 brings no accordion), `IlustracionSvg` (SVG family of the Images section), `HuecoFoto`.
 
-## Señales de confianza
+## Trust signals
 
-| Dato real del cliente | Dónde | Mientras no exista |
+| Real client datum | Where | While it does not exist |
 |---|---|---|
-| Teléfono y WhatsApp únicos | Cabecera, hero, flotante, pie, contacto | Modo borrador (`noindex`); en local `{{PENDIENTE}}` |
-| Garantía (años y condiciones) | Franja, paso 4, Quiénes somos, Hoteles | «Garantía por escrito» sin plazo |
-| Años de experiencia | Franja (5.º elemento), Quiénes somos | No aparece |
-| Fotos antes/después reales | Hero, galerías, servicios | Ilustraciones SVG rotuladas «Ilustración» |
-| Reseñas (nota, número, textos) | Portada, plato (2 citas) | Bloque oculto, sin AggregateRating |
-| Referencias de hoteles | Hoteles y comunidades | Bloque oculto |
-| Precios «desde» | Portada, Tarifas, servicios | «Pide presupuesto gratuito» + WhatsApp |
-| Plazos (presupuesto, reparación, uso de la ducha) | Hero, pasos, FAQ | Textos alternativos del PRD |
-| Retención de la foto | Bajo el CTA del hero, formulario, contacto, privacidad | Siempre existe (90 días por defecto) |
-| Certificado de garantía (foto) | Quiénes somos, Hoteles | Ilustración de documento firmado |
+| Single phone and WhatsApp | Header, hero, floating, footer, contact | Draft mode (`noindex`); locally `{{PENDIENTE}}` |
+| Warranty (years and conditions) | Strip, step 4, About us, Hotels | «Garantía por escrito» without a term |
+| Years of experience | Strip (5th element), About us | Does not appear |
+| Real before/after photos | Hero, galleries, services | SVG illustrations labelled «Ilustración» |
+| Reviews (rating, count, texts) | Home, tray (2 quotes) | Block hidden, no AggregateRating |
+| Hotel references | Hoteles y comunidades | Block hidden |
+| «Desde» prices | Home, Rates, services | «Pide presupuesto gratuito» + WhatsApp |
+| Deadlines (quote, repair, shower use) | Hero, steps, FAQ | PRD fallback texts |
+| Photo retention | Under the hero CTA, form, contact, privacy | Always exists (90 days by default) |
+| Warranty certificate (photo) | About us, Hotels | Illustration of a signed document |
 
-## Textos
+## Texts
 
-- **Tono:** tú, frases de menos de 15 palabras, verbos de oficio («reparamos», «esmaltamos», «te decimos»).
-  Nunca «usted», nunca «soluciones integrales», nunca promesas sin dato.
-- **Cómo se nombra al usuario:** «tú»; en Hoteles, «tu hotel», «tu comunidad».
+- **Tone:** «tú», sentences under 15 words, trade verbs («reparamos», «esmaltamos», «te decimos»).
+  Never «usted», never «soluciones integrales», never promises without data.
+- **How the user is addressed:** «tú»; in Hotels, «tu hotel», «tu comunidad».
 - **CTA:** «Manda la foto por WhatsApp» · «Llamar» · «Manda la foto del tuyo» · «Enviar petición».
-- **Ayuda de campos:** foto «Con una foto del daño te decimos si tiene arreglo. Máximo 10 MB.»; teléfono
+- **Field help:** photo «Con una foto del daño te decimos si tiene arreglo. Máximo 10 MB.»; phone
   «Te llamamos o escribimos a este número».
-- **Vacíos:** sin reseñas → el bloque no aparece; galería filtrada sin fotos → `EmptyState` de Astryx con título
-  «Aún no hemos subido fotos de este trabajo.», descripción «Mándanos la tuya y te decimos qué podemos hacer.» y
-  WhatsApp en actions.
-- **Errores:** «Falta tu teléfono.» · «El teléfono tiene que tener 9 cifras.» · «Marca la casilla de
+- **Empty states:** no reviews → the block does not appear; filtered gallery without photos → Astryx `EmptyState` with title
+  «Aún no hemos subido fotos de este trabajo.», description «Mándanos la tuya y te decimos qué podemos hacer.» and
+  WhatsApp in actions.
+- **Errors:** «Falta tu teléfono.» · «El teléfono tiene que tener 9 cifras.» · «Marca la casilla de
   privacidad para enviar.» · «La foto pesa más de 10 MB; prueba con otra o envíala por WhatsApp» · «Solo se
   admiten fotos (JPG, PNG, WebP o HEIC)» · «Has enviado varias peticiones; llámanos o escríbenos por
-  WhatsApp» · caída: «No hemos podido enviar tu petición. No has perdido nada: llámanos o mándanos la foto por
-  WhatsApp.» (textos exactos del PRD donde existen).
-- **Confirmación:** «Recibido. Te respondemos lo antes posible.» (o el plazo confirmado) + «¿Quieres
+  WhatsApp» · outage: «No hemos podido enviar tu petición. No has perdido nada: llámanos o mándanos la foto por
+  WhatsApp.» (exact PRD texts where they exist).
+- **Confirmation:** «Recibido. Te respondemos lo antes posible.» (or the confirmed deadline) + «¿Quieres
   adelantar la foto? Mándala por WhatsApp».
 
-## Lista de comprobación visual
+## Visual checklist
 
-1. En 360 × 740, la primera pantalla de la portada muestra etiqueta de cinta, H1 con «plato de ducha», la
-   imagen (foto o SVG «plato partido») y los botones «WhatsApp» y «Llamar» sin hacer scroll.
-2. En cada pantalla hay un solo botón primario, en `brand` #0A6E64 con texto blanco, y es de WhatsApp.
-3. El botón flotante de WhatsApp aparece en todas las páginas en móvil, con sombra, y no tapa el botón de
-   enviar del formulario.
-4. Ningún texto visible en el build público dice «PENDIENTE», «{{», «0 años» ni muestra un contador sin cifra.
-5. La cinta crema aparece en el hero, en el asa y etiquetas del antes/después, en los números de «Cómo
-   trabajamos» y en la cabecera «Reparar» de la tabla; en ningún otro sitio.
-6. La portada tiene la franja de confianza con 4 compromisos e iconos propios justo debajo del hero.
-7. La portada muestra «¿Reparar o cambiar?» antes de «Cómo trabajamos», sin scroll horizontal en 320 px.
-8. El fondo es porcelana cálida (#FBFAF6 / #F3F0E7 alternando por secciones), no blanco puro ni gris frío; las
-   tarjetas son blancas sobre `surface-1`.
-9. Los titulares están en Archivo pesada y el texto en Figtree a 16 px o más; precios y «PASO N» en mono.
-10. Junto al CTA del hero y en el formulario se lee cuántos días se guarda la foto; el mismo número aparece en
+1. At 360 × 740, the first screen of the home page shows tape label, H1 with «plato de ducha», the
+   image (photo or SVG «plato partido») and the «WhatsApp» and «Llamar» buttons without scrolling.
+2. Each screen has a single primary button, in `brand` #0A6E64 with white text, and it is the WhatsApp one.
+3. The floating WhatsApp button appears on all pages on mobile, with a shadow, and does not cover the form's
+   send button.
+4. No visible text in the public build says «PENDIENTE», «{{», «0 años» or shows a counter without a figure.
+5. The cream tape appears in the hero, in the handle and labels of the before/after, in the numbers of «Cómo
+   trabajamos» and in the «Reparar» header of the table; nowhere else.
+6. The home page has the trust strip with 4 commitments and icons of its own right below the hero.
+7. The home page shows «¿Reparar o cambiar?» before «Cómo trabajamos», with no horizontal scroll at 320 px.
+8. The background is warm porcelain (#FBFAF6 / #F3F0E7 alternating by sections), not pure white or cold grey; the
+   cards are white on `surface-1`.
+9. Headlines are in heavy Archivo and text in Figtree at 16 px or more; prices and «PASO N» in mono.
+10. Next to the hero CTA and in the form it says how many days the photo is kept; the same number appears in
     `/privacidad/`.
-11. Ninguna imagen es de banco: o es foto del cliente o es una ilustración SVG con la paleta (las de galería,
-    rotuladas «Ilustración»).
-12. En modo oscuro (sistema), fondo #0F1716, texto #F3F1EA y botón #4CC2B1 con texto oscuro; la cinta sigue
-    crema con texto oscuro.
+11. No image is stock: it is either a client photo or an SVG illustration with the palette (the gallery ones
+    labelled «Ilustración»).
+12. In dark mode (system), background #0F1716, text #F3F1EA and button #4CC2B1 with dark text; the tape stays
+    cream with dark text.
