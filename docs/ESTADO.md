@@ -5,7 +5,7 @@
 
 Generado: 2026-12-05
 
-## F1 · Portada completa — hecha
+## F1 · Complete home page — hecha
 
 | Entrega | Título | Estado | PR | Fecha |
 |---|---|---|---|---|
@@ -14,14 +14,14 @@ Generado: 2026-12-05
 | ba7c88fd73 | Mover los textos de la franja de confianza a textos.ts y dejar solo garantía, sin obras, hoteles y años | hecha | #3 | 2026-11-15 |
 | 770d7ab892 | Añadir antes/después, reseñas y FAQ resumida a la portada | hecha | #13 | 2026-11-15 |
 
-## F2 · Página de reparación y esmaltado de platos de ducha — hecha
+## F2 · Shower tray repair and enamelling page — hecha
 
 | Entrega | Título | Estado | PR | Fecha |
 |---|---|---|---|---|
 | e0844186f4 | Añadir páginas /platos-de-ducha/ y /tarifas/ con SEO, migas y JSON-LD | hecha | #27 | 2026-11-16 |
 | 92be5aebbc | Enlazar tarjetas de servicio solo si el build genera su página | hecha | #15 | 2026-11-16 |
 
-## F3 · Páginas del resto de servicios y «Hoteles y comunidades» — hecha
+## F3 · Pages for the remaining services and «Hoteles y comunidades» — hecha
 
 | Entrega | Título | Estado | PR | Fecha |
 |---|---|---|---|---|
@@ -29,7 +29,7 @@ Generado: 2026-12-05
 | 9081c40476 | Generar páginas de servicio, Hoteles y galería filtrable desde servicios.json | hecha | #29 | 2026-11-16 |
 | 92be5aebbc | Enlazar tarjetas de servicio solo si el build genera su página | hecha | #15 | 2026-11-16 |
 
-## F4 · Páginas de soporte: FAQ, Tarifas, Antes y después, Quiénes somos, Zonas, Contacto y legales — hecha
+## F4 · Support pages: FAQ, Rates, Before and after, About us, Areas, Contact and legal — hecha
 
 | Entrega | Título | Estado | PR | Fecha |
 |---|---|---|---|---|
@@ -43,7 +43,7 @@ Generado: 2026-12-05
 | 3c8d6f4cd5 | Crear la página /antes-y-despues/ con filtro por servicio y huecos de foto | hecha | #23 | 2026-11-16 |
 | a6e5cd97d2 | Añadir banner de cookies con GA4 opt-in y pruebas con negocio completo | hecha | #30 | 2026-11-16 |
 
-## F5 · Contacto y conversión — hecha
+## F5 · Contact and conversion — hecha
 
 | Entrega | Título | Estado | PR | Fecha |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Generado: 2026-12-05
 | 0fe0c60170 | Informar del commit servido en GET /health | hecha | #8 | 2026-11-15 |
 | 29f6c68100 | Añadir pnpm smoke:contacto y documentar EMAIL_DESTINO del staging | hecha | #19 | 2026-11-15 |
 | 86244b0b81 | Emitir el aviso de IP_SALT ausente solo al arrancar el servidor | hecha | #10 | 2026-11-15 |
-| 5208f2f06f | Añadir /preguntas-frecuentes/ al smoke de staging | pendiente | #35 | 2026-12-04 |
+| 5208f2f06f | Añadir /preguntas-frecuentes/ al smoke de staging | en curso | #35 | 2026-12-05 |
 | 46e158af7e | Reescribir las respuestas de duración y uso de la ducha en la FAQ | hecha | #11 | 2026-11-15 |
 | f3e11b7e7f | Añadir a la FAQ la pregunta de zonas de trabajo | hecha | #14 | 2026-11-15 |
 | 84e3834f87 | fix(seo): emitir canonical en /contacto/ y proteger el canonical de todas las páginas de PAGES | hecha | #16 | 2026-11-16 |
@@ -78,4 +78,4 @@ Generado: 2026-12-05
 | 19265f1eec | Translate brain and README to English (tranche 1: docs and brain) | hecha | #34 | 2026-12-04 |
 | 40c1c826af | Translate docs/ to English (tranche 2, part 1) | en curso | #38 | 2026-12-05 |
 | aaf36e2731 | Ignore the factory-written ADR status line in the English docs guard | hecha | #36 | 2026-12-05 |
-| dddfdd74fd | Exempt factory-parsed Estado: lines from the English docs guard | en curso | #37 | 2026-12-05 |
+| dddfdd74fd | Exempt factory-parsed Estado: lines from the English docs guard | hecha | #37 | 2026-12-05 |

@@ -392,3 +392,4 @@ None: the person accepted all the proposals.
 - 2026-12-04 · 19265f1eec · Translate brain and README to English (tranche 1: docs and brain) (PR #34)
 - 2026-12-05 · aaf36e2731 · Ignore the factory-written ADR status line in the English docs guard (PR #36)
 - 2026-12-05 · dddfdd74fd · Exempt factory-parsed Estado: lines from the English docs guard (PR #37)
+- 2026-12-05 · 40c1c826af · Translate docs/ to English (tranche 2, part 1) (PR #38)
