@@ -31,28 +31,47 @@ const SPANISH_WORD = /\b(el|la|los|las|que|para|con|una|del|por|este|esta|pero|c
 const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
 
 /** Removes the spans that may stay in Spanish: code, UI literals and identifiers. */
+// `Estado:` lines are a public contract parsed by the factory and are not translated (ADR 0008).
+const FACTORY_STATE_LINE = /^\s*(?:[-*]\s+)?Estado:/;
+
 export function stripLiterals(text: string): string {
   return text
     .replace(/^(```|~~~)[^\n]*\n[\s\S]*?^\1[^\n]*$/gm, '')
     .replace(/`[^`\n]*`/g, '')
     .replace(/«[^»]*»/g, '')
     .replace(/"[^"\n]*"/g, '')
-    .replace(/“[^”]*”/g, '');
+    .replace(/“[^”]*”/g, '')
+    // The factory stamps this Spanish status marker into ADRs and reads it back, so it may stay in Spanish.
+    .replace(/^[ \t]*(?:-[ \t]+)?Estado:[^\n]*$/gm, '');
 }
 
 export function spanishLines(text: string): string[] {
   return stripLiterals(text)
     .split('\n')
+    .filter((line) => !FACTORY_STATE_LINE.test(line))
     .filter((line) => SPANISH_WORD.test(line));
 }
 
 describe('stripLiterals and spanishLines', () => {
+  it('ignores the factory status line but not prose that mentions Estado', () => {
+    expect(spanishLines('Estado: aceptado el 2026-12-04 (entrega 19265f1eec, PR 34)')).toEqual([]);
+    expect(spanishLines('- Estado: aceptado el 2026-12-04')).toEqual([]);
+    expect(spanishLines('Estado is the state of the web para la ducha')).toHaveLength(1);
+  });
+
   it('flag Spanish prose and ignore quoted, inline and fenced Spanish', () => {
     expect(spanishLines('Esta es la web del plato.')).toHaveLength(1);
     expect(spanishLines('The H1 is «Tu plato de ducha se repara».')).toEqual([]);
     expect(spanishLines('The table `peticiones` and "para la ducha".')).toEqual([]);
     expect(spanishLines('Text\n```bash\npnpm build   # exporta la web\n```\nMore text')).toEqual([]);
     expect(spanishLines('Use the console and a parallel paragraph.')).toEqual([]);
+  });
+
+  it('ignores factory-parsed Estado: lines but still flags Estado inside prose', () => {
+    expect(spanishLines('Estado: aceptado el 2026-12-04 (entrega 19265f1eec, PR 34)')).toEqual([]);
+    expect(spanishLines('- Estado: aceptado el 2026-12-04 (entrega 19265f1eec, PR 34)')).toEqual([]);
+    expect(spanishLines('The Estado is set por the factory.')).toHaveLength(1);
+    expect(spanishLines('Note: Estado: se guarda para el ADR')).toHaveLength(1);
   });
 });
 

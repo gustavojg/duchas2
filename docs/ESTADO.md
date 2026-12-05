@@ -3,7 +3,7 @@
 > Generado automáticamente por la fábrica; no editar a mano. Se regenera tras cada entrega integrada desde
 > la base de datos de la fábrica y las funcionalidades `F<n>` de docs/PRD.md.
 
-Generado: 2026-12-04
+Generado: 2026-12-05
 
 ## F1 · Portada completa — hecha
 
@@ -60,7 +60,7 @@ Generado: 2026-12-04
 | 0fe0c60170 | Informar del commit servido en GET /health | hecha | #8 | 2026-11-15 |
 | 29f6c68100 | Añadir pnpm smoke:contacto y documentar EMAIL_DESTINO del staging | hecha | #19 | 2026-11-15 |
 | 86244b0b81 | Emitir el aviso de IP_SALT ausente solo al arrancar el servidor | hecha | #10 | 2026-11-15 |
-| 5208f2f06f | Añadir /preguntas-frecuentes/ al smoke de staging | en curso | local | 2026-12-04 |
+| 5208f2f06f | Añadir /preguntas-frecuentes/ al smoke de staging | pendiente | #35 | 2026-12-04 |
 | 46e158af7e | Reescribir las respuestas de duración y uso de la ducha en la FAQ | hecha | #11 | 2026-11-15 |
 | f3e11b7e7f | Añadir a la FAQ la pregunta de zonas de trabajo | hecha | #14 | 2026-11-15 |
 | 84e3834f87 | fix(seo): emitir canonical en /contacto/ y proteger el canonical de todas las páginas de PAGES | hecha | #16 | 2026-11-16 |
@@ -75,4 +75,7 @@ Generado: 2026-12-04
 | 30f8891ab8 | fix: evitar timeout del test de foto grande en contacto | hecha | #28 | 2026-11-16 |
 | ea19ccc859 | Añadir smoke de staging que recorre todas las rutas de rutas.ts | hecha | #31 | 2026-11-16 |
 | ea9bb6981c | Montar el estado vacío de /antes-y-despues/ con EmptyState y alinear el margen del H1 | hecha | #32 | 2026-11-16 |
-| 19265f1eec | Translate brain and README to English (tranche 1: docs and brain) | en curso | #34 | 2026-12-04 |
+| 19265f1eec | Translate brain and README to English (tranche 1: docs and brain) | hecha | #34 | 2026-12-04 |
+| 40c1c826af | Translate docs/ to English (tranche 2, part 1) | en curso | #38 | 2026-12-05 |
+| aaf36e2731 | Ignore the factory-written ADR status line in the English docs guard | hecha | #36 | 2026-12-05 |
+| dddfdd74fd | Exempt factory-parsed Estado: lines from the English docs guard | en curso | #37 | 2026-12-05 |
