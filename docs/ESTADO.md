@@ -76,6 +76,7 @@ Generado: 2026-12-05
 | ea19ccc859 | Añadir smoke de staging que recorre todas las rutas de rutas.ts | hecha | #31 | 2026-11-16 |
 | ea9bb6981c | Montar el estado vacío de /antes-y-despues/ con EmptyState y alinear el margen del H1 | hecha | #32 | 2026-11-16 |
 | 19265f1eec | Translate brain and README to English (tranche 1: docs and brain) | hecha | #34 | 2026-12-04 |
-| 40c1c826af | Translate docs/ to English (tranche 2, part 1) | en curso | #38 | 2026-12-05 |
+| 40c1c826af | Translate docs/ to English (tranche 2, part 1) | hecha | #38 | 2026-12-05 |
 | aaf36e2731 | Ignore the factory-written ADR status line in the English docs guard | hecha | #36 | 2026-12-05 |
 | dddfdd74fd | Exempt factory-parsed Estado: lines from the English docs guard | hecha | #37 | 2026-12-05 |
+| a653cc1a31 | Mirror English ADRs in docs/decisions and fix design heading references | en curso | local | 2026-12-05 |
