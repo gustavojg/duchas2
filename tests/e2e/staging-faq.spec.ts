@@ -2,18 +2,14 @@ import { expect, type Page, test } from '@playwright/test';
 import { contarPreguntas, extraerJsonLd, preguntasFaqPage, tieneAggregateRating } from '../../src/smoke/faq.ts';
 import { cargarFaq, cargarResenas } from '../../web/src/lib/content.ts';
 
-/**
- * Smoke de staging de /preguntas-frecuentes/ (`pnpm e2e:staging`; también corre en `pnpm e2e`). Solo GET: no gasta
- * el límite de POST por IP del smoke de contacto. El número de preguntas sale de faq.json.
- */
+/** Smoke de staging de /preguntas-frecuentes/ (`pnpm e2e:staging`; también corre en `pnpm e2e`). Solo GET. */
 const faq = cargarFaq();
 const total = contarPreguntas(faq);
-const resenas = cargarResenas();
 const primera = faq.temas[0].preguntas[0];
 const RUTA = '/preguntas-frecuentes/';
 
-const jsonLdDe = (page: Page) =>
-  page.locator('script[type="application/ld+json"]').evaluateAll((els) => els.map((e) => e.textContent ?? ''));
+const jsonLdDeLaPagina = async (page: Page) =>
+  extraerJsonLd(await page.locator('script[type="application/ld+json"]').allTextContents());
 
 test.describe('smoke de staging: preguntas frecuentes', () => {
   test('responde 200 con un único h1 «Preguntas frecuentes»', async ({ page }) => {
@@ -26,7 +22,7 @@ test.describe('smoke de staging: preguntas frecuentes', () => {
 
   test('hay un desplegable por pregunta de faq.json', async ({ page }) => {
     await page.goto(RUTA);
-    await expect(page.getByRole('main').locator('button[aria-expanded]')).toHaveCount(total);
+    await expect(page.locator('main, [role="main"]').locator('button[aria-expanded]')).toHaveCount(total);
   });
 
   test('la primera pregunta se abre al tocarla', async ({ page }) => {
@@ -35,28 +31,23 @@ test.describe('smoke de staging: preguntas frecuentes', () => {
     await expect(boton).toHaveAttribute('aria-expanded', 'false');
     await boton.click();
     await expect(boton).toHaveAttribute('aria-expanded', 'true');
-    const idPanel = await boton.getAttribute('aria-controls');
-    if (idPanel) await expect(page.locator(`[id="${idPanel}"]`)).toBeVisible();
-    else await expect(boton.locator('xpath=following::*[1]')).toBeVisible();
+    await expect(page.getByText(primera.r)).toBeVisible();
   });
 
   test('el JSON-LD FAQPage tiene una pregunta por cada una de faq.json', async ({ page }) => {
     await page.goto(RUTA);
-    const ld = extraerJsonLd(await jsonLdDe(page));
-    expect(preguntasFaqPage(ld)).toBe(total);
+    expect(preguntasFaqPage(await jsonLdDeLaPagina(page))).toBe(total);
   });
 
-  test('sin reseñas, ningún JSON-LD lleva aggregateRating', async ({ page }) => {
-    test.skip(resenas.length > 0, 'el criterio solo vale mientras resenas.json esté vacío');
+  test('sin reseñas no hay AggregateRating', async ({ page }) => {
+    test.skip(cargarResenas().length > 0, 'resenas.json tiene reseñas: el criterio solo vale mientras esté vacío');
     await page.goto(RUTA);
-    const ld = extraerJsonLd(await jsonLdDe(page));
-    expect(tieneAggregateRating(ld)).toBe(false);
+    expect(tieneAggregateRating(await jsonLdDeLaPagina(page))).toBe(false);
   });
 
-  test.describe('en un móvil de 360 × 740', () => {
+  test.describe('a 360 px', () => {
     test.use({ viewport: { width: 360, height: 740 } });
-
-    test('sin scroll horizontal', async ({ page }) => {
+    test('no hay scroll horizontal', async ({ page }) => {
       await page.goto(RUTA);
       const ancho = await page.evaluate(() => document.documentElement.scrollWidth);
       expect(ancho).toBeLessThanOrEqual(360);
